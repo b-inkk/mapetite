@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapetite — where was this dish born?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Homemade+Apple&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=PT+Sans&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="desk">
+  <header class="masthead">
+    <div>
+      <h1>Mapetite</h1>
+      <p>A daily cookbook of where dishes were born</p>
+    </div>
+    <button class="linkbtn" data-action="how">How to play</button>
+  </header>
+
+  <div class="book">
+    <nav class="tabs" aria-label="Sections">
+      <button class="tab t1" data-view="play">Today</button>
+      <button class="tab t2" data-view="cookbook">My Cookbook</button>
+      <button class="tab t3" data-view="atlas">Atlas</button>
+      <button class="tab t4" data-view="archive">Archive</button>
+      <button class="tab t5" data-view="stats">Stats</button>
+    </nav>
+
+    <!-- Today / play -->
+    <section class="view spread" id="view-play">
+      <article class="page left" id="recipe"></article>
+      <article class="page right">
+        <div class="stick">
+        <header class="maphead">
+          <h2 id="mapTitle">Where was this dish born?</h2>
+          <div class="pins" id="pins" aria-label="Pins used"></div>
+        </header>
+        <div class="mapframe"><div id="map"></div><div class="winbanner" id="winBanner" hidden><span class="wb-big">Mapetite fulfilled!</span><span class="wb-small" id="winBannerSub"></span></div></div>
+        <div class="mapbar">
+          <button class="btn primary" id="dropBtn" data-action="drop" disabled>Drop pin</button>
+          <span class="checks"><label class="check"><input type="checkbox" id="soundToggle"> Sound</label><label class="check"><input type="checkbox" id="labelsToggle"> Place names</label></span>
+        </div>
+        <p class="feedback" id="feedback" aria-live="polite"></p>
+        <ol class="log" id="log"></ol>
+        <p class="warn" id="geoWarn" hidden>Country borders could not be loaded, so feedback is distance only.</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- My Cookbook -->
+    <section class="view single" id="view-cookbook" hidden>
+      <article class="page">
+        <header class="pagehead">
+          <h2>My Cookbook</h2>
+          <p>Every dish you finish is saved here as a full recipe.</p>
+          <div class="filters">
+            <button class="chip on" data-action="filter" data-filter="all">All</button>
+            <button class="chip" data-action="filter" data-filter="fav">Favourites</button>
+            <button class="chip" data-action="filter" data-filter="found">Found</button>
+          </div>
+        </header>
+        <div class="cards" id="cookbookCards"></div>
+      </article>
+    </section>
+
+    <!-- Atlas -->
+    <section class="view spread" id="view-atlas" hidden>
+      <article class="page left">
+        <header class="pagehead">
+          <h2>Atlas</h2>
+          <p>A stamp for every hometown you have found.</p>
+        </header>
+        <div id="atlasSummary"></div>
+      </article>
+      <article class="page right">
+        <div class="mapframe tall"><div id="atlasMap"></div></div>
+      </article>
+    </section>
+
+    <!-- Archive -->
+    <section class="view single" id="view-archive" hidden>
+      <article class="page">
+        <header class="pagehead">
+          <h2>Archive</h2>
+          <p>Every dish is unlocked in this prototype, so you can try them all.</p>
+        </header>
+        <div class="cards" id="archiveCards"></div>
+      </article>
+    </section>
+
+    <!-- Stats -->
+    <section class="view single" id="view-stats" hidden>
+      <article class="page">
+        <header class="pagehead">
+          <h2>Stats</h2>
+          <p>Your record so far, stored in this browser.</p>
+        </header>
+        <div id="statsBody"></div>
+      </article>
+    </section>
+  </div>
+
+  <footer class="foot">
+    Prototype ·
+    <button class="linkbtn" data-action="credits">Photo credits</button> ·
+    <button class="linkbtn" data-action="reset">Reset progress</button>
+  </footer>
+</div>
+
+<div class="overlay" id="overlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true">
+    <button class="close" data-action="close" aria-label="Close">×</button>
+    <div id="sheetBody"></div>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script src="geo.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
