@@ -1,0 +1,8 @@
+{
+  // Mapetite is a static site: Cloudflare serves the files in this folder as-is.
+  "name": "mapetite",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "./public"
+  }
+}
