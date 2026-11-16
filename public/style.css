@@ -393,3 +393,6 @@ h1, h2, h3, .title, .btn, .tab, .big, .tile .v, .stamp, .card .nm, .origin .wher
 /* The result stamp sits on the corner of the photo. */
 .photo .stamp { top: auto; right: -16px; bottom: -14px; z-index: 2; }
 @media (max-width: 900px) { .photo .stamp { right: 8px; bottom: -12px; top: auto; } }
+
+/* Fallback OpenStreetMap tiles: soften the bright colours towards the cookbook palette. */
+.leaflet-tile-pane.osm { filter: sepia(.35) saturate(.7) contrast(.95) brightness(1.02); }

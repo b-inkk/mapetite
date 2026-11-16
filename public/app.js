@@ -255,11 +255,10 @@
   const homeIcon = L.divIcon({ className: "", html: '<span class="home">★</span>', iconSize: [34, 34], iconAnchor: [17, 17] });
 
   // Stadia only serves a hosted site once its domain is added in the Stadia dashboard.
-  // Until then its tiles fail, so every Stadia layer switches to CARTO's free tiles.
-  const FALLBACK = {
-    base: "https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}{r}.png",
-    labels: "https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}{r}.png"
-  };
+  // Until then its tiles fail, so the map switches to the standard OpenStreetMap tiles
+  // (names are drawn into them, so the separate label layer is dropped). OSM's tile
+  // servers are only for light use, so this is a stopgap for testing, not for launch.
+  const FALLBACK = { base: "https://tile.openstreetmap.org/{z}/{x}/{y}.png" };
   const stadiaLayers = [];
   let usingFallback = false;
   function stadia(url, opts, kind) {
@@ -272,8 +271,12 @@
   function useFallback() {
     if (usingFallback) return;
     usingFallback = true;
-    stadiaLayers.forEach(([layer, kind]) => { layer.options.subdomains = "abcd"; layer.setUrl(FALLBACK[kind]); });
-    map.attributionControl.addAttribution('&copy; <a href="https://carto.com/attributions">CARTO</a>');
+    stadiaLayers.forEach(([layer, kind]) => {
+      if (kind === "labels") { if (layer._map) layer._map.removeLayer(layer); return; }
+      layer.options.maxZoom = 19;
+      layer.setUrl(FALLBACK.base);
+    });
+    $(".leaflet-tile-pane") && document.querySelectorAll(".leaflet-tile-pane").forEach((p) => p.classList.add("osm"));
   }
 
   const map = L.map("map", { worldCopyJump: true, minZoom: 2, maxZoom: 12 }).setView([25, 10], 2);
@@ -309,7 +312,7 @@
     if (state.prefs.labels && map.getZoom() >= 9) townLayer.addTo(map); else map.removeLayer(townLayer);
   }
   function setTiles() {
-    if (state.prefs.labels) labelLayer.addTo(map); else map.removeLayer(labelLayer);
+    if (state.prefs.labels && !usingFallback) labelLayer.addTo(map); else map.removeLayer(labelLayer);
     styleBorders();
     styleTowns();
   }
@@ -477,7 +480,7 @@
     if (!atlasMap) {
       atlasMap = L.map("atlasMap", { worldCopyJump: true, minZoom: 2, maxZoom: 8 }).setView([25, 10], 2);
       const atlasTiles = stadia(BASE_URL, tileOpts, "base").addTo(atlasMap);
-      if (usingFallback) { atlasTiles.options.subdomains = "abcd"; atlasTiles.setUrl(FALLBACK.base); }
+      if (usingFallback) { atlasTiles.setUrl(FALLBACK.base); atlasMap.getPane("tilePane").classList.add("osm"); }
       if (countries) addBorders(atlasMap);
       atlasLayer = L.layerGroup().addTo(atlasMap);
       atlasMap.getContainer().classList.add("done");
