@@ -278,6 +278,11 @@
 
   const map = L.map("map", { worldCopyJump: true, minZoom: 2, maxZoom: 12 }).setView([25, 10], 2);
   stadia(BASE_URL, tileOpts, "base").addTo(map);
+  // A refused Stadia tile still arrives as an image (a "401" picture), so tile errors don't
+  // catch it. Ask for one tile up front and switch to CARTO if Stadia says no.
+  fetch("https://tiles.stadiamaps.com/tiles/stamen_watercolor/2/2/1.jpg")
+    .then((r) => { if (!r.ok) useFallback(); })
+    .catch(useFallback);
   // Place names sit in their own pane above the borders, and the borders fade at the
   // zoom levels where names are densest so the two don't fight.
   const labelPane = map.createPane("labels");
