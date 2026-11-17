@@ -355,6 +355,15 @@ h1, h2, h3, .title, .btn, .tab, .big, .tile .v, .stamp, .card .nm, .origin .wher
 .hint.locked h3 { margin: 0; }
 .local { font-family: var(--display); font-style: italic; font-size: 19px; color: var(--ink-2); margin: 0 0 6px; }
 .checks { display: flex; gap: 16px; }
+/* Options page: one ruled row per setting, like lines in a recipe card. */
+.opts { max-width: 620px; }
+.opt { display: flex; align-items: center; gap: 16px; padding: 18px 2px; border-bottom: 1px dashed var(--rule); cursor: pointer; }
+.opt.danger { cursor: default; margin-top: 18px; border-bottom: 0; border-top: 1px solid var(--rule); }
+.opt .otext { flex: 1; display: flex; flex-direction: column; gap: 3px; }
+.opt b { font: 700 17px var(--body); color: var(--ink); }
+.opt small { font-size: 14px; color: var(--ink-2); line-height: 1.45; }
+.opt input[type=checkbox] { order: 2; flex: none; width: 22px; height: 22px; accent-color: var(--olive); cursor: pointer; }
+.opt.danger .btn { flex: none; border-color: var(--tomato); color: var(--tomato); }
 
 /* ---------- Motion ---------- */
 .mpin.new { animation: pindrop .6s cubic-bezier(.3, 0, .4, 1) both; }

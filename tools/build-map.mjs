@@ -115,14 +115,28 @@ console.log("detail.json", write("detail.json", [...groups.values()]), "bytes,",
 /* ---------- Labels ---------- */
 const LONG = { "United States of America": "United States", "Dem. Rep. Congo": "DR Congo", "Central African Rep.": "Central African Republic", "Eq. Guinea": "Equatorial Guinea", "Dominican Rep.": "Dominican Republic", "S. Sudan": "South Sudan", "W. Sahara": "Western Sahara", "Bosnia and Herz.": "Bosnia and Herzegovina", "N. Cyprus": "Northern Cyprus", "St. Vin. and Gren.": "St. Vincent and the Grenadines", "Antigua and Barb.": "Antigua and Barbuda", "Fr. Polynesia": "French Polynesia", "Fr. S. Antarctic Lands": "French Southern Lands", "Br. Indian Ocean Ter.": "British Indian Ocean Territory", "U.S. Virgin Is.": "U.S. Virgin Islands", "British Virgin Is.": "British Virgin Islands", "S. Geo. and the Is.": "South Georgia", "Heard I. and McDonald Is.": "Heard Island", "N. Mariana Is.": "Northern Mariana Islands", "Wallis and Futuna Is.": "Wallis and Futuna", "São Tomé and Principe": "São Tomé and Príncipe", "Côte d'Ivoire": "Ivory Coast", "eSwatini": "Eswatini", "Timor-Leste": "East Timor", "Indian Ocean Ter.": "Indian Ocean Territories" };
 const fixName = (s) => LONG[s] || s.replace(/ Is\.$/, " Islands").replace(/ I\.$/, " Island");
+// Area of a (multi)polygon in km², on the sphere. Label sizes follow it: bigger places, bigger names.
+const ringKm2 = (r) => { let s = 0; for (let i = 0, j = r.length - 1; i < r.length; j = i++) s += ((r[i][0] - r[j][0]) * Math.PI / 180) * (Math.sin(r[j][1] * Math.PI / 180) + Math.sin(r[i][1] * Math.PI / 180)); return Math.abs(s) / 2 * 6371 * 6371; };
+const geomKm2 = (g) => !g ? 0 : (g.type === "Polygon" ? [g.coordinates] : g.coordinates).reduce((t, p) => t + ringKm2(p[0]) - p.slice(1).reduce((h, r) => h + ringKm2(r), 0), 0);
+const countryArea = new Map(ne0feats.map((f) => [f.properties.NAME, Math.round(geomKm2(f.geometry))]));
 const countryLabels = ne0.filter((p) => p.LABEL_X != null && p.NAME)
   .sort((a, b) => a.LABELRANK - b.LABELRANK || b.POP_EST - a.POP_EST)
-  .map((p) => [fixName(p.NAME), r3(p.LABEL_X), r3(p.LABEL_Y), p.MIN_LABEL, p.MAX_LABEL, p.LABELRANK]);
+  .map((p) => [fixName(p.NAME), r3(p.LABEL_X), r3(p.LABEL_Y), p.MIN_LABEL, p.MAX_LABEL, p.LABELRANK, countryArea.get(p.NAME) || 0]);
 console.log("country names still abbreviated:", countryLabels.map((c) => c[0]).filter((s) => /\./.test(s)).join(" | "));
-const stateLabels = readJ("ne_10m_admin_1_states_provinces.geojson").features.map((f) => f.properties)
-  .filter((p) => (p.name_en || p.name) && p.latitude != null && p.min_label != null && p.min_label <= 9)
-  .sort((a, b) => a.min_label - b.min_label || a.labelrank - b.labelrank)
-  .map((p) => [(p.name_en || p.name).replace(/ (Province|Prefecture|Oblast|Region|Department|Governorate|County|District|Voivodeship|Krai)$/i, ""), r3(p.longitude), r3(p.latitude), Math.round(p.min_label * 10) / 10]);
+// Every state, province, parish and region, largest first: [name, lng, lat, min zoom, area km²].
+const stateLabels = readJ("ne_10m_admin_1_states_provinces.geojson").features
+  .filter((f) => (f.properties.name_en || f.properties.name) && f.properties.latitude != null)
+  .map((f) => { const p = f.properties; return [(p.name_en || p.name).replace(/ (Province|Prefecture|Oblast|Region|Department|Governorate|County|District|Voivodeship|Krai)$/i, ""), r3(p.longitude), r3(p.latitude), Math.round((p.min_label ?? 10) * 10) / 10, Math.round(geomKm2(f.geometry))]; })
+  // Regions below the state level that some dish hometowns are named after. Quebec's are all
+  // listed, so the one that is an answer doesn't stand out on its own.
+  .concat([
+    ["Bas-Saint-Laurent", -68.6, 48.2, 7, 22185], ["Saguenay–Lac-Saint-Jean", -71.7, 49.9, 6, 95893], ["Capitale-Nationale", -71.2, 47.5, 7, 18639],
+    ["Mauricie", -73.4, 47.6, 7, 35452], ["Estrie", -71.8, 45.4, 7, 10195], ["Outaouais", -76.2, 46.6, 7, 30504], ["Abitibi-Témiscamingue", -78.0, 47.9, 6, 57349],
+    ["Côte-Nord", -66.5, 51.0, 6, 236700], ["Nord-du-Québec", -75.0, 53.5, 5, 707000], ["Gaspésie–Îles-de-la-Madeleine", -65.8, 48.75, 7, 20272],
+    ["Chaudière-Appalaches", -70.7, 46.3, 7, 15071], ["Lanaudière", -73.7, 46.4, 7, 12313], ["Laurentides", -74.8, 46.6, 7, 20560],
+    ["Montérégie", -73.1, 45.35, 7, 11111], ["Centre-du-Québec", -72.25, 46.05, 7, 6920]
+  ])
+  .sort((a, b) => b[4] - a[4]);
 // name, lng, lat, min zoom, size class (0 ocean, 1 sea, 2 small)
 const SEAS = [
   ["North Pacific Ocean", -155, 32, 2, 0], ["South Pacific Ocean", -130, -30, 2, 0], ["North Atlantic Ocean", -40, 32, 2, 0], ["South Atlantic Ocean", -15, -28, 2, 0], ["Indian Ocean", 78, -22, 2, 0], ["Arctic Ocean", -150, 77, 2, 0], ["Southern Ocean", 60, -62, 2, 0], ["Pacific Ocean", 172, 6, 3, 0],
@@ -135,14 +149,21 @@ const SEAS = [
 /* ---------- Places ---------- */
 const latin = (s) => !/[^\u0000-ɏḀ-ỿ‘’]/.test(s);
 const norm = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
-const SKIP = new Set(["PPLX", "PPLQ", "PPLW", "PPLH", "PPLCH"]);
+const SKIP = new Set(["PPLQ", "PPLW", "PPLH", "PPLCH"]);
+// flag: 1 capital, 2 regional capital, 3 district of a city (PPLX), 0 any other town
 let places = [];
 for (const row of fs.readFileSync(`${D}/cities1000.txt`, "utf8").split("\n")) {
   const c = row.split("\t"); if (c.length < 15) continue;
   if (SKIP.has(c[7])) continue;
-  const name = latin(c[1]) ? c[1] : c[2]; if (!name) continue;
-  places.push({ name, ascii: c[2], alt: c[3], lat: +c[4], lng: +c[5], pop: +c[14] || 0, flag: c[7] === "PPLC" ? 1 : c[7] === "PPLA" ? 2 : 0, cc: c[8] });
+  let name = latin(c[1]) ? c[1] : c[2]; if (!name) continue;
+  if (c[8] === "KR") name = name.replace(/-si$/, ""); // Uijeongbu-si -> Uijeongbu
+  places.push({ name, ascii: c[2], alt: c[3], lat: +c[4], lng: +c[5], pop: +c[14] || 0, flag: c[7] === "PPLC" ? 1 : c[7] === "PPLA" ? 2 : c[7] === "PPLX" ? 3 : 0, cc: c[8] });
 }
+// Districts and villages some dish hometowns are named after that GeoNames doesn't list.
+for (const [name, lat, lng, cc, flag] of [
+  ["Daryaganj", 28.6448, 77.24, "IN", 3], ["Dadar", 19.0178, 72.8478, "IN", 3], ["Nanxiang", 31.297, 121.313, "CN", 3],
+  ["South Philadelphia", 39.9334, -75.1592, "US", 3], ["Boston Bay", 18.17, -76.333, "JM", 0]
+]) places.push({ name, ascii: name, alt: "", lat, lng, pop: 0, flag, cc });
 console.log("geonames places", places.length);
 const km = (a, b) => { const R = 6371, r = Math.PI / 180, dLat = (b.lat - a.lat) * r, dLng = (b.lng - a.lng) * r; const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLng / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };
 const grid = new Map(), gk = (lat, lng) => Math.floor(lat * 2) + "," + Math.floor(lng * 2);
@@ -156,7 +177,7 @@ places = places.filter((p) => !p.dead);
 let renamed = 0, added = 0, matched = 0; const renames = [];
 for (const f of readJ("ne_10m_populated_places_simple.geojson").features) {
   const q = f.properties, lat = q.latitude, lng = q.longitude, names = new Set([norm(q.name), norm(q.nameascii || q.name)]);
-  const cands = near(lat, lng, 40).filter((p) => names.has(norm(p.name)) || names.has(norm(p.ascii)) || p.alt.split(",").some((a) => names.has(norm(a))));
+  const cands = near(lat, lng, 40).filter((p) => p.flag !== 3 && (names.has(norm(p.name)) || names.has(norm(p.ascii)) || p.alt.split(",").some((a) => names.has(norm(a)))));
   const exact = (p) => (names.has(norm(p.name)) || names.has(norm(p.ascii)) ? 1 : 0);
   cands.sort((a, b) => exact(b) - exact(a) || b.pop - a.pop);
   const hit = cands[0];
@@ -175,7 +196,7 @@ const rec = (p) => [p.name, r3(p.lat), r3(p.lng), p.pop, p.flag];
 const score = (p) => p.pop * (p.flag === 1 ? 4 : p.flag === 2 ? 1.4 : 1);
 places.sort((a, b) => score(b) - score(a));
 console.log("top 40:", places.slice(0, 40).map((p) => p.name).join(", "));
-const isCore = (p) => p.pop >= 50000 || p.flag === 1;
+const isCore = (p) => p.flag !== 3 && (p.pop >= 50000 || p.flag === 1);
 const core = places.filter(isCore), rest = places.filter((p) => !isCore(p));
 console.log("places-core.json", write("places-core.json", core.map((p) => rec(p).concat(p.cc || ""))), "bytes,", core.length);
 const cells = new Map();

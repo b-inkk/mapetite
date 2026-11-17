@@ -7,8 +7,10 @@
   // ?profile=name keeps a separate save, handy for testing without touching your own progress.
   const KEY = "miseenmap.v2" + (new URLSearchParams(location.search).get("profile") || "");
   // Launch day: Dish No. 1 is released on this date and one new dish follows every day after.
-  // Past dishes stay free to play in the Archive; future ones stay hidden until their day.
-  const EPOCH = new Date(2026, 10, 10); // 10 Nov 2026
+  // Past dishes stay free to play from the cookbook; future ones stay hidden until their day.
+  // No launch date is set yet, so this starts the count on the day the site went up at
+  // mapetite.fun. Change it to the real launch day (months count from 0: 10 = November).
+  const EPOCH = new Date(2026, 10, 17); // 17 Nov 2026
   const BORDERS_URL = "map/countries-50m.json";
 
   const $ = (s, r = document) => r.querySelector(s);
@@ -30,7 +32,7 @@
   const todayLabel = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long" });
 
   /* ---------- Saved state ---------- */
-  const blank = () => ({ results: {}, favs: [], prefs: { labels: true, seenHow: false }, streak: { count: 0, best: 0, last: null } });
+  const blank = () => ({ results: {}, favs: [], prefs: { labels: true, sound: true, seenHow: false }, streak: { count: 0, best: 0, last: null } });
   let state = blank();
   try {
     const s = JSON.parse(localStorage.getItem(KEY));
@@ -187,7 +189,7 @@
     const inCountry = res.guesses.some((g) => g.status === "country");
     const fresh = opts.fresh || [];
     const title = res.done ? d.name : mask(d.name);
-    const kickRight = opts.read ? "" : idx === todayIdx ? `Today's dish · ${todayLabel}` : "From the archive";
+    const kickRight = opts.read ? "" : idx === todayIdx ? `Today's dish · ${todayLabel}` : `Dish No. ${idx + 1} · ${dishDate(idx)}`;
     const hint = (n, head, body, open = unlocked >= n, when = `after miss ${n}`) => {
       if (open) return `<section class="hint${fresh.includes(n) ? " fresh" : ""}"><h3>${head}</h3>${body}</section>`;
       return `<section class="hint locked"><h3>${head}</h3><p class="when">${when}</p><div class="lines"></div></section>`;
@@ -219,7 +221,7 @@
     h += `<section class="hint"><h3>Method</h3><ol class="method">${d.recipe.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol></section>`;
     h += `<div class="actions">
       <button class="btn fav${isFav(d) ? " on" : ""}" data-action="fav" data-id="${d.id}">${isFav(d) ? "♥ Favourite" : "♡ Add to favourites"}</button>
-      ${opts.read ? "" : `<button class="btn" data-action="share">Share result</button><button class="btn" data-action="goto" data-view="archive">Play another</button>`}
+      ${opts.read ? "" : `<button class="btn" data-action="share">Share result</button><button class="btn" data-action="goto" data-view="cookbook">Play another</button>`}
     </div>`;
     h += `<p class="credit">Photo: ${esc(d.image.author)}, ${esc(d.image.license)}, via <a href="${esc(d.image.page)}" target="_blank" rel="noopener">Wikimedia Commons</a>. Cropped to fit.</p>`;
     return h;
@@ -432,26 +434,23 @@
       <span class="sub">${res.guesses.length ? `${res.guesses.length} of ${MAX_PINS} pins used · carry on` : `${dishDate(i)} · tap to play`}</span></button>`;
   }
 
+  // The cookbook is the whole album, newest first: a finished dish shows its photo and opens
+  // its recipe; an unfinished one is an empty slot (no photo) that opens it to play.
+  // Tomorrow's dish shows as a sealed card at the front.
   function renderCookbook() {
     document.querySelectorAll("[data-filter]").forEach((b) => b.classList.toggle("on", b.dataset.filter === cookFilter));
     const got = OUT.filter((d) => resOf(d).done).length;
     $("#collectCount").innerHTML = `<b>${got}</b> of ${RELEASED} recipes collected<span class="track"><span class="fill" style="width:${(got / RELEASED) * 100}%"></span></span>`;
-    // "All" is the whole album: collected recipes, plus an empty slot for every released dish
-    // not cooked yet, which opens it to play.
-    const items = OUT.map((d, i) => [d, i]).filter(([d]) => {
+    const items = OUT.map((d, i) => [d, i]).reverse().filter(([d]) => {
       const r = resOf(d);
       if (cookFilter === "all") return true;
+      if (cookFilter === "todo") return !r.done;
       return r.done && ((cookFilter === "fav" && isFav(d)) || (cookFilter === "found" && r.won));
     });
+    const next = cookFilter === "all" && RELEASED < N ? `<div class="card sealed"><span class="hole"><span>✉</span></span><span class="no">Dish No. ${RELEASED + 1}<em>${dishDate(RELEASED)}</em></span><span class="nm">Tomorrow's dish</span><span class="sub">Inks in at midnight</span></div>` : "";
     $("#cookbookCards").innerHTML = items.length
-      ? items.map(([d, i]) => resOf(d).done ? cardHTML(d, i, "cook") : slotHTML(d, i)).join("")
-      : `<p class="empty">Nothing under this filter yet.</p>`;
-  }
-
-  function renderArchive() {
-    // Newest first. Every past dish is free to play; tomorrow's shows as a sealed card.
-    const next = RELEASED < N ? `<div class="card sealed"><span class="hole"><span>✉</span></span><span class="no">Dish No. ${RELEASED + 1}</span><span class="nm">Tomorrow's dish</span><span class="sub">Inks in at midnight</span></div>` : "";
-    $("#archiveCards").innerHTML = next + OUT.map((d, i) => [d, i]).reverse().map(([d, i]) => cardHTML(d, i, "archive")).join("");
+      ? next + items.map(([d, i]) => resOf(d).done ? cardHTML(d, i, "cook") : slotHTML(d, i)).join("")
+      : `<p class="empty">${cookFilter === "todo" ? "Every dish so far is cooked. Come back tomorrow." : "Nothing under this filter yet."}</p>`;
   }
 
   let atlasMap = null, atlasLayer = null;
@@ -505,7 +504,7 @@
   // Changing tabs turns a page: the outgoing page lifts off at the spine and lands on the
   // other side showing the new page's back. Built from copies of the two views, so nothing
   // real moves; the copies are removed when the turn ends.
-  const ORDER = ["play", "cookbook", "atlas", "archive", "stats"];
+  const ORDER = ["play", "cookbook", "atlas", "stats", "options"];
   let curView = null, endFlip = null;
   const calm = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   function copyView(v) {
@@ -600,7 +599,6 @@
     document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("on", t.dataset.view === view));
     if (view === "play") setTimeout(() => map.invalidateSize(), 0);
     if (view === "cookbook") renderCookbook();
-    if (view === "archive") renderArchive();
     if (view === "atlas") renderAtlas();
     if (view === "stats") renderStats();
     if (oldCopy) turnPage(old, oldCopy, oldBox, oldSpine, $("#view-" + view), forward);

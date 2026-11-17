@@ -25,8 +25,8 @@
       <button class="tab t1" data-view="play">Today</button>
       <button class="tab t2" data-view="cookbook">My Cookbook</button>
       <button class="tab t3" data-view="atlas">Atlas</button>
-      <button class="tab t4" data-view="archive">Archive</button>
       <button class="tab t5" data-view="stats">Stats</button>
+      <button class="tab t4" data-view="options">Options</button>
     </nav>
 
     <!-- Today / play -->
@@ -41,7 +41,6 @@
         <div class="mapframe"><div id="map"></div><div class="winbanner" id="winBanner" hidden><span class="wb-big">Mapetite fulfilled!</span><span class="wb-small" id="winBannerSub"></span></div></div>
         <div class="mapbar">
           <button class="btn primary" id="dropBtn" data-action="drop" disabled>Drop pin</button>
-          <span class="checks"><label class="check"><input type="checkbox" id="soundToggle"> Sound</label><label class="check"><input type="checkbox" id="labelsToggle"> Place names</label></span>
         </div>
         <p class="feedback" id="feedback" aria-live="polite"></p>
         <ol class="log" id="log"></ol>
@@ -55,12 +54,13 @@
       <article class="page">
         <header class="pagehead">
           <h2>My Cookbook</h2>
-          <p>Every dish you finish is pasted in here as a full recipe. Collect them all.</p>
+          <p>A new dish every day, and every past one stays here to play. Finish a dish and its photo and full recipe are pasted in. Collect them all.</p>
           <p class="collect" id="collectCount"></p>
           <div class="filters">
             <button class="chip on" data-action="filter" data-filter="all">All</button>
-            <button class="chip" data-action="filter" data-filter="fav">Favourites</button>
+            <button class="chip" data-action="filter" data-filter="todo">To cook</button>
             <button class="chip" data-action="filter" data-filter="found">Found</button>
+            <button class="chip" data-action="filter" data-filter="fav">Favourites</button>
           </div>
         </header>
         <div class="cards" id="cookbookCards"></div>
@@ -81,17 +81,6 @@
       </article>
     </section>
 
-    <!-- Archive -->
-    <section class="view single" id="view-archive" hidden>
-      <article class="page">
-        <header class="pagehead">
-          <h2>Archive</h2>
-          <p>A new dish every day. Every past dish stays here, free to play.</p>
-        </header>
-        <div class="cards" id="archiveCards"></div>
-      </article>
-    </section>
-
     <!-- Stats -->
     <section class="view single" id="view-stats" hidden>
       <article class="page">
@@ -102,12 +91,26 @@
         <div id="statsBody"></div>
       </article>
     </section>
+
+    <!-- Options -->
+    <section class="view single" id="view-options" hidden>
+      <article class="page">
+        <header class="pagehead">
+          <h2>Options</h2>
+          <p>Kept in this browser.</p>
+        </header>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" id="soundToggle"><span class="otext"><b>Sound</b><small>Sound effects as you drop pins and turn pages.</small></span></label>
+          <label class="opt"><input type="checkbox" id="labelsToggle"><span class="otext"><b>Place names</b><small>Countries, regions, cities and towns on the map.</small></span></label>
+          <div class="opt danger"><span class="otext"><b>Reset progress</b><small>Clears every recipe, pin and streak saved in this browser. This can't be undone.</small></span><button class="btn" data-action="reset">Reset</button></div>
+        </div>
+      </article>
+    </section>
   </div>
 
   <footer class="foot">
     Prototype ·
-    <button class="linkbtn" data-action="credits">Credits</button> ·
-    <button class="linkbtn" data-action="reset">Reset progress</button>
+    <button class="linkbtn" data-action="credits">Credits</button>
   </footer>
 </div>
 

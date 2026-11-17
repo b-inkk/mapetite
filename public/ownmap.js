@@ -118,10 +118,19 @@
   const FIRST_LABEL_ZOOM = 3;
   // Smallest town shown at each zoom level; capitals count as three times their size.
   // Small towns wait until you are zoomed well in.
-  const MINPOP = [Infinity, Infinity, Infinity, 5e6, 2e6, 1e6, 4e5, 15e4, 6e4, 2e4, 6000, 1500];
+  const MINPOP = [Infinity, Infinity, Infinity, 3e6, 1e6, 4e5, 15e4, 6e4, 2.5e4, 1e4, 3000, 0];
   const CAPITAL = 3;
-  const ROOM = 7; // clear space kept around every town name, so they don't crowd together
+  const ROOM = 4; // clear space kept around every town name, so they don't crowd together
+  const DISTRICT_ZOOM = 10; // districts of a city are named once you are this far in
   const HALO = "rgba(252,247,236,.9)";
+  // Lettering size follows the size of the place: countries > regions > cities > towns > districts.
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const log10 = (v) => Math.log(Math.max(1, v)) / Math.LN10;
+  const countryPx = (km2) => clamp(8.5 + 1.6 * log10(km2), 13, 22);
+  const regionPx = (km2) => clamp(5.5 + 1.5 * log10(km2), 10.5, 16);
+  const townPx = (pop, capital) => clamp(11 + 0.9 * log10(pop / 1e4), 11.5, 14.5) + (capital ? 0.5 : 0);
+  // A region is named once it spans about 50 px on screen, and until it fills the view.
+  const regionZoom = (km2, lat) => Math.round(Math.log2((50 * 40075 * Math.cos((lat * Math.PI) / 180)) / (256 * Math.sqrt(Math.max(km2, 1)))));
 
   const OwnLabels = L.Layer.extend({
     onAdd: function (map) {
@@ -210,11 +219,11 @@
         return true;
       };
 
-      // 1. Countries: spaced capitals, a touch larger as you zoom in.
-      for (const [name, lng, lat, minL, maxL, rank] of LABELS.countries) {
-        if (z < minL || z > Math.min(maxL + 1, 8)) continue;
-        const px = Math.min(18, (rank <= 2 ? 13 : 12) + Math.max(0, z - minL) * 1.2);
-        each(lng, lat, (x, y) => centred(name.toUpperCase(), x, y, px + "px " + SANS, px, 2.2, "#4a3528", 110 + z * 12));
+      // 1. Countries: spaced capitals, sized by the country's area.
+      for (const [name, lng, lat, minL, maxL, rank, km2] of LABELS.countries) {
+        if (z < Math.min(minL, 4) || z > Math.min(maxL + 2, 8)) continue;
+        const px = countryPx(km2 || 1e5);
+        each(lng, lat, (x, y) => centred(name.toUpperCase(), x, y, px + "px " + SANS, px, px / 6, "#4a3528", 120 + z * 14));
       }
 
       // 2. Towns and cities, largest first. A country's towns stay hidden on the zoomed-out map
@@ -222,26 +231,37 @@
       const min = MINPOP[Math.min(z, MINPOP.length - 1)], towns = [], focus = LABELS.focus || {};
       const eff = (p) => p[3] * (p[4] === 1 ? CAPITAL : 1);
       for (const p of CORE) { if (p[3] * CAPITAL < min) break; if (eff(p) >= min && z >= (focus[p[5]] || 5)) towns.push(p); }
+      const districts = [];
       if (z >= 8) {
         const west = ((ox - 40) / world) * 360 - 180, east = ((ox + W + 40) / world) * 360 - 180;
         for (let cx = Math.floor((west + 180) / 5); cx <= Math.floor((east + 180) / 5); cx++) for (let cy = Math.floor((south + 90) / 5); cy <= Math.floor((north + 90) / 5); cy++) {
           const key = (((cx % 72) + 72) % 72) + "_" + cy, got = cells.get(key);
           if (!got) this._needCell(key);
-          else if (got !== true) for (const p of got) { if (p[3] * 1.4 < min) break; if (p[3] >= min) towns.push(p); }
+          else if (got !== true) for (const p of got) {
+            if (p[4] === 3) { if (z >= DISTRICT_ZOOM) districts.push(p); }
+            else if (p[3] >= min) towns.push(p);
+          }
         }
         towns.sort((a, b) => eff(b) - eff(a));
+        districts.sort((a, b) => b[3] - a[3]);
       }
-      // Every town gets the same lettering; capitals are told apart only by a ringed dot.
+      // Towns share one lettering, sized by population; capitals also get a ringed dot.
       const placeTown = (p, x, y) => {
-        const px = 12.5, cap = p[4] === 1, r = cap ? 3.4 : 2.3;
+        const cap = p[4] === 1, px = townPx(p[3], cap), r = cap ? 3.4 : 2.3;
         const dot = [x - r - 1.5, y - r - 1.5, x + r + 1.5, y + r + 1.5];
         if (!free(dot)) return;
         setFont(px + "px " + SANS, 0);
         const w = ctx.measureText(p[0]).width, h = px * 0.62, gap = r + 3.5;
         const spots = [["left", x + gap, y, x + gap, x + gap + w], ["right", x - gap, y, x - gap - w, x - gap], ["center", x, y - gap - h, x - w / 2, x + w / 2], ["center", x, y + gap + h, x - w / 2, x + w / 2]];
-        for (const [align, tx, ty, x0, x1] of spots) {
-          const box = [x0 - 2, ty - h - 1, x1 + 2, ty + h + 1];
-          if (!free([box[0] - ROOM, box[1] - ROOM, box[2] + ROOM, box[3] + ROOM])) continue;
+        // A name prefers a side where it doesn't sit on another big town's dot (so Ottawa's
+        // name doesn't squeeze out Montreal); if every side would, it takes any free side.
+        const onDot = (b) => bigDots.some((d) => (d[0] !== x || d[1] !== y) && b[0] < d[0] + 4 && b[2] > d[0] - 4 && b[1] < d[1] + 4 && b[3] > d[1] - 4);
+        const fits = (b) => free([b[0] - ROOM, b[1] - ROOM, b[2] + ROOM, b[3] + ROOM]);
+        const boxes = spots.map(([, , ty, x0, x1]) => [x0 - 2, ty - h - 1, x1 + 2, ty + h + 1]);
+        let pick = boxes.findIndex((b) => fits(b) && !onDot(b));
+        if (pick < 0) pick = boxes.findIndex(fits);
+        if (pick >= 0) {
+          const [align, tx, ty] = spots[pick], box = boxes[pick];
           take(dot); take(box);
           ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832);
           ctx.fillStyle = cap ? "#fffaf0" : "#3a302a"; ctx.fill();
@@ -252,6 +272,8 @@
         }
       };
       const thr = Math.max(min, 2500), major = towns.filter((p) => eff(p) >= thr * 5), minor = towns.filter((p) => eff(p) < thr * 5);
+      const bigDots = [];
+      for (const p of major) each(p[2], p[1], (x, y) => bigDots.push([x, y]));
       for (const p of major) each(p[2], p[1], (x, y) => placeTown(p, x, y));
 
       // 3. Oceans, seas and lakes: widely spaced, in the water's own blue. Lakes wait a level longer.
@@ -262,15 +284,20 @@
         each(lng, lat, (x, y) => centred(name, x, y, px + "px " + SANS, px, cls === 0 ? 4 : 2, "#4b7b84", cls === 0 ? 130 : 110));
       }
 
-      // 4. States and provinces: small faint capitals, only once you are well into a country.
-      if (z >= 5 && z <= 9) for (const [name, lng, lat, minL] of LABELS.states) {
-        if (minL + 1 > z) continue;
-        const px = Math.min(12.5, 10.5 + (z - minL - 1) * 0.6);
-        each(lng, lat, (x, y) => centred(name.toUpperCase(), x, y, px + "px " + SANS, px, 1.6, "rgba(112,84,64,.75)", 100));
+      // 4. States, provinces and regions: spaced capitals in a lighter brown, sized by area.
+      // Each appears once it is big enough on screen to read as an area, and goes once it fills the view.
+      if (z >= 4) for (const [name, lng, lat, , km2] of LABELS.states) {
+        const from = Math.max(4, regionZoom(km2, lat));
+        if (z < from || z > Math.min(from + 5, 11)) continue;
+        const px = regionPx(km2);
+        each(lng, lat, (x, y) => centred(name.toUpperCase(), x, y, px + "px " + SANS, px, px / 7, "rgba(112,84,64,.8)", 70 + px * 6));
       }
 
       // 5. Everything smaller
       for (const p of minor) each(p[2], p[1], (x, y) => placeTown(p, x, y));
+
+      // 6. Districts of a city: small spaced capitals with no dot, since they are areas, not points.
+      for (const p of districts) each(p[2], p[1], (x, y) => centred(p[0].toUpperCase(), x, y, "10.5px " + SANS, 10.5, 1.2, "rgba(92,70,54,.85)", 110));
 
       if (this._fade) { this._fade = false; c.classList.remove("in"); void c.offsetWidth; c.classList.add("in"); }
     }
