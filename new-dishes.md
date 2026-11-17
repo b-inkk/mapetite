@@ -1,0 +1,53 @@
+# New dishes (added 17 Nov 2026)
+
+33 dishes appended to `public/data.js` as Dish No. 13–45. With one dish a day from 10 Nov 2026, they run out after **24 Dec 2026**. The first 12 dishes are unchanged and in their original order.
+
+The new dishes per continent: Asia 8, Europe 7, North America 6 (two of them Caribbean), South America 5, Africa 4, Oceania 3.
+
+Each origin story was checked against its Wikipedia article (English, or Spanish for chorrillana). The second source in each row is either a reference that article cites for the origin claim or, for reina pepiada, thieboudienne, dim sim and jerk pork, a source found by web search. I read the Wikipedia text and the search summaries, not every linked source in full. Every photo is a freely licensed Wikimedia Commons file. The author and licence come from the file page's metadata, and each image URL and file page was checked to resolve on 17 Nov 2026.
+
+| No. | Dish | Origin (pin radius) | Main source(s) | Photo (licence) |
+| --- | --- | --- | --- | --- |
+| 13 | Mapo tofu | Chengdu, China (40 km) | [Wikipedia: Mapo tofu](https://en.wikipedia.org/wiki/Mapo_tofu); Fuchsia Dunlop, *Land of Plenty* | ZhengZhou (CC BY-SA 4.0) |
+| 14 | Nachos | Piedras Negras, Mexico (40) | [Wikipedia: Nachos](https://en.wikipedia.org/wiki/Nachos); [Texas Highways](https://texashighways.com/travel-news/on-national-nachos-day-dig-into-the-history-of-the-beloved-dish/) | chee.hong (CC BY 2.0) |
+| 15 | Sachertorte | Vienna, Austria (40) | [Wikipedia: Sachertorte](https://en.wikipedia.org/wiki/Sachertorte); [DW](https://www.dw.com/de/wie-die-sachertorte-zu-ihrem-namen-kam/a-36824714) | David Monniaux (CC BY-SA 3.0) |
+| 16 | Thieboudienne | Saint-Louis, Senegal (40) | [Wikipedia: Thieboudienne](https://en.wikipedia.org/wiki/Thieboudienne); [Le Petit Journal](https://lepetitjournal.com/dakar/thieboudienne-le-plat-qui-raconte-le-senegal-458041) (Penda Mbaye tradition) | Alweaver2 (CC BY-SA 4.0) |
+| 17 | Reina pepiada | Caracas, Venezuela (40) | [El Ciudadano](https://www.elciudadano.com/latinoamerica/venezuela/una-reina-pepiada-para-homenajear-a-la-primera-miss-mundo/10/20/); [La Nación](https://www.lanacion.com.ar/estados-unidos/la-receta-original-de-la-reina-pepiada-la-popular-arepa-que-viene-de-un-pequeno-pueblo-venezolano-nid08092025/); [Wikipedia: Susana Duijm](https://en.wikipedia.org/wiki/Susana_Duijm) | Mitdralla (CC BY-SA 4.0) |
+| 18 | Lamington | Brisbane / Toowoomba, Australia (70, covers both) | [Wikipedia: Lamington](https://en.wikipedia.org/wiki/Lamington); [ABC](https://www.abc.net.au/life/everything-you-need-to-know-about-lamingtons-australian-cake/10720880) | jules (CC BY 2.0) |
+| 19 | Vada pav | Dadar, Mumbai, India (40) | [Wikipedia: Vada pav](https://en.wikipedia.org/wiki/Vada_pav); [NPR](https://www.npr.org/sections/thesalt/2016/11/04/500539626/meet-mumbais-iconic-veggie-burger) | Rutvi Mistry (CC BY-SA 4.0) |
+| 20 | Currywurst | Charlottenburg, Berlin, Germany (40) | [Wikipedia: Currywurst](https://en.wikipedia.org/wiki/Currywurst); [New York Times](https://www.nytimes.com/2011/01/27/world/europe/27berlin.html) | Ziko van Dijk (CC BY-SA 4.0) |
+| 21 | Hawaiian pizza | Chatham, Ontario, Canada (40) | [Wikipedia: Hawaiian pizza](https://en.wikipedia.org/wiki/Hawaiian_pizza); [CBC News](https://www.cbc.ca/news/hawaiian-pizza-sam-panopoulos-1.4155044) | Janine from Mililani (CC BY 2.0) |
+| 22 | Hawawshi | Cairo, Egypt (40) | [Wikipedia: Hawawshi](https://en.wikipedia.org/wiki/Hawawshi); [Youm7](https://www.youm7.com/3296740) | Mkevy (CC BY-SA 4.0) |
+| 23 | Chorrillana | Valparaíso, Chile (40) | [Wikipedia (es): Chorrillana](https://es.wikipedia.org/wiki/Chorrillana); Manuel Peña Muñoz, *Los cafés literarios en Chile* (2001) | Osmar Valdebenito (CC BY-SA 2.0) |
+| 24 | Xiaolongbao | Nanxiang, Shanghai, China (40) | [Wikipedia: Xiaolongbao](https://en.wikipedia.org/wiki/Xiaolongbao); [SCMP](https://www.scmp.com/lifestyle/food-drink/article/1129426/legends-two-stories-behind-xiaolongbao) | Peachyeung316 (CC BY-SA 4.0) |
+| 25 | Tiramisu | Treviso, Italy (40) | [Wikipedia: Tiramisu](https://en.wikipedia.org/wiki/Tiramisu); [The Telegraph](https://www.telegraph.co.uk/news/2016/05/17/italian-regions-battle-over-who-invented-tiramisu-in-long-runnin/) | Raffaele Diomede (CC BY 2.0) |
+| 26 | Philly cheesesteak | South Philadelphia, USA (40) | [Wikipedia: Cheesesteak](https://en.wikipedia.org/wiki/Cheesesteak); Library Company of Philadelphia, *The Larder Invaded* (1987) | Smuconlaw (CC BY-SA 4.0) |
+| 27 | Dim sim | Melbourne, Australia (40) | [Wikipedia: Dim sim](https://en.wikipedia.org/wiki/Dim_sim); [ABC News](https://www.abc.net.au/news/2016-02-08/dim-sim-invention-a-story-of-chinese-australian-history/7148450) | Finbar.concaig (CC BY-SA 4.0) |
+| 28 | Sisig | Angeles City, Philippines (40) | [Wikipedia: Sisig](https://en.wikipedia.org/wiki/Sisig) (Angeles City Ordinance No. 405, 2017) | Joy L. Cruz (CC BY-SA 4.0) |
+| 29 | Tangia | Marrakesh, Morocco (40) | [Wikipedia: Tangia](https://en.wikipedia.org/wiki/Tangia) | Adam Harangozó (CC BY-SA 4.0) |
+| 30 | Bauru sandwich | São Paulo, Brazil (40) | [Wikipedia: Bauru (sandwich)](https://en.wikipedia.org/wiki/Bauru_(sandwich)); [Ponto Chic](http://www.pontochic.com.br) | Rodrigoalves11 (CC BY-SA 4.0) |
+| 31 | Cassoulet | Castelnaudary, France (50: small town) | [Wikipedia: Cassoulet](https://en.wikipedia.org/wiki/Cassoulet); Confrérie du Cassoulet (archived); Elizabeth David | BrokenSphere (CC BY-SA 3.0) |
+| 32 | Doubles | Princes Town, Trinidad and Tobago (40) | [Wikipedia: Doubles (food)](https://en.wikipedia.org/wiki/Doubles_(food)); [BBC Travel](https://www.bbc.com/travel/article/20210526-doubles-trinidads-favourite-street-food) | Grueslayer (CC BY-SA 4.0) |
+| 33 | Army base stew (budae-jjigae) | Uijeongbu, South Korea (40) | [Wikipedia: Budae-jjigae](https://en.wikipedia.org/wiki/Budae-jjigae); [Tasting Table](https://www.tastingtable.com/1066723/budae-jjigae-the-korean-army-base-stew-that-became-a-comfort-food/) | T.Tseng (CC BY 2.0) |
+| 34 | Francesinha | Porto, Portugal (40) | [Wikipedia: Francesinha](https://en.wikipedia.org/wiki/Francesinha); [Observador](https://observador.pt/2018/06/10/porque-nao-chamar-lhe-francesinha-a-historia-de-como-foi-batizada-a-famosa-iguaria-portuense/) | Bex Walton (CC BY 2.0) |
+| 35 | Peruvian roast chicken (pollo a la brasa) | Lima, Peru (40) | [Wikipedia: Pollo a la brasa](https://en.wikipedia.org/wiki/Pollo_a_la_brasa); [Peru.info](https://peru.info/en-us/gastronomy/news/2/13/the-history-and-preparation-of-this-very-peruvian-dish---pollo-a-la-brasa---rotisserie-chicken-) | Dtarazona (CC BY-SA 3.0) |
+| 36 | Gatsby | Athlone, Cape Town, South Africa (40) | [Wikipedia: Gatsby (sandwich)](https://en.wikipedia.org/wiki/Gatsby_(sandwich)); [News24](https://www.news24.com/news24/SouthAfrica/News/pics-rolled-or-on-a-roll-cape-towns-famous-gatsby-gets-a-new-look-20210515) | HelenOnline (CC BY-SA 3.0) |
+| 37 | Chilli crab | Kallang, Singapore (40) | [Wikipedia: Chilli crab](https://en.wikipedia.org/wiki/Chilli_crab); [CNA](https://www.channelnewsasia.com/cna-insider/singapore-malaysia-chilli-crab-bak-kut-teh-nasi-lemak-cendol-3436971) | megawatts86 (CC BY-SA 2.0) |
+| 38 | Chiles en nogada | Puebla, Mexico (40) | [Wikipedia: Chiles en nogada](https://en.wikipedia.org/wiki/Chiles_en_nogada); [New York Times](https://www.nytimes.com/2019/09/09/dining/chiles-en-nogada.html) | Jessica Toledo (CC BY-SA 4.0) |
+| 39 | Chicken tikka masala | Glasgow, UK (40) | [Wikipedia: Chicken tikka masala](https://en.wikipedia.org/wiki/Chicken_tikka_masala); [BBC News](https://news.bbc.co.uk/2/hi/uk_news/scotland/glasgow_and_west/8161812.stm) | Michael Hays (CC BY 2.0) |
+| 40 | Pie floater | Adelaide, Australia (40) | [Wikipedia: Pie floater](https://en.wikipedia.org/wiki/Pie_floater); [Australian Food Timeline](https://australianfoodtimeline.com.au/pie-floater-invented/) (Port Pirie claim) | Heidibidey (CC BY 3.0) |
+| 41 | Cao lau | Hội An, Vietnam (40) | [Wikipedia: Cao lầu](https://en.wikipedia.org/wiki/Cao_l%E1%BA%A7u); [Thanh Niên](https://thanhnien.vn/doi-song/am-thuc/cao-lau-hoi-an-dac-biet-the-nao-703553.html) | Chainwit. (CC BY 4.0) |
+| 42 | Ajiaco | Bogotá, Colombia (40) | [Wikipedia: Ajiaco](https://en.wikipedia.org/wiki/Ajiaco) | Mauricio Giraldo (CC BY-SA 2.0) |
+| 43 | Bircher muesli | Zürich, Switzerland (40) | [Wikipedia: Muesli](https://en.wikipedia.org/wiki/Muesli); [BBC Travel](http://www.bbc.com/travel/story/20170808-how-switzerland-transformed-breakfast); Swiss Culinary Heritage | Bricetofly (CC0) |
+| 44 | Jerk pork | Boston Bay, Jamaica (40) | [Wikipedia: Jerk (cooking)](https://en.wikipedia.org/wiki/Jerk_(cooking)); [Caribbean Beat](https://www.caribbean-beat.com/issue-7/little-piggie-went-pork-pit); [Smithsonian](https://www.smithsonianmag.com/arts-culture/brief-history-jamaican-jerk-180976597/) | Xaymacan (CC BY-SA 4.0) |
+| 45 | İskender kebab | Bursa, Turkey (40) | [Wikipedia: İskender kebap](https://en.wikipedia.org/wiki/%C4%B0skender_kebap); Kebapçı İskender (family trademark) | Garrett Ziegler (CC BY-SA 4.0) |
+
+## Things to know
+
+- **Weakest-sourced origins:** reina pepiada (only news and food sites, no scholarly source), thieboudienne (oral tradition) and jerk pork (Boston Bay is "where jerk was first sold", not provably where it was born). Each says so in its `disputed` text.
+- **No single inventor:** ajiaco and tangia are credited to their city, not to a person.
+- **Disputed origins** are in `disputed` for Sachertorte, thieboudienne, reina pepiada, lamington, vada pav, Hawaiian pizza, hawawshi, chorrillana, xiaolongbao, tiramisu, cheesesteak, dim sim, Bauru, cassoulet, budae-jjigae, chilli crab, chiles en nogada, chicken tikka masala, pie floater, ajiaco and jerk pork.
+- **Dish names containing a place** (Hawaiian pizza, Philly cheesesteak, Bauru sandwich, Bircher muesli) work like Buffalo wings did. The hints never name the place. The Bauru entry warns that the town of Bauru is not where the sandwich was born.
+- **`local` in NAMES** is left out where the home-country name matches the English one (as with Tarte Tatin and Poutine), so the reveal doesn't show the same name twice.
+- **Caribbean dishes** (doubles, jerk pork) use `continent: "North America"`, which matches `geo.js`.
+- The photos for chilli crab, chiles en nogada and ajiaco link the original file rather than a 960 px thumbnail, because those originals are narrower than 960 px (the same approach the chivito entry uses).

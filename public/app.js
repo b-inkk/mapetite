@@ -6,8 +6,10 @@
   const MAX_PINS = 5;
   // ?profile=name keeps a separate save, handy for testing without touching your own progress.
   const KEY = "miseenmap.v2" + (new URLSearchParams(location.search).get("profile") || "");
-  const EPOCH = new Date(2026, 10, 1); // dish No. 1 was "today" on 1 Nov 2026
-  const BORDERS_URL = "https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json";
+  // Launch day: Dish No. 1 is released on this date and one new dish follows every day after.
+  // Past dishes stay free to play in the Archive; future ones stay hidden until their day.
+  const EPOCH = new Date(2026, 10, 10); // 10 Nov 2026
+  const BORDERS_URL = "map/countries-50m.json";
 
   const $ = (s, r = document) => r.querySelector(s);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -18,7 +20,13 @@
   const midnight = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
   const dayNum = (d = new Date()) => Math.round((midnight(d) - EPOCH) / 864e5);
   const dateKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-  const todayIdx = ((dayNum() % N) + N) % N;
+  // How many dishes are out so far. Once the written dishes run out, the newest one stays as
+  // today's dish until more are added to data.js.
+  const RELEASED = Math.max(1, Math.min(N, dayNum() + 1));
+  if (dayNum() + 1 > N) console.warn(`Mapetite has run out of new dishes: day ${dayNum() + 1}, but only ${N} written.`);
+  const todayIdx = RELEASED - 1;
+  const OUT = DISHES.slice(0, RELEASED); // dishes released so far
+  const dishDate = (i) => { const d = new Date(EPOCH); d.setDate(d.getDate() + i); return d.toLocaleDateString("en-GB", { day: "numeric", month: "short" }); };
   const todayLabel = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long" });
 
   /* ---------- Saved state ---------- */
@@ -52,7 +60,15 @@
       country: guard(() => { tone(523, 0.16, 0.14); tone(784, 0.3, 0.3); }),
       win: guard(() => [523, 659, 784, 1047].forEach((f, i) => tone(f, 0.16 + i * 0.11, 0.34, { vol: 0.16 }))),
       lose: guard(() => { tone(330, 0.16, 0.26); tone(247, 0.42, 0.5); }),
-      ink: guard(() => tone(1300, 0, 0.05, { type: "sine", vol: 0.04 }))
+      ink: guard(() => tone(1300, 0, 0.05, { type: "sine", vol: 0.04 })),
+      // A soft paper swish: a short burst of filtered noise that swells and fades.
+      page: guard(() => {
+        const c = ac(), n = Math.floor(c.sampleRate * 0.42), buf = c.createBuffer(1, n, c.sampleRate), d = buf.getChannelData(0);
+        for (let i = 0; i < n; i++) { const t = i / n; d[i] = (Math.random() * 2 - 1) * Math.pow(Math.sin(Math.PI * Math.pow(t, 0.7)), 2); }
+        const src = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+        src.buffer = buf; f.type = "bandpass"; f.frequency.setValueAtTime(1400, c.currentTime); f.frequency.linearRampToValueAtTime(3200, c.currentTime + 0.4); f.Q.value = 0.6; g.gain.value = 0.09;
+        src.connect(f).connect(g).connect(c.destination); src.start();
+      })
     };
   })();
   const resOf = (d) => state.results[d.id] || { guesses: [], done: false, won: false };
@@ -244,82 +260,16 @@
   }
 
   /* ---------- Map ---------- */
-  // Stamen Watercolor base with an optional place-name overlay (served by Stadia Maps:
-  // free on localhost, needs an API key once the site is hosted).
-  const BASE_URL = "https://tiles.stadiamaps.com/tiles/stamen_watercolor/{z}/{x}/{y}.jpg";
-  const LABELS_URL = "https://tiles.stadiamaps.com/tiles/stamen_terrain_labels/{z}/{x}/{y}{r}.png";
-  const tileOpts = { maxZoom: 16, attribution: '&copy; <a href="https://stadiamaps.com/">Stadia Maps</a> &copy; <a href="https://stamen.com/">Stamen Design</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' };
-  const borderStyle = { color: "#5b4233", weight: 0.8, opacity: 0.5, fill: false, interactive: false };
-  const addBorders = (m) => L.geoJSON(countries.filter((c) => c.id !== "010").map((c) => c.feature), { style: borderStyle, interactive: false }).addTo(m);
+  // The map is drawn by ownmap.js from open data (Natural Earth shapes, GeoNames towns):
+  // no map company, no key, and every place name in English.
   const pinIcon = (cls, label) => L.divIcon({ className: "", html: `<span class="mpin ${cls}"><b>${label}</b></span>`, iconSize: [26, 26], iconAnchor: [13, 32] });
   const homeIcon = L.divIcon({ className: "", html: '<span class="home">★</span>', iconSize: [34, 34], iconAnchor: [17, 17] });
 
-  // Stadia only serves a hosted site once its domain is added in the Stadia dashboard.
-  // Until then its tiles fail, so the map switches to the standard OpenStreetMap tiles
-  // (names are drawn into them, so the separate label layer is dropped). OSM's tile
-  // servers are only for light use, so this is a stopgap for testing, not for launch.
-  const FALLBACK = { base: "https://tile.openstreetmap.org/{z}/{x}/{y}.png" };
-  const stadiaLayers = [];
-  let usingFallback = false;
-  function stadia(url, opts, kind) {
-    const layer = L.tileLayer(url, opts);
-    let fails = 0;
-    layer.on("tileerror", () => { if (++fails >= 2) useFallback(); });
-    stadiaLayers.push([layer, kind]);
-    return layer;
-  }
-  function useFallback() {
-    if (usingFallback) return;
-    usingFallback = true;
-    stadiaLayers.forEach(([layer, kind]) => {
-      if (kind === "labels") { if (layer._map) layer._map.removeLayer(layer); return; }
-      layer.options.maxZoom = 19;
-      layer.setUrl(FALLBACK.base);
-    });
-    $(".leaflet-tile-pane") && document.querySelectorAll(".leaflet-tile-pane").forEach((p) => p.classList.add("osm"));
-  }
-
-  const map = L.map("map", { worldCopyJump: true, minZoom: 2, maxZoom: 12 }).setView([25, 10], 2);
-  stadia(BASE_URL, tileOpts, "base").addTo(map);
-  // A refused Stadia tile still arrives as an image (a "401" picture), so tile errors don't
-  // catch it. Ask for one tile up front and switch to CARTO if Stadia says no.
-  fetch("https://tiles.stadiamaps.com/tiles/stamen_watercolor/2/2/1.jpg")
-    .then((r) => { if (!r.ok) useFallback(); })
-    .catch(useFallback);
-  // Place names sit in their own pane above the borders, and the borders fade at the
-  // zoom levels where names are densest so the two don't fight.
-  const labelPane = map.createPane("labels");
-  labelPane.style.zIndex = 450;
-  labelPane.style.pointerEvents = "none";
-  const labelLayer = stadia(LABELS_URL, { maxZoom: 16, pane: "labels" }, "labels");
-  let borderLayer = null;
-  function styleBorders() {
-    if (!borderLayer) return;
-    const z = map.getZoom();
-    borderLayer.setStyle({ opacity: !state.prefs.labels ? 0.55 : z <= 3 ? 0.45 : z <= 6 ? 0.2 : 0.4 });
-  }
-  map.on("zoomend", () => styleTowns());
-  map.on("zoomend", styleBorders);
-
-  // Small towns the map provider doesn't label. A dish's tiny hometown goes here together with
-  // its neighbours, so the hometown isn't the only added name. Shown when zoomed in.
-  const townLayer = L.layerGroup();
-  (window.EXTRA_TOWNS || []).forEach((t) => L.marker([t.lat, t.lng], {
-    pane: "labels", interactive: false, keyboard: false,
-    icon: L.divIcon({ className: "town", html: `<i></i><span>${esc(t.name)}</span>`, iconSize: [0, 0] })
-  }).addTo(townLayer));
-  function styleTowns() {
-    if (state.prefs.labels && map.getZoom() >= 9) townLayer.addTo(map); else map.removeLayer(townLayer);
-  }
-  function setTiles() {
-    if (state.prefs.labels && !usingFallback) labelLayer.addTo(map); else map.removeLayer(labelLayer);
-    styleBorders();
-    styleTowns();
-  }
+  const map = L.map("map", { worldCopyJump: true, minZoom: 2, maxZoom: OwnMap.maxZoom, attributionControl: false }).setView([25, 10], 2);
+  const ownMap = OwnMap.addTo(map);
+  function setTiles() { ownMap.setLabels(state.prefs.labels); }
   setTiles();
   const gl = L.layerGroup().addTo(map);
-  map.attributionControl.setPrefix(false);
-  map.attributionControl.getContainer().addEventListener("click", (e) => { if (e.target.tagName !== "A") e.currentTarget.classList.toggle("open"); });
   window.__map = map; // exposed for debugging in the browser console
   if (window.ResizeObserver) new ResizeObserver(() => map.invalidateSize()).observe(map.getContainer());
 
@@ -333,6 +283,19 @@
     sfx.place();
   });
 
+  // The journey so far: a dotted trail from each pin to the next, like a route on an old map.
+  const TRAIL = { color: "#4a3528", weight: 2.4, opacity: 0.55, dashArray: "0.5 7", lineCap: "round", interactive: false };
+  function growTrail(a, b) {
+    const line = L.polyline([a, a], TRAIL).addTo(gl), t0 = performance.now(), dur = 700;
+    const step = (now) => {
+      if (!line._map) return;
+      const t = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - t, 3);
+      line.setLatLngs([a, [a[0] + (b[0] - a[0]) * e, a[1] + (b[1] - a[1]) * e]]);
+      if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
   function clearDraft() { if (draft) { map.removeLayer(draft); draft = null; } }
 
   function drawGame(fit) {
@@ -343,6 +306,11 @@
       const c = countries.find((x) => x.id === o.iso);
       if (c) L.geoJSON(c.feature, { interactive: false, style: { color: "#55632b", weight: 2.5, dashArray: "6 5", fillColor: "#6d7b3c", fillOpacity: 0.1 } }).addTo(gl);
     }
+    const pts = res.guesses.map((g) => [g.lat, g.lng]);
+    const growLast = justDropped > 0 && justDropped === pts.length - 1;
+    const settled = growLast ? pts.slice(0, -1) : pts;
+    if (settled.length > 1) L.polyline(settled, TRAIL).addTo(gl);
+    if (growLast) growTrail(pts[pts.length - 2], pts[pts.length - 1]);
     res.guesses.forEach((g, i) => L.marker([g.lat, g.lng], { icon: pinIcon(heat(g) + (i === justDropped ? " new" : ""), i + 1), interactive: false }).addTo(gl));
     if (justDropped >= 0) {
       const g = res.guesses[justDropped];
@@ -432,9 +400,6 @@
     countries = topojson.feature(topo, topo.objects.countries).features
       .filter((f) => f.geometry)
       .map((f) => { const wrapped = unwrap(f.geometry); return { id: f.id, name: f.properties.name, geom: f.geometry, bbox: bboxOf(f.geometry), wrapped, feature: f }; });
-    borderLayer = addBorders(map);
-    styleBorders();
-    if (atlasMap) addBorders(atlasMap);
     drawGame(false);
   }).catch(() => { $("#geoWarn").hidden = false; });
 
@@ -457,42 +422,54 @@
     const action = mode === "cook" ? "read" : "play";
     return `<button class="card" data-action="${action}" data-idx="${i}">
       <img src="${esc(d.image.url)}" alt="" loading="lazy">${tag}${isFav(d) ? '<span class="heart">♥</span>' : ""}
-      <span class="no">Dish No. ${i + 1}</span><span class="nm">${name}</span><span class="sub">${sub}</span></button>`;
+      <span class="no">Dish No. ${i + 1}<em>${dishDate(i)}</em></span><span class="nm">${name}</span><span class="sub">${sub}</span></button>`;
+  }
+
+  function slotHTML(d, i) {
+    const res = resOf(d);
+    return `<button class="card slot" data-action="play" data-idx="${i}"><span class="hole"><span>?</span></span>
+      <span class="no">Dish No. ${i + 1}</span><span class="nm">${i === todayIdx ? "Today's dish" : "Not collected yet"}</span>
+      <span class="sub">${res.guesses.length ? `${res.guesses.length} of ${MAX_PINS} pins used · carry on` : `${dishDate(i)} · tap to play`}</span></button>`;
   }
 
   function renderCookbook() {
     document.querySelectorAll("[data-filter]").forEach((b) => b.classList.toggle("on", b.dataset.filter === cookFilter));
-    const items = DISHES.map((d, i) => [d, i]).filter(([d]) => {
+    const got = OUT.filter((d) => resOf(d).done).length;
+    $("#collectCount").innerHTML = `<b>${got}</b> of ${RELEASED} recipes collected<span class="track"><span class="fill" style="width:${(got / RELEASED) * 100}%"></span></span>`;
+    // "All" is the whole album: collected recipes, plus an empty slot for every released dish
+    // not cooked yet, which opens it to play.
+    const items = OUT.map((d, i) => [d, i]).filter(([d]) => {
       const r = resOf(d);
-      return r.done && (cookFilter === "all" || (cookFilter === "fav" && isFav(d)) || (cookFilter === "found" && r.won));
+      if (cookFilter === "all") return true;
+      return r.done && ((cookFilter === "fav" && isFav(d)) || (cookFilter === "found" && r.won));
     });
     $("#cookbookCards").innerHTML = items.length
-      ? items.map(([d, i]) => cardHTML(d, i, "cook")).join("")
-      : `<p class="empty">${cookFilter === "all" ? "No recipes yet. Finish today's dish and it will be pasted in here." : "Nothing under this filter yet."}</p>`;
+      ? items.map(([d, i]) => resOf(d).done ? cardHTML(d, i, "cook") : slotHTML(d, i)).join("")
+      : `<p class="empty">Nothing under this filter yet.</p>`;
   }
 
   function renderArchive() {
-    $("#archiveCards").innerHTML = DISHES.map((d, i) => cardHTML(d, i, "archive")).join("");
+    // Newest first. Every past dish is free to play; tomorrow's shows as a sealed card.
+    const next = RELEASED < N ? `<div class="card sealed"><span class="hole"><span>✉</span></span><span class="no">Dish No. ${RELEASED + 1}</span><span class="nm">Tomorrow's dish</span><span class="sub">Inks in at midnight</span></div>` : "";
+    $("#archiveCards").innerHTML = next + OUT.map((d, i) => [d, i]).reverse().map(([d, i]) => cardHTML(d, i, "archive")).join("");
   }
 
   let atlasMap = null, atlasLayer = null;
   function renderAtlas() {
     if (!atlasMap) {
-      atlasMap = L.map("atlasMap", { worldCopyJump: true, minZoom: 2, maxZoom: 8 }).setView([25, 10], 2);
-      const atlasTiles = stadia(BASE_URL, tileOpts, "base").addTo(atlasMap);
-      if (usingFallback) { atlasTiles.setUrl(FALLBACK.base); atlasMap.getPane("tilePane").classList.add("osm"); }
-      if (countries) addBorders(atlasMap);
+      atlasMap = L.map("atlasMap", { worldCopyJump: true, minZoom: 2, maxZoom: 8, attributionControl: false }).setView([25, 10], 2);
+      OwnMap.addTo(atlasMap).setLabels(true);
       atlasLayer = L.layerGroup().addTo(atlasMap);
       atlasMap.getContainer().classList.add("done");
     }
     atlasLayer.clearLayers();
-    const found = DISHES.filter((d) => resOf(d).won);
+    const found = OUT.filter((d) => resOf(d).won);
     found.forEach((d) => L.marker([d.origin.lat, d.origin.lng], { icon: homeIcon }).addTo(atlasLayer).bindPopup(`<b>${esc(d.name)}</b><br>${esc(d.origin.place)}, ${esc(d.origin.country)}`));
-    const conts = [...new Set(DISHES.map((d) => d.continent))];
+    const conts = [...new Set(OUT.map((d) => d.continent))];
     $("#atlasSummary").innerHTML = `
-      <div class="big">${found.length} <small>of ${N} hometowns found</small></div>
+      <div class="big">${found.length} <small>of ${RELEASED} hometowns found</small></div>
       <div class="bars">${conts.map((c) => {
-        const all = DISHES.filter((d) => d.continent === c), got = all.filter((d) => resOf(d).won).length;
+        const all = OUT.filter((d) => d.continent === c), got = all.filter((d) => resOf(d).won).length;
         return `<div class="bar"><span>${esc(c)}</span><span class="track"><span class="fill" style="display:block;width:${(got / all.length) * 100}%"></span></span><span class="n">${got}/${all.length}</span></div>`;
       }).join("")}</div>
       ${found.length ? `<ul class="stamps">${found.map((d) => `<li><b>${esc(d.name)}</b> · ${esc(d.origin.place)}, ${esc(d.origin.country)}</li>`).join("")}</ul>` : `<p class="empty">Find a dish's hometown to earn your first stamp.</p>`}`;
@@ -505,8 +482,11 @@
     const firsts = done.map((r) => r.guesses[0].km);
     const best = firsts.length ? `${fmt(Math.min(...firsts))} km` : "–";
     const tile = (v, k) => `<div class="tile"><div class="v">${v}</div><div class="k">${k}</div></div>`;
-    const maxBar = Math.max(1, ...[1, 2, 3, 4, 5].map((n) => won.filter((r) => r.guesses.length === n).length), done.length - won.length);
-    const row = (label, n) => `<div class="bar"><span>${label}</span><span class="track"><span class="fill" style="display:block;width:${(n / maxBar) * 100}%"></span></span><span class="n">${n}</span></div>`;
+    const counts = [1, 2, 3, 4, 5].map((n) => won.filter((r) => r.guesses.length === n).length).concat(done.length - won.length);
+    const maxBar = Math.max(1, ...counts);
+    // The row for the dish on the table right now is highlighted once it is finished.
+    const now = resOf(cur), hl = now.done ? (now.won ? now.guesses.length - 1 : 5) : -1;
+    const row = (label, i) => `<div class="drow${i === hl ? " hl" : ""}"><span class="dn">${label}</span><span class="dtrack"><span class="dfill${counts[i] ? "" : " zero"}" style="width:${counts[i] ? Math.max(9, (counts[i] / maxBar) * 100) : 0}%"><b>${counts[i]}</b></span></span></div>`;
     $("#statsBody").innerHTML = `
       <div class="tiles">
         ${tile(done.length, "Dishes played")}
@@ -516,13 +496,106 @@
         ${tile(avg, "Average pins")}
         ${tile(best, "Closest first pin")}
       </div>
-      <div class="dist"><h3>Pins needed</h3><div class="bars">
-        ${[1, 2, 3, 4, 5].map((n) => row(`${n} pin${n > 1 ? "s" : ""}`, won.filter((r) => r.guesses.length === n).length)).join("")}
-        ${row("Missed", done.length - won.length)}
+      <div class="dist"><h3>Pins needed</h3><div class="drows">
+        ${[1, 2, 3, 4, 5].map((n, i) => row(n, i)).join("")}
+        ${row("Missed", 5)}
       </div></div>`;
   }
 
+  // Changing tabs turns a page: the outgoing page lifts off at the spine and lands on the
+  // other side showing the new page's back. Built from copies of the two views, so nothing
+  // real moves; the copies are removed when the turn ends.
+  const ORDER = ["play", "cookbook", "atlas", "archive", "stats"];
+  let curView = null, endFlip = null;
+  const calm = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function copyView(v) {
+    const c = v.cloneNode(true);
+    c.removeAttribute("id"); c.querySelectorAll("[id]").forEach((e) => e.removeAttribute("id"));
+    const from = v.querySelectorAll("canvas"), to = c.querySelectorAll("canvas");
+    from.forEach((src, i) => { try { to[i].width = src.width; to[i].height = src.height; to[i].getContext("2d").drawImage(src, 0, 0); } catch (e) {} });
+    c.hidden = false;
+    return c;
+  }
+  // Where the spine is, measured from the view's left edge (null when the view is one page).
+  function spineOf(v) {
+    const left = v.querySelector(".page.left"), r = v.getBoundingClientRect();
+    if (!left) return null;
+    const x = left.getBoundingClientRect().right - r.left;
+    return x < r.width - 20 ? x : null;
+  }
+  // Four layers, all copies; the real new page stays invisible until the leaf has landed:
+  //   under  the new page on the turning side, revealed as the leaf lifts off it
+  //   still  the old page on the other side, covered as the leaf comes down on it
+  //   leaf   one sheet: the old page's turning half on the front, the new page's other half on the back
+  // Every face is backed with paper and sized to the taller of the two pages, so the sheet is
+  // opaque and the same size on both sides. Shading runs on the leaf's own clock.
+  function turnPage(old, oldCopy, oldBox, oldSpine, fresh, forward) {
+    const book = $(".book"), bookBox = book.getBoundingClientRect(), W = oldBox.width;
+    const newBox = fresh.getBoundingClientRect(), H = Math.max(oldBox.height, newBox.height);
+    let spine = oldSpine != null ? oldSpine : spineOf(fresh);
+    if (spine == null) spine = window.innerWidth <= 900 ? (forward ? 0 : W) : W / 2; // phones: turn the whole page
+    const top = oldBox.top - bookBox.top;
+    const wrap = document.createElement("div");
+    wrap.className = "flip";
+    Object.assign(wrap.style, { left: oldBox.left - bookBox.left + "px", top: top + "px", width: W + "px", height: H + "px", perspectiveOrigin: spine + "px 50%" });
+    const left = `inset(0 ${W - spine}px 0 0)`, right = `inset(0 0 0 ${spine}px)`;
+    const turnSide = forward ? right : left, stillSide = forward ? left : right;
+    // Shadow that gathers at the spine: dark at the fold, fading out across the page.
+    const fold = (side) => side === right
+      ? `linear-gradient(90deg, transparent ${spine}px, rgba(40,24,12,.55) ${spine}px, transparent ${spine + (W - spine) * 0.6}px)`
+      : `linear-gradient(90deg, transparent ${spine * 0.4}px, rgba(40,24,12,.55) ${spine}px, transparent ${spine}px)`;
+    const face = (node, w, clip, cls, shade) => {
+      const f = document.createElement("div");
+      f.className = "face " + cls;
+      Object.assign(f.style, { width: W + "px", height: H + "px", clipPath: clip, transformOrigin: spine + "px 50%" });
+      Object.assign(node.style, { width: w + "px", margin: "0" });
+      const s = document.createElement("div"); s.className = "shade";
+      if (shade) s.style.background = shade;
+      f.append(node, s);
+      return f;
+    };
+    const under = face(copyView(fresh), newBox.width, turnSide, "under", fold(turnSide));
+    const still = face(copyView(old), W, stillSide, "still", fold(stillSide));
+    const leaf = document.createElement("div");
+    leaf.className = "leaf"; leaf.style.transformOrigin = spine + "px 50%";
+    const front = face(oldCopy, W, turnSide, "front");
+    const back = face(copyView(fresh), newBox.width, stillSide, "back");
+    back.style.transform = "rotateY(180deg)";
+    leaf.append(front, back);
+    wrap.append(under, still, leaf);
+    book.appendChild(wrap);
+    // Hold the book at the taller height for the turn, and hide the real page until the end.
+    fresh.style.visibility = "hidden";
+    book.style.minHeight = top + H + 10 + "px";
+    // A finger lifts the page briskly, it glides over the top, then settles onto the other side.
+    const dur = 820, ease = "cubic-bezier(.42,.08,.26,1)", turn = forward ? -180 : 180;
+    const run = (el, frames) => el.animate(frames, { duration: dur, easing: ease, fill: "forwards" });
+    const anims = [
+      run(leaf, [{ transform: "rotateY(0deg)" }, { transform: `rotateY(${turn}deg)` }]),
+      // The leaf darkens as it turns edge-on to the light, and brightens as it opens out again.
+      run(front.querySelector(".shade"), [{ opacity: 0 }, { opacity: 0.5, offset: 0.5 }, { opacity: 0.5 }]),
+      run(back.querySelector(".shade"), [{ opacity: 0.5 }, { opacity: 0.5, offset: 0.5 }, { opacity: 0 }]),
+      // Its shadow leaves the page underneath, then falls across the page it lands on.
+      run(under.querySelector(".shade"), [{ opacity: 0.8 }, { opacity: 0, offset: 0.45 }, { opacity: 0 }]),
+      run(still.querySelector(".shade"), [{ opacity: 0 }, { opacity: 0, offset: 0.55 }, { opacity: 0.8, offset: 0.9 }, { opacity: 0 }])
+    ];
+    sfx.page();
+    let done = false;
+    endFlip = () => {
+      if (done) return; done = true;
+      anims.forEach((a) => a.cancel()); wrap.remove();
+      fresh.style.visibility = ""; book.style.minHeight = "";
+      endFlip = null;
+    };
+    anims[0].onfinish = endFlip;
+  }
+
   function show(view) {
+    if (endFlip) endFlip();
+    const old = curView && curView !== view ? $("#view-" + curView) : null;
+    let oldCopy = null, oldBox = null, oldSpine = null;
+    if (old && !calm() && "animate" in old) { oldBox = old.getBoundingClientRect(); oldSpine = spineOf(old); oldCopy = copyView(old); }
+    const forward = old ? ORDER.indexOf(view) > ORDER.indexOf(curView) : true;
     document.querySelectorAll(".view").forEach((v) => (v.hidden = v.id !== "view-" + view));
     document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("on", t.dataset.view === view));
     if (view === "play") setTimeout(() => map.invalidateSize(), 0);
@@ -530,6 +603,8 @@
     if (view === "archive") renderArchive();
     if (view === "atlas") renderAtlas();
     if (view === "stats") renderStats();
+    if (oldCopy) turnPage(old, oldCopy, oldBox, oldSpine, $("#view-" + view), forward);
+    curView = view;
     window.scrollTo({ top: 0 });
   }
 
@@ -554,9 +629,11 @@
     <div class="actions"><button class="btn primary" data-action="close">Start cooking</button></div>`;
 
   function creditsHTML() {
-    return `<h2>Photo credits</h2><p>Dish names are hidden here, but the source links are spoilers.</p><ul class="creditlist">${DISHES.map((d, i) =>
+    return `<h2>Credits</h2>
+      <h3>Map</h3><p class="credit">The map is drawn by Mapetite from open data: shapes, rivers and borders from <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (public domain), towns and cities from <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> (CC BY 4.0).</p>
+      <h3>Photos</h3><p>Dish names are hidden here, but the source links are spoilers.</p><ul class="creditlist">${OUT.map((d, i) =>
       `<li>Dish No. ${i + 1}: ${esc(d.image.author)}, ${esc(d.image.license)} · <a href="${esc(d.image.page)}" target="_blank" rel="noopener">source</a></li>`).join("")}</ul>
-      <p class="credit">Photos are from Wikimedia Commons and are shown cropped. Map tiles © OpenStreetMap contributors © CARTO. Borders from Natural Earth.</p>`;
+      <p class="credit">Photos are from Wikimedia Commons and are shown cropped.</p>`;
   }
 
   function shareText() {

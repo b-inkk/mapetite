@@ -152,14 +152,16 @@ h1, h2, h3 { font-family: var(--display); margin: 0; }
 
 .mapframe { flex: 1; min-height: 380px; position: relative; padding: 8px; background: #fffdf7; box-shadow: 0 3px 12px rgba(60,40,20,.22); }
 .mapframe.tall { min-height: 560px; height: 100%; }
-#map, #atlasMap { position: absolute; inset: 8px; background: #d9e3df; }
-.leaflet-tile-pane { filter: sepia(.12) saturate(.92); }
+#map, #atlasMap, .mapframe > .leaflet-container { position: absolute; inset: 8px; background: #c3d9d5; }
+/* Place names are drawn on one sheet above the map; it fades back in after each zoom. */
+.maplabels { position: absolute; left: 0; top: 0; }
+.maplabels.in { animation: labelsIn .28s ease-out; }
+@keyframes labelsIn { from { opacity: 0; } to { opacity: 1; } }
 /* Hide hairline seams between tiles: overlap them slightly and turn off Leaflet's additive blending. */
 .leaflet-container img.leaflet-tile { mix-blend-mode: normal; width: 256.6px !important; height: 256.6px !important; }
 .leaflet-container { font-family: var(--body); font-size: 15px; cursor: crosshair; }
 .leaflet-container.done { cursor: grab; }
 .leaflet-bar a { color: var(--ink); background: var(--paper); }
-.leaflet-control-attribution { font-size: 10px; background: rgba(248,241,226,.8) !important; }
 
 .mpin { display: block; width: 26px; height: 26px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); border: 2px solid #fff8ea; box-shadow: -2px 3px 5px rgba(0,0,0,.35); background: var(--ink); }
 .mpin b { display: block; transform: rotate(45deg); color: #fff8ea; font: 700 13px/22px var(--display); text-align: center; }
@@ -216,8 +218,17 @@ h1, h2, h3 { font-family: var(--display); margin: 0; }
 .tile .v { font-family: var(--display); font-weight: 800; font-size: 40px; line-height: 1.05; }
 .tile .k { color: var(--ink-2); font-size: 15px; text-transform: uppercase; letter-spacing: .1em; }
 .dist h3 { font-size: 20px; margin-bottom: 12px; }
-.dist .bar { grid-template-columns: 90px 1fr 34px; }
-.dist .fill { background: var(--plum); }
+/* Pins needed: one row per number of pins, the count written at the end of its bar. */
+.drows { display: grid; gap: 7px; max-width: 620px; }
+.drow { display: grid; grid-template-columns: 64px 1fr; gap: 10px; align-items: center; }
+.drow .dn { font-family: var(--display); font-size: 22px; line-height: 1; text-align: right; color: var(--ink); }
+.drow:last-child .dn { font-size: 15px; font-style: italic; color: var(--ink-2); }
+.dtrack { display: block; height: 26px; }
+.dfill { display: flex; justify-content: flex-end; align-items: center; height: 100%; min-width: 26px; padding: 0 9px; box-sizing: border-box; background: var(--ink-2); color: #fff8ea; border-radius: 2px; transition: width .5s ease; }
+.dfill b { font: 700 14px var(--body); }
+.dfill.zero { background: transparent; color: var(--ink-2); padding-left: 0; justify-content: flex-start; }
+.drow.hl .dfill { background: var(--plum); }
+.drow.hl .dn { color: var(--plum); }
 
 /* ---------- Overlay ---------- */
 .overlay { position: fixed; inset: 0; z-index: 2000; background: rgba(30,20,14,.66); display: flex; align-items: flex-start; justify-content: center; padding: 30px 16px; overflow: auto; }
@@ -280,9 +291,6 @@ h1, h2, h3, .title, .btn, .tab, .big, .tile .v, .stamp, .card .nm, .origin .wher
 .empty { font-size: 17px; }
 
 /* Extra small-town labels, styled to match the map's own place names. */
-.town { white-space: nowrap; position: relative; }
-.town i { position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; border-radius: 50%; background: #4a4a4a; border: 1px solid #fff; }
-.town span { position: absolute; left: 7px; top: -9px; font: 13px/1.3 "PT Sans", Arial, sans-serif; color: #3d3d3d; text-shadow: 0 0 2px #fff, 0 0 2px #fff, 0 0 3px #fff, 0 0 3px #fff; }
 
 /* ---------- Hot/cold pin colours ---------- */
 .pins .h1, .mpin.h1, .dot.h1, .key.h1 { background: #27408b; border-color: #27408b; }
@@ -324,10 +332,6 @@ h1, h2, h3, .title, .btn, .tab, .big, .tile .v, .stamp, .card .nm, .origin .wher
 }
 
 /* ---------- Map credits: a small "i" in the corner that opens on click ---------- */
-.leaflet-control-attribution { font-size: 0 !important; cursor: pointer; border-radius: 50%; margin: 0 6px 6px 0 !important; padding: 0 !important; background: rgba(248,241,226,.75) !important; }
-.leaflet-control-attribution::before { content: "i"; display: block; width: 16px; height: 16px; font: italic 12px/16px Georgia, serif; text-align: center; color: #6f5d4e; }
-.leaflet-control-attribution.open { font-size: 10px !important; border-radius: 3px; padding: 1px 6px !important; }
-.leaflet-control-attribution.open::before { display: none; }
 
 /* Map column fits the window: the map flexes and the guess log stays in view. */
 .stick { min-height: 0; height: min(720px, calc(100vh - 150px)); max-height: none; }
@@ -395,4 +399,24 @@ h1, h2, h3, .title, .btn, .tab, .big, .tile .v, .stamp, .card .nm, .origin .wher
 @media (max-width: 900px) { .photo .stamp { right: 8px; bottom: -12px; top: auto; } }
 
 /* Fallback OpenStreetMap tiles: soften the bright colours towards the cookbook palette. */
-.leaflet-tile-pane.osm { filter: sepia(.35) saturate(.7) contrast(.95) brightness(1.02); }
+
+/* ---------- Collection ---------- */
+.collect { display: flex; align-items: center; gap: 12px; font-style: normal !important; color: var(--ink) !important; margin-top: 8px !important; }
+.collect b { font: 700 20px var(--body); line-height: 1; }
+.collect .track { flex: 0 1 220px; height: 8px; background: var(--paper-2); border-radius: 4px; overflow: hidden; }
+.collect .fill { display: block; height: 100%; background: var(--olive); }
+.card .no em { float: right; font-style: normal; font-family: var(--body); font-size: 12px; color: var(--ink-2); letter-spacing: .04em; padding-top: 2px; }
+/* An empty album slot for a dish not cooked yet, and tomorrow's sealed card. */
+.card.slot, .card.sealed { background: transparent; box-shadow: none; border: 2px dashed var(--rule); }
+.card.slot:hover { border-color: var(--ink-2); box-shadow: none; }
+.card .hole { display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3; background: repeating-linear-gradient(135deg, var(--paper-2) 0 8px, transparent 8px 16px); }
+.card .hole span { font-family: var(--display); font-size: 44px; color: var(--rule); }
+.card.slot .nm { color: var(--ink-2); }
+.card.sealed { opacity: .7; cursor: default; }
+.card.sealed:hover { transform: none; }
+
+/* ---------- Page turn ---------- */
+.flip { position: absolute; z-index: 40; pointer-events: none; perspective: 2400px; }
+.flip .leaf { position: absolute; inset: 0; transform-style: preserve-3d; }
+.flip .face { position: absolute; left: 0; top: 0; overflow: hidden; border-radius: 4px; background: var(--paper); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.flip .shade { position: absolute; inset: 0; opacity: 0; pointer-events: none; background: rgba(40,24,12,.6); }

@@ -6,7 +6,7 @@
 <title>Mapetite — where was this dish born?</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Homemade+Apple&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=PT+Sans&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Homemade+Apple&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -55,7 +55,8 @@
       <article class="page">
         <header class="pagehead">
           <h2>My Cookbook</h2>
-          <p>Every dish you finish is saved here as a full recipe.</p>
+          <p>Every dish you finish is pasted in here as a full recipe. Collect them all.</p>
+          <p class="collect" id="collectCount"></p>
           <div class="filters">
             <button class="chip on" data-action="filter" data-filter="all">All</button>
             <button class="chip" data-action="filter" data-filter="fav">Favourites</button>
@@ -85,7 +86,7 @@
       <article class="page">
         <header class="pagehead">
           <h2>Archive</h2>
-          <p>Every dish is unlocked in this prototype, so you can try them all.</p>
+          <p>A new dish every day. Every past dish stays here, free to play.</p>
         </header>
         <div class="cards" id="archiveCards"></div>
       </article>
@@ -105,7 +106,7 @@
 
   <footer class="foot">
     Prototype ·
-    <button class="linkbtn" data-action="credits">Photo credits</button> ·
+    <button class="linkbtn" data-action="credits">Credits</button> ·
     <button class="linkbtn" data-action="reset">Reset progress</button>
   </footer>
 </div>
@@ -119,9 +120,10 @@
 <div class="toast" id="toast" hidden></div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="https://unpkg.com/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script src="vendor/topojson-client.min.js"></script>
 <script src="geo.js"></script>
 <script src="data.js"></script>
+<script src="ownmap.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
