@@ -108,8 +108,8 @@ h1, h2, h3 { font-family: var(--display); margin: 0; }
 .hint h3 { font-size: 13px; font-family: var(--body); font-weight: 600; text-transform: uppercase; letter-spacing: .14em; color: var(--tomato); margin-bottom: 3px; }
 .hint p { margin: 0; }
 .hint ul { margin: 0; padding: 0; list-style: none; columns: 2; column-gap: 22px; }
-.hint li { padding-left: 14px; position: relative; break-inside: avoid; }
-.hint li::before { content: "·"; position: absolute; left: 3px; font-weight: 700; color: var(--tomato); }
+.hint ul li { padding-left: 14px; position: relative; break-inside: avoid; }
+.hint ul li::before { content: "·"; position: absolute; left: 3px; font-weight: 700; color: var(--tomato); }
 .hint.locked h3 { color: var(--ink-3); }
 .hint.locked .lines { height: 26px; background: repeating-linear-gradient(180deg, transparent 0 11px, var(--rule) 11px 12px); opacity: .7; }
 .hint.locked .when { font-family: var(--hand); font-size: 13px; line-height: 1.5; color: var(--ink-3); margin: 2px 0 6px; }
@@ -356,19 +356,18 @@ h1, h2, h3, .title, .btn, .tab, .big, .tile .v, .stamp, .card .nm, .origin .wher
 .hint.locked h3 { margin: 0; }
 .local { font-family: var(--display); font-style: italic; font-size: 19px; color: var(--ink-2); margin: 0 0 6px; }
 .checks { display: flex; gap: 16px; }
-/* Compass under the latest pin once the right country is found: an inked ring with a needle
-   that swings round and settles pointing at the hometown. */
-.compass { position: absolute; left: -50px; top: -50px; width: 100px; height: 100px; pointer-events: none; }
-.compass svg { display: block; overflow: visible; filter: drop-shadow(0 1px 1.5px rgba(40,24,12,.35)); }
-.compass .ring { fill: rgba(252,247,236,.5); stroke: #4a3528; stroke-width: 1.8; stroke-dasharray: 3 3; }
-.compass .ticks { stroke: #4a3528; stroke-width: 1.6; }
-.compass .north { stroke: #4a3528; stroke-width: 3; stroke-linecap: round; }
-.compass .needle { transform: rotate(var(--deg)); }
-.compass .needle path { fill: var(--tomato); stroke: #fffaf0; stroke-width: 1.5; stroke-linejoin: round; }
-.compass.spin .needle { animation: needle 1.1s cubic-bezier(.2,.9,.3,1.25) both; }
-@keyframes needle { from { transform: rotate(calc(var(--deg) - 400deg)); } to { transform: rotate(var(--deg)); } }
-@media (prefers-reduced-motion: reduce) { .compass.spin .needle { animation: none; } }
-.feedback .arrow { font-weight: 700; color: var(--tomato); }
+/* Compass under the latest pin: an engraved lighthouse beam in the map's ink, sweeping round
+   and settling on one of eight directions towards the hometown. */
+.compass { position: absolute; left: -70px; top: -70px; width: 140px; height: 140px; pointer-events: none; }
+.compass svg { display: block; overflow: visible; }
+.compass .beam { transform: rotate(var(--deg)); }
+.compass .beam .halo { fill: none; stroke: rgba(252,247,236,.75); stroke-width: 3.6; stroke-linecap: round; }
+.compass .beam .edge { fill: none; stroke: #4a3528; stroke-width: 1.5; stroke-linecap: round; }
+.compass .beam .ray { fill: none; stroke: #4a3528; stroke-width: .8; stroke-dasharray: 2 2.5; stroke-linecap: round; opacity: .8; }
+.pinhistory .log { max-height: none; overflow: visible; margin-bottom: 6px; }
+.compass.spin .beam { animation: beam 1.1s cubic-bezier(.2,.9,.3,1.1) both; }
+@keyframes beam { from { transform: rotate(calc(var(--deg) - 360deg)); opacity: .2; } to { transform: rotate(var(--deg)); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .compass.spin .beam { animation: none; } }
 /* Options page: one ruled row per setting, like lines in a recipe card. */
 .opts { max-width: 620px; }
 .opt { display: flex; align-items: center; gap: 16px; padding: 18px 2px; border-bottom: 1px dashed var(--rule); cursor: pointer; }
@@ -443,3 +442,44 @@ h1, h2, h3, .title, .btn, .tab, .big, .tile .v, .stamp, .card .nm, .origin .wher
 .flip .leaf { position: absolute; inset: 0; transform-style: preserve-3d; }
 .flip .face { position: absolute; left: 0; top: 0; overflow: hidden; border-radius: 4px; background: var(--paper); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .flip .shade { position: absolute; inset: 0; opacity: 0; pointer-events: none; background: rgba(40,24,12,.6); }
+
+/* ---------- Phones (kept last so it wins over the desktop sizing above) ----------
+   One page at a time: recipe first, then the map; tabs as a bar along the bottom. */
+@media (max-width: 900px) {
+  .desk { padding: 10px 8px calc(96px + env(safe-area-inset-bottom)); }
+  .masthead { padding: 0 4px 10px; align-items: center; }
+  .masthead h1 { font-size: 26px; }
+  .masthead p { font-size: 13px; }
+  .masthead .linkbtn { white-space: nowrap; font-size: 14px; }
+  .book { padding: 5px; }
+  .spread { grid-template-columns: 1fr; }
+  .page { padding: 18px 16px 22px; }
+  .view { min-height: 0; }
+  .stick { min-height: 0; max-height: none; height: auto; position: static; }
+  .kicker { font-size: 15px; }
+  .top { grid-template-columns: minmax(0, 40%) minmax(0, 1fr); gap: 14px; margin: 12px 0 8px; }
+  .top .title { font-size: 26px; }
+  .top .blurb { font-size: 14px; }
+  .hint ul { columns: 2; }
+  .stamp { right: 10px; top: 36px; font-size: 12px; }
+  .maphead h2 { font-size: 22px; }
+  .pins { gap: 5px; }
+  .pins span { width: 13px; height: 13px; }
+  .mapframe { height: 56vh; min-height: 300px; }
+  .mapframe.tall { height: 60vh; }
+  .pagehead h2 { font-size: 30px; }
+  .pagehead p { font-size: 14px; }
+  .tab, .tab.on, .tab:hover { font-size: 13px; letter-spacing: 0; padding: 13px 2px calc(13px + env(safe-area-inset-bottom)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .card .nm { font-size: 17px; }
+  .opt { gap: 12px; padding: 14px 0; }
+  .opt b { font-size: 16px; }
+  .sheet { padding: 22px 18px; max-height: calc(100vh - 40px); overflow: auto; }
+  .foot { padding-bottom: 6px; }
+  .tab .wide { display: none; } /* "My Cookbook" becomes "Cookbook" to fit the bar */
+  .filters { flex-wrap: wrap; gap: 8px; }
+  .chip { white-space: nowrap; padding-left: 12px; padding-right: 12px; }
+  .collect { flex-wrap: wrap; }
+  /* The turning page swings out towards you; don't let it widen the page sideways. */
+  .desk { overflow-x: clip; }
+}
