@@ -1,0 +1,5 @@
+<!-- Mapetite: favicon cut (chunkier bite, no crumbs) for 16-32 px -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <path d="M30.5 63 C24.5 53 8 42 8 25 A22.5 22.5 0 0 1 31.75 2.53 A9.5 9.5 0 0 0 42.28 12.42 A9.5 9.5 0 0 0 52.92 23.15 A22.5 22.5 0 0 1 53 25 C53 42 36.5 53 30.5 63Z" fill="#b4472f"/>
+  <circle cx="29.6" cy="25.6" r="8.6" fill="#f8f1e2"/>
+</svg>

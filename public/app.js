@@ -294,6 +294,16 @@
   /* ---------- Map ---------- */
   // The map is drawn by ownmap.js from open data (Natural Earth shapes, GeoNames towns):
   // no map company, no key, and every place name in English.
+  // Compass rose drawn like an engraved map rose: four long points and four short ones, each
+  // split light and dark, with the lit point (rotated by --deg) inked red on top. The red point
+  // reaches well past the pin's head (which stands 32px tall), so it still shows when it points north.
+  const ROSE_SVG = (() => {
+    const point = (len, w, a) => `<g transform="rotate(${a})"><path class="lt" d="M0 0L${-w} ${-w * 1.7}L0 ${-len}Z"/><path class="dk" d="M0 0L${w} ${-w * 1.7}L0 ${-len}Z"/></g>`;
+    const shorts = [45, 135, 225, 315].map((a) => point(26, 3.6, a)).join("");
+    const longs = [0, 90, 180, 270].map((a) => point(42, 5, a)).join("");
+    return `<svg viewBox="-50 -50 100 100" width="100" height="100" aria-hidden="true"><circle class="ring" r="15"/>${shorts}${longs}
+      <g class="lit"><path d="M0 0L-6.5 -12L0 -58L6.5 -12Z"/></g><circle class="hub" r="2.6"/></svg>`;
+  })();
   const pinIcon = (cls, label) => L.divIcon({ className: "", html: `<span class="mpin ${cls}"><b>${label}</b></span>`, iconSize: [26, 26], iconAnchor: [13, 32] });
   const homeIcon = L.divIcon({ className: "", html: '<span class="home">★</span>', iconSize: [34, 34], iconAnchor: [17, 17] });
 
@@ -348,23 +358,14 @@
       const g = res.guesses[justDropped];
       L.marker([g.lat, g.lng], { interactive: false, icon: L.divIcon({ className: "", html: `<span class="ripple ${heat(g)}"></span>`, iconSize: [0, 0] }) }).addTo(gl);
     }
-    // The compass sits under the latest pin and shines a torch beam over one of the eight
-    // directions (N, NE, E ...), lighting up the general way to the hometown, not the exact line.
+    // The compass sits under the latest pin: an old-map compass rose whose point towards the
+    // hometown is inked red. Only eight points, so it gives the general way, never the exact line.
     const lastI = res.guesses.length - 1;
     if (!res.done && lastI >= 0 && guided(res, lastI)) {
       const g = res.guesses[lastI], deg = octant(g, o) * 45;
       const spin = justDropped === lastI ? " spin" : "";
       L.marker([g.lat, g.lng], { interactive: false, zIndexOffset: -200, icon: L.divIcon({ className: "", iconSize: [0, 0], html:
-        `<span class="compass${spin}" style="--deg:${deg}deg"><svg viewBox="-50 -50 100 100" width="140" height="140" aria-hidden="true">
-          <defs><radialGradient id="beamWash" cx="0" cy="0" r="48" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stop-color="#4a3528" stop-opacity=".42"/><stop offset="1" stop-color="#4a3528" stop-opacity="0"/></radialGradient>
-            <radialGradient id="beamFadeG" cx="0" cy="0" r="48" gradientUnits="userSpaceOnUse">
-            <stop offset=".7" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
-            <mask id="beamFade" maskUnits="userSpaceOnUse" x="-50" y="-50" width="100" height="100"><rect x="-50" y="-50" width="100" height="100" fill="url(#beamFadeG)"/></mask></defs>
-          <g class="beam"><path d="M0 -4 L-17.6 -42.5 A46 46 0 0 1 17.6 -42.5 Z" fill="url(#beamWash)"/>
-            <g mask="url(#beamFade)"><path class="halo" d="M-3.06 -7.39L-17.6 -42.5M3.06 -7.39L17.6 -42.5"/>
-            <path class="edge" d="M-3.06 -7.39L-17.6 -42.5M3.06 -7.39L17.6 -42.5"/>
-            <path class="ray" d="M-1.56 -7.85L-8.97 -45.1M0 -8L0 -46M1.56 -7.85L8.97 -45.1"/></g></g></svg></span>` }) }).addTo(gl);
+        `<span class="compass${spin}" style="--deg:${deg}deg">${ROSE_SVG}</span>` }) }).addTo(gl);
     }
     if (res.done) {
       L.circle([o.lat, o.lng], { radius: winKm(o) * 1000, color: "#6d7b3c", weight: 1.5, fillOpacity: 0.12, interactive: false }).addTo(gl);
