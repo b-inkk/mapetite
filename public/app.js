@@ -33,7 +33,7 @@
   const todayLabel = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long" });
 
   /* ---------- Saved state ---------- */
-  const blank = () => ({ results: {}, favs: [], prefs: { labels: true, sound: true, seenHow: false }, streak: { count: 0, best: 0, last: null } });
+  const blank = () => ({ results: {}, favs: [], taste: {}, prefs: { labels: true, sound: true, seenHow: false }, streak: { count: 0, best: 0, last: null } });
   let state = blank();
   try {
     const s = JSON.parse(localStorage.getItem(KEY));
@@ -76,6 +76,15 @@
   })();
   const resOf = (d) => state.results[d.id] || { guesses: [], done: false, won: false };
   const isFav = (d) => state.favs.includes(d.id);
+  // Tasty or Bleh: once a dish is finished, would you eat it? One vote per dish, kept with your
+  // progress; press the same side again to take the vote back.
+  const tasteOf = (d) => (state.taste || {})[d.id] || "";
+  function tasteHTML(d) {
+    const v = tasteOf(d);
+    const side = (k, label) => `<button class="tside ${k}${v === k ? " on" : ""}" data-action="taste" data-id="${d.id}" data-v="${k}" aria-pressed="${v === k}">${label}</button>`;
+    return `<div class="taste${v ? " voted" : ""}"><span class="tq">Would you eat it?</span>
+      <span class="meter" role="group" aria-label="Would you eat it?">${side("bleh", "Bleh")}${side("tasty", "Tasty")}</span></div>`;
+  }
 
   /* ---------- Geography ---------- */
   const rad = (x) => (x * Math.PI) / 180;
@@ -103,7 +112,8 @@
     return `about ${fmt(Math.max(step, Math.round(km / step) * step))} km away`;
   }
   const bandOf = aboutKm;
-  // Pin colour runs red (far) through orange and yellow to green (close).
+  // Pin colour starts as the map's own land colour when far away and turns redder the closer
+  // it gets (h1 far … h5 very close); only the winning pin is green.
   const heat = (g) => (g.status === "win" ? "win" : g.km > 5000 ? "h1" : g.km > 2000 ? "h2" : g.km > 500 ? "h3" : g.km > 150 ? "h4" : "h5");
 
   let countries = null; // [{id, name, geom, bbox, feature}]
@@ -233,6 +243,8 @@
 
     const o = d.origin;
     h += `<div class="origin"><div class="where">${esc(o.place)}, ${esc(o.country)}</div><p>${esc(d.story)}</p>${d.disputed ? `<p class="disputed">Disputed: ${esc(d.disputed)}</p>` : ""}</div>`;
+    // In play the vote sits under the result by the map; in the cookbook it sits here.
+    if (opts.read) h += tasteHTML(d);
     h += `<section class="hint"><h3>Ingredients</h3><p class="meta">${esc(d.recipe.serves)} · ${esc(d.recipe.time)}</p>${list(d.recipe.ingredients)}</section>`;
     h += `<section class="hint"><h3>Method</h3><ol class="method">${d.recipe.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol></section>`;
     // How this dish was played: every pin in order, as it was logged under the map.
@@ -298,6 +310,7 @@
     freshHint = [];
     $("#pins").innerHTML = Array.from({ length: MAX_PINS }, (_, i) => `<span class="${res.guesses[i] ? heat(res.guesses[i]) : ""}"></span>`).join("");
     $("#feedback").innerHTML = `<span class="fb">${feedbackHTML(cur, res)}</span>`;
+    $("#tasteSlot").innerHTML = res.done ? tasteHTML(cur) : "";
     $("#log").innerHTML = logHTML(cur, res);
     $("#dropBtn").hidden = res.done;
     $("#dropBtn").disabled = !draft;
@@ -488,7 +501,7 @@
     }
     const action = mode === "cook" ? "read" : "play";
     return `<button class="card" data-action="${action}" data-idx="${i}">
-      <img src="${esc(d.image.url)}" alt="" title="${esc(creditText(d))}" loading="lazy">${tag}${isFav(d) ? '<span class="heart">♥</span>' : ""}
+      <img src="${esc(d.image.url)}" alt="" title="${esc(creditText(d))}" loading="lazy">${tag}${isFav(d) ? '<span class="heart">♥</span>' : ""}${res.done && tasteOf(d) ? `<span class="ttag ${tasteOf(d)}">${tasteOf(d) === "tasty" ? "Tasty" : "Bleh"}</span>` : ""}
       <span class="no">Dish No. ${i + 1}<em>${dishDate(i)}</em></span><span class="nm">${name}</span><span class="sub">${sub}</span></button>`;
   }
 
@@ -685,7 +698,7 @@
       <li>Each day the cookbook shows one mystery dish: a photo and a short description. The name is blanked out.</li>
       <li>Tap the map to place a pin where you think the dish was born, then press <strong>Drop pin</strong>. You get ${MAX_PINS} pins.</li>
       <li>Every pin tells you roughly how far away the hometown is, and changes colour from cold to hot:
-        <span class="key h1"></span>red is far, <span class="key h3"></span>yellow is closer, <span class="key h5"></span>green is very close. Each miss also inks in another part of the recipe.</li>
+        <span class="key h1"></span>pale is far, <span class="key h3"></span>pink is closer, <span class="key h5"></span>deep red is very close. Each miss also inks in another part of the recipe.</li>
       <li>Pin the right country and its border is outlined, and a hint about the town itself inks in.</li>
       <li>After every pin, a compass also shines a beam the rough way to the hometown: north, south-west and so on.</li>
       <li><span class="key win"></span>Pin the hometown itself to win. The full recipe and its origin story are saved to your cookbook.</li>
@@ -695,7 +708,7 @@
 
   function shareText() {
     const res = resOf(cur);
-    const lines = res.guesses.map((g, i) => g.status === "win" ? "📍✅ Mapetite fulfilled!" : g.status === "country" ? `📍${{ h1: "🟥", h2: "🟧", h3: "🟨", h4: "🟩", h5: "🟩" }[heat(g)]} right country · ${aboutKm(g.km)}${guided(res, i) ? " " + dirOf(g, cur.origin) : ""}` : `📍${{ h1: "🟥", h2: "🟧", h3: "🟨", h4: "🟩", h5: "🟩" }[heat(g)]} ${TIER_TEXT[g.tier].toLowerCase()} · ${aboutKm(g.km)}${guided(res, i) ? " " + dirOf(g, cur.origin) : ""}`);
+    const lines = res.guesses.map((g, i) => g.status === "win" ? "📍✅ Mapetite fulfilled!" : g.status === "country" ? `📍${{ h1: "⬜", h2: "🟨", h3: "🟧", h4: "🟥", h5: "🟥" }[heat(g)]} right country · ${aboutKm(g.km)}${guided(res, i) ? " " + dirOf(g, cur.origin) : ""}` : `📍${{ h1: "⬜", h2: "🟨", h3: "🟧", h4: "🟥", h5: "🟥" }[heat(g)]} ${TIER_TEXT[g.tier].toLowerCase()} · ${aboutKm(g.km)}${guided(res, i) ? " " + dirOf(g, cur.origin) : ""}`);
     return `Mapetite · Dish No. ${curIdx + 1} · ${res.won ? res.guesses.length : "X"}/${MAX_PINS}\n${lines.join("\n")}`;
   }
   function copy(text) {
@@ -720,6 +733,16 @@
     else if (a === "filter") { cookFilter = el.dataset.filter; renderCookbook(); }
     else if (a === "play") { if (!$("#overlay").hidden) closeSheet(); loadDish(+el.dataset.idx); show("play"); }
     else if (a === "read") { const d = DISHES[+el.dataset.idx]; openSheet(`<div class="reader" data-idx="${el.dataset.idx}">${recipeHTML(d, resOf(d), { read: true })}</div>`); }
+    else if (a === "taste") {
+      const id = el.dataset.id, v = el.dataset.v;
+      state.taste = { ...(state.taste || {}) };
+      if (state.taste[id] === v) delete state.taste[id]; else state.taste[id] = v;
+      save();
+      if (state.taste[id]) sfx.place();
+      const reader = $("#sheetBody .reader");
+      if (reader) { const d = DISHES[+reader.dataset.idx]; reader.querySelector(".taste").outerHTML = tasteHTML(d); renderCookbook(); }
+      if (cur.id === id) $("#tasteSlot").innerHTML = resOf(cur).done ? tasteHTML(cur) : "";
+    }
     else if (a === "fav") {
       const id = el.dataset.id;
       state.favs = state.favs.includes(id) ? state.favs.filter((x) => x !== id) : [...state.favs, id];

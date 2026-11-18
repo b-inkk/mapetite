@@ -43,6 +43,7 @@ h1, h2, h3 { font-family: var(--display); margin: 0; }
 .linkbtn { background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .linkbtn:hover { color: #fff; }
 .foot { color: #b9a58a; font-size: 15px; text-align: center; padding-top: 16px; }
+.foot a { color: inherit; }
 
 /* ---------- Book ---------- */
 .book {
@@ -514,3 +515,29 @@ h1, h2, h3, .title, .btn, .tab, .big, .tile .v, .stamp, .card .nm, .origin .wher
 .mapcredit:hover { text-decoration: underline; }
 .optfoot { margin: 22px 0 0; font-size: 14px; }
 .optfoot a { color: var(--ink-2); }
+/* Tasty or Bleh: a two-sided meter under the result once a dish is finished. */
+.taste { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; margin: 6px 0 12px; }
+.taste .tq { font-family: var(--hand); font-size: 15px; line-height: 1.6; color: var(--ink-2); }
+.taste .meter { display: inline-flex; border: 1.5px solid var(--ink-2); border-radius: 999px; overflow: hidden; background: #fffdf7; }
+.tside { font-family: var(--display); font-size: 18px; line-height: 1.2; padding: 4px 18px; border: 0; background: transparent; color: var(--ink-2); cursor: pointer; transition: background .15s, color .15s; }
+.tside + .tside { border-left: 1.5px solid var(--ink-2); }
+.tside.bleh:hover { background: rgba(180,71,47,.12); }
+.tside.tasty:hover { background: rgba(109,123,60,.14); }
+.tside.bleh.on { background: var(--tomato); color: #fffaf0; }
+.tside.tasty.on { background: var(--olive); color: #fffaf0; }
+.card .ttag { position: absolute; top: 42px; left: 14px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; padding: 2px 8px; border-radius: 3px; color: #fff8ea; }
+.card .ttag.tasty { background: var(--olive); }
+.card .ttag.bleh { background: var(--tomato); }
+/* Pin heat, like a hot-and-cold game: far pins are the map's own land colour, warming through
+   peach and coral to deep red as they close in. Only the winning pin is green, so green always
+   means "found it". Pale pins get an ink edge so they still show up against the land. */
+.pins .h1, .dot.h1, .key.h1, .ripple.h1 { background: #f0e3c4; border-color: #a3917d; }
+.pins .h2, .dot.h2, .key.h2, .ripple.h2 { background: #f2c194; border-color: #f2c194; }
+.pins .h3, .dot.h3, .key.h3, .ripple.h3 { background: #e88a62; border-color: #e88a62; }
+.pins .h4, .dot.h4, .key.h4, .ripple.h4 { background: #d24a32; border-color: #d24a32; }
+.pins .h5, .dot.h5, .key.h5, .ripple.h5 { background: #a01d14; border-color: #a01d14; }
+.pins .win, .dot.win, .key.win, .ripple.win { background: #2f8a3a; border-color: #2f8a3a; }
+.dot.h1, .key.h1 { box-shadow: inset 0 0 0 1px #a3917d; }
+.mpin.h1 { --pin: #f0e3c4; --edge: #8a7058; } .mpin.h2 { --pin: #f2c194; --edge: #8a7058; }
+.mpin.h3 { --pin: #e88a62; } .mpin.h4 { --pin: #d24a32; } .mpin.h5 { --pin: #a01d14; }
+.mpin.win { --pin: #2f8a3a; --edge: #f3d06a; }

@@ -1178,6 +1178,398 @@
         ]
       },
       image: { url: W + "3/3e/%C4%B0skender_Kebap.jpg/960px-%C4%B0skender_Kebap.jpg", author: "Garrett Ziegler", license: "CC BY-SA 4.0", page: C + "%C4%B0skender_Kebap.jpg" }
+    },
+
+    /* ---------- Dishes 46 onward (added 18 Nov 2026). ---------- */
+    {
+      id: "champon",
+      name: "Champon",
+      nameHint: "Champon",
+      course: "Noodles · One-pan soup",
+      blurb: "Thick, springy noodles cooked right in a cloudy, milky broth, piled high with stir-fried pork, seafood and vegetables.",
+      region: "East Asia",
+      continent: "Asia",
+      common: ["Wheat noodles", "Pork", "Cabbage", "Bean sprouts", "Onion"],
+      distinctive: ["Squid", "Prawns", "Pink-and-white fish cake", "Milky pork-and-chicken bone broth"],
+      note: "Created in 1899 by a Chinese restaurant as a cheap, filling meal for the hundreds of students then arriving from China.",
+      origin: { place: "Nagasaki", country: "Japan", iso: "392", lat: 32.736, lng: 129.873, radiusKm: 40 },
+      disputed: null,
+      story: "Champon was first served at Shikairō, a Chinese restaurant founded in Nagasaki in 1899. Its owner wanted a cheap, hearty meal for the many Chinese students coming to Japan. The restaurant says it was based on a Fujian noodle soup; some food historians think it is closer to a dish from Fuqing. It is now Nagasaki's best-known speciality.",
+      recipe: {
+        serves: "Serves 2", time: "30 min",
+        ingredients: ["2 portions fresh thick ramen or champon noodles", "100 g pork belly, sliced", "100 g squid and prawns", "A few slices of kamaboko fish cake", "¼ cabbage, ½ onion and a handful of bean sprouts", "800 ml pork or chicken bone broth (tonkotsu style)", "100 ml milk", "Salt, white pepper and a little soy sauce"],
+        steps: [
+          "Stir-fry the pork in a wok until it renders, then add the seafood, then the vegetables and fish cake.",
+          "Pour in the broth and milk and bring to the boil. Season with salt, pepper and soy.",
+          "Add the noodles straight to the pan and simmer for 3 to 4 minutes, so they soak up the soup.",
+          "Tip everything into deep bowls."
+        ]
+      },
+      image: { url: W + "0/0e/Shikairo_Nagasaki_Japan05s.jpg/960px-Shikairo_Nagasaki_Japan05s.jpg", author: "663highland", license: "CC BY 2.5", page: C + "Shikairo_Nagasaki_Japan05s.jpg" }
+    },
+    {
+      id: "po-boy",
+      name: "Po' boy",
+      nameHint: "Po' boy",
+      course: "Sandwich · Fried",
+      blurb: "A long loaf with a crackling crust and a feather-light middle, stuffed with fried seafood or gravy-soaked roast beef and “dressed” with lettuce, tomato, pickles and mayonnaise.",
+      region: "North America",
+      continent: "North America",
+      common: ["French bread loaf", "Lettuce", "Tomato", "Pickles", "Mayonnaise"],
+      distinctive: ["Cornmeal-fried shrimp or oysters", "Roast beef in gravy", "Hot sauce"],
+      note: "Named in 1929 by two former streetcar conductors, who fed their striking ex-colleagues for free.",
+      origin: { place: "New Orleans, Louisiana", country: "United States", iso: "840", lat: 29.96, lng: -90.055, radiusKm: 40 },
+      disputed: "A New Orleans historian doubts the Martins' story, and fried-oyster “loaves” on French bread were sold in the city long before. Every version places the sandwich in New Orleans.",
+      story: "Benny and Clovis Martin, former streetcar conductors, opened a restaurant in New Orleans in 1921. During a four-month streetcar strike in 1929 they gave free sandwiches to strikers; Benny Martin later said that when another striker walked in, staff would joke “here comes another poor boy”. The same year, John Gendusa's bakery first baked the long loaf used for the sandwich.",
+      recipe: {
+        serves: "Makes 2", time: "30 min",
+        ingredients: ["1 long, light French loaf, halved", "300 g raw prawns, peeled", "100 ml buttermilk and a dash of hot sauce", "100 g fine cornmeal and 50 g flour, seasoned with Cajun spice", "Oil for frying", "Mayonnaise, shredded lettuce, sliced tomato and pickles"],
+        steps: [
+          "Soak the prawns in the buttermilk and hot sauce for 15 minutes.",
+          "Toss them in the seasoned cornmeal and flour and fry at 180°C for 2 to 3 minutes until golden.",
+          "Split the bread, warm it briefly in the oven, and spread with mayonnaise.",
+          "“Dress” it with lettuce, tomato and pickles, pile in the prawns and add more hot sauce."
+        ]
+      },
+      image: { url: "https://upload.wikimedia.org/wikipedia/commons/8/89/Shrimppoboy.jpg", author: "Jason Perlow", license: "Public domain", page: C + "Shrimppoboy.jpg" }
+    },
+    {
+      id: "dobos-torte",
+      name: "Dobos torte",
+      nameHint: "Dobos torte",
+      course: "Cake · Layered, caramel-topped",
+      blurb: "Paper-thin sponge layers stacked with chocolate buttercream and crowned with a hard, glassy caramel lid cut into wedges.",
+      region: "Central Europe",
+      continent: "Europe",
+      common: ["Eggs", "Sugar", "Flour", "Butter", "Chocolate"],
+      distinctive: ["Hard caramel top", "Chocolate buttercream", "Ground nuts around the sides"],
+      note: "Created by a delicatessen owner who wanted a cake that would survive long journeys without a fridge. An emperor and empress were among the first to taste it.",
+      origin: { place: "Budapest", country: "Hungary", iso: "348", lat: 47.4979, lng: 19.0402, radiusKm: 40 },
+      disputed: null,
+      story: "József C. Dobos, a Budapest delicatessen owner, set out to make a cake that would keep longer than others at a time when refrigeration was limited. The caramel top seals it in. He introduced it at the National General Exhibition in Budapest in 1885, where Emperor Franz Joseph and Empress Elisabeth tasted it. He later shipped it across Europe in wooden boxes and in 1906 gave the recipe to the pastry makers' guild.",
+      recipe: {
+        serves: "Serves 12", time: "2 hr 30 min",
+        ingredients: ["6 eggs, separated", "150 g sugar", "120 g plain flour", "Buttercream: 250 g soft butter, 150 g dark chocolate (melted), 150 g icing sugar, 2 eggs", "Caramel: 150 g sugar and a few drops of lemon juice", "50 g ground hazelnuts"],
+        steps: [
+          "Whisk the yolks with half the sugar, and the whites with the rest. Fold together with the flour.",
+          "Spread into six thin 22 cm rounds on baking paper and bake each at 200°C for 6 to 8 minutes.",
+          "Beat the butter, then the eggs and icing sugar over a bain-marie until thick, and finally the chocolate. Stack five layers with buttercream and cover the sides; press the nuts around them.",
+          "Cook the sugar to an amber caramel, pour it over the sixth layer, and quickly cut it into 12 wedges with an oiled knife. Set them on top at an angle."
+        ]
+      },
+      image: { url: W + "3/3f/Dobos_cake_%28Gerbeaud_Confectionery_Budapest_Hungary%29.jpg/960px-Dobos_cake_%28Gerbeaud_Confectionery_Budapest_Hungary%29.jpg", author: "Savannah Grandfather", license: "CC BY 2.0", page: C + "Dobos_cake_(Gerbeaud_Confectionery_Budapest_Hungary).jpg" }
+    },
+    {
+      id: "karantika",
+      name: "Karantika",
+      nameHint: "Karantika",
+      course: "Street food · Baked",
+      blurb: "A soft, wobbly chickpea-flour flan with a golden, egg-glazed top, cut into squares and dusted with cumin.",
+      region: "North Africa",
+      continent: "Africa",
+      common: ["Chickpea flour", "Water", "Oil", "Eggs", "Salt"],
+      distinctive: ["Ground cumin", "Harissa", "Baguette, to wrap it in"],
+      note: "Said to date from the 16th or 17th century, when a besieged foreign garrison had little left to eat but chickpeas. Its name comes from their word for “hot”.",
+      origin: { place: "Oran", country: "Algeria", iso: "012", lat: 35.6971, lng: -0.6308, radiusKm: 40 },
+      disputed: "Similar chickpea bakes are found around the western Mediterranean, including farinata in Liguria, socca in Nice and calentita in Gibraltar. The siege story is a legend, but this version is Oran's.",
+      story: "Karantika was introduced to Oran during the Spanish occupation of the city in the 16th century, and remains its speciality. One account says it began during an Ottoman siege of the Spanish garrison, when dried chickpeas were almost all the food left. The name comes from the Spanish calentita or caliente, “hot”. Spanish settlers spread it across Algeria during French rule.",
+      recipe: {
+        serves: "Serves 6", time: "50 min, plus resting",
+        ingredients: ["250 g chickpea flour", "1 litre water", "100 ml vegetable oil", "1 tsp salt", "1 egg, beaten", "Ground cumin and harissa, to serve", "Baguettes, to serve"],
+        steps: [
+          "Whisk the chickpea flour, water, oil and salt to a thin batter and leave for at least 1 hour.",
+          "Pour into an oiled baking tin about 2 cm deep.",
+          "Bake at 200°C for 30 minutes, brush with the beaten egg and bake 10 minutes more until set and golden.",
+          "Cut into squares and eat hot, dusted with cumin and harissa, or tucked into a baguette."
+        ]
+      },
+      image: { url: "https://upload.wikimedia.org/wikipedia/commons/6/6e/Karantika_Algerian.jpg", author: "Plwnt", license: "CC0", page: C + "Karantika_Algerian.jpg" }
+    },
+    {
+      id: "saltena",
+      name: "Salteña",
+      nameHint: "Salteña",
+      course: "Pastry · Baked",
+      blurb: "A golden, slightly sweet baked pastry pleated along the top and filled with a juicy, soupy stew of meat, potato, peas and olives.",
+      region: "South America",
+      continent: "South America",
+      common: ["Flour", "Beef or chicken", "Potatoes", "Peas", "Onion"],
+      distinctive: ["Gelatine-set spicy broth", "Raisins", "Olives", "Hard-boiled egg"],
+      note: "Its name is the nickname of a woman exiled from across the border, who sold these to survive.",
+      origin: { place: "Potosí", country: "Bolivia", iso: "068", lat: -19.5836, lng: -65.7531, radiusKm: 40 },
+      disputed: "It is not from Salta in Argentina: the name is usually traced to Juana Manuela Gorriti, a woman from Salta exiled to Potosí in the 19th century. A popular story that it was invented by a Potosí woman named Leonora de Flores comes from a 2002 novel, and its author says he made it up.",
+      story: "Empanadas came to South America with the Spanish. In Potosí, the cold silver-mining city, a soupier version with broth, chilli and potato emerged and spread across Bolivia. By the most common account, the name comes from Juana Manuela Gorriti, exiled from Salta to Potosí, who sold “soupy empanadas” and was known as “la salteña”.",
+      recipe: {
+        serves: "Makes 12", time: "2 hr, plus overnight chilling",
+        ingredients: ["Filling: 500 g beef, finely diced, 2 potatoes, diced and par-boiled, 100 g peas, 1 onion, 2 tbsp ají amarillo paste, 1 tsp cumin, 1 tbsp sugar, 400 ml stock, 10 g gelatine", "12 olives, 3 hard-boiled eggs (quartered), a handful of raisins", "Dough: 600 g flour, 150 g sugar, 150 g butter, melted, 1 egg, 200 ml warm water, a pinch of turmeric"],
+        steps: [
+          "Fry the onion with the ají, cumin and sugar, add the beef and stock and simmer for 20 minutes. Stir in the gelatine, potatoes and peas, then chill overnight until set.",
+          "Mix the dough ingredients into a soft dough. Divide into 12 and roll into ovals.",
+          "Put a spoonful of filling, an olive, a piece of egg and a few raisins on each. Fold up the sides and pleat them along the top into a seam.",
+          "Stand them upright on a tray and bake at 220°C for 20 minutes until golden. Eat warm, carefully, so the juice stays inside."
+        ]
+      },
+      image: { url: W + "c/c0/Salte%C3%B1as_de_Bolivia.jpg/960px-Salte%C3%B1as_de_Bolivia.jpg", author: "EEJCC", license: "CC BY-SA 4.0", page: C + "Salte%C3%B1as_de_Bolivia.jpg" }
+    },
+    {
+      id: "dak-galbi",
+      name: "Dak-galbi",
+      nameHint: "Dak-galbi",
+      course: "Stir-fry · Cooked at the table",
+      blurb: "Chunks of chicken stir-fried on a huge iron pan with cabbage, sweet potato and chewy rice cakes in a sticky red chilli sauce.",
+      region: "East Asia",
+      continent: "Asia",
+      common: ["Chicken thighs", "Cabbage", "Sweet potato", "Spring onion", "Garlic"],
+      distinctive: ["Chilli paste (gochujang)", "Perilla leaves", "Rice cakes (tteok)"],
+      note: "Created in the 1960s by a pub owner who ran out of pork and used chicken instead. Soldiers and students loved it because it was cheap.",
+      origin: { place: "Chuncheon", country: "South Korea", iso: "410", lat: 37.8813, lng: 127.7298, radiusKm: 40 },
+      disputed: null,
+      story: "Dak-galbi was developed in the 1960s as a drinking snack in a pub in Chuncheon. Kim Yeong-seok, who ran a pork restaurant, is credited with using chicken when he ran out of pork. It was first called dak-bulgogi and grilled over charcoal. Cheap and generous, it was nicknamed “university student's galbi” in the 1970s.",
+      recipe: {
+        serves: "Serves 3", time: "40 min, plus marinating",
+        ingredients: ["700 g boneless chicken thighs, in large pieces", "3 tbsp gochujang, 1 tbsp chilli flakes, 2 tbsp soy sauce, 1 tbsp sugar, 4 garlic cloves", "¼ cabbage, chopped", "1 sweet potato, sliced", "150 g cylinder rice cakes", "2 spring onions and 10 perilla leaves", "Cooked rice, for the end"],
+        steps: [
+          "Marinate the chicken in the chilli, soy, sugar and garlic for at least 1 hour.",
+          "Heat a large, wide pan with a little oil and spread out the cabbage, sweet potato and rice cakes.",
+          "Lay the chicken on top and stir-fry over a medium heat, turning often, for 15 minutes until everything is cooked and sticky.",
+          "Add spring onion and perilla. When almost finished, fry the rice in the leftover sauce."
+        ]
+      },
+      image: { url: W + "3/32/Korean_cuisine-Dakgalbi-01.jpg/960px-Korean_cuisine-Dakgalbi-01.jpg", author: "shizu k", license: "CC BY-SA 2.0", page: C + "Korean_cuisine-Dakgalbi-01.jpg" }
+    },
+    {
+      id: "chiko-roll",
+      name: "Chiko Roll",
+      nameHint: "Chiko Roll",
+      course: "Takeaway · Deep-fried",
+      blurb: "A thick, chewy pastry tube filled with a mash of cabbage, barley and beef, deep-fried and handed over in its own paper bag.",
+      region: "Oceania",
+      continent: "Oceania",
+      common: ["Cabbage", "Beef", "Carrot", "Celery", "Onion"],
+      distinctive: ["Barley", "Green beans", "A thick egg-and-flour pastry tube"],
+      note: "Designed by a boilermaker-turned-caterer as a sturdier version of a flimsy roll he had seen sold at a football ground.",
+      origin: { place: "Wagga Wagga, New South Wales", country: "Australia", iso: "036", lat: -35.1082, lng: 147.3598, radiusKm: 40 },
+      disputed: "Its creator came from Bendigo in Victoria and got the idea at a Melbourne football ground. Wagga Wagga is where it was first sold.",
+      story: "Frank McEncroe, a boilermaker from Bendigo who had turned to catering at football matches and shows, saw Chinese chop suey rolls on sale outside the Richmond Cricket Ground in 1950. He wanted something larger and tougher that could be eaten on the go, and his roll made its debut at the Wagga Wagga Agricultural Show in 1951. By the 1970s 40 million were sold a year.",
+      recipe: {
+        serves: "Makes 8", time: "1 hr 30 min",
+        ingredients: ["Filling: 250 g minced beef, ¼ cabbage, 1 carrot, 1 celery stick and 1 onion (all finely chopped), 50 g pearl barley (cooked), a handful of green beans (chopped), 1 tbsp soy sauce", "Pastry: 300 g plain flour, 1 egg, 125 ml water, pinch of salt", "Oil for deep-frying"],
+        steps: [
+          "Brown the beef, add the vegetables and cook until soft. Stir in the barley and soy, mash lightly and cool.",
+          "Knead the pastry ingredients into a stiff dough, rest for 30 minutes and roll thinly into 8 rectangles.",
+          "Spoon filling along each, fold in the ends and roll up tightly into a fat cylinder, sealing with water.",
+          "Deep-fry at 180°C for 5 minutes until blistered and golden. Serve in a paper bag."
+        ]
+      },
+      image: { url: W + "b/b5/Chiko_roll_wrapped_in_bag_and_handheld.jpg/960px-Chiko_roll_wrapped_in_bag_and_handheld.jpg", author: "Mike Seyfang", license: "CC BY 2.0", page: C + "Chiko_roll_wrapped_in_bag_and_handheld.jpg" }
+    },
+    {
+      id: "bossche-bol",
+      name: "Bossche bol",
+      nameHint: "Bossche bol",
+      course: "Pastry · Choux",
+      blurb: "A cream puff the size of a fist, filled with whipped cream and coated in a thick shell of dark chocolate. Messy by design.",
+      region: "Western Europe",
+      continent: "Europe",
+      common: ["Flour", "Butter", "Eggs", "Water"],
+      distinctive: ["Whipped cream", "Dark chocolate icing"],
+      note: "Created in 1920 by a baker from another city who opened a shop in the same street as a rival selling a custard-filled version.",
+      origin: { place: "'s-Hertogenbosch", country: "Netherlands", iso: "528", lat: 51.6978, lng: 5.3037, radiusKm: 40 },
+      disputed: "A baker named Lambermont sold a custard-filled forerunner in the same street before 1900, and later a chocolate version of his own. Both claims are in the same city.",
+      story: "In 1920 Henri van der Zijde, a baker from The Hague, opened a shop on the Vischstraat in 's-Hertogenbosch, where he made a large choux ball filled with whipped cream and covered in real chocolate. His heirs see it as the first true one. In the city it is simply called a chocoladebol; the name “Bossche bol” caught on as it became famous elsewhere.",
+      recipe: {
+        serves: "Makes 6", time: "1 hr 15 min",
+        ingredients: ["Choux: 125 ml water, 50 g butter, 75 g plain flour, 2 eggs, pinch of salt", "400 ml whipping cream, whipped with 1 tbsp sugar", "200 g dark chocolate", "1 tbsp sunflower oil"],
+        steps: [
+          "Boil the water, butter and salt, add the flour all at once and beat until it leaves the pan. Cool slightly, then beat in the eggs one by one.",
+          "Pipe 6 large mounds and bake at 200°C for 30 to 35 minutes without opening the oven, until crisp and hollow. Cool.",
+          "Make a hole in the base of each and pipe them completely full of whipped cream.",
+          "Melt the chocolate with the oil and dip the tops, then spoon over until nearly covered. Chill briefly and eat the same day."
+        ]
+      },
+      image: { url: W + "c/c8/Bossche_bol_1.jpg/960px-Bossche_bol_1.jpg", author: "Franklin Heijnen", license: "CC BY-SA 2.0", page: C + "Bossche_bol_1.jpg" }
+    },
+    {
+      id: "torta-ahogada",
+      name: "Torta ahogada",
+      nameHint: "Torta ahogada",
+      course: "Sandwich · Drowned in sauce",
+      blurb: "A crusty sourdough roll stuffed with fried pork, then drowned in a mild tomato sauce and a fierce dried-chilli one.",
+      region: "North America",
+      continent: "North America",
+      common: ["Bread roll", "Pork", "Onion", "Tomato", "Garlic"],
+      distinctive: ["Salty sourdough roll (birote)", "Chile de árbol sauce", "Refried beans", "Pickled onion and radish"],
+      note: "Local lore says it began when a street vendor dropped a sandwich into a pot of sauce. Its tough-crusted bread is said to descend from a French soldier's sourdough.",
+      origin: { place: "Guadalajara, Jalisco", country: "Mexico", iso: "484", lat: 20.6767, lng: -103.3475, radiusKm: 40 },
+      disputed: null,
+      story: "The dish belongs to Guadalajara and depends on birote salado, a salty sourdough roll with a thick crust that survives being soaked. Legend says the bread descends from a French sergeant, Camille Perrault, who baked sourdough there during the French intervention of 1864. Local lore credits the sandwich to a street vendor whose sandwich fell into a pot of salsa.",
+      recipe: {
+        serves: "Makes 4", time: "1 hr",
+        ingredients: ["4 crusty sourdough rolls (birote or a firm baguette)", "500 g pork carnitas", "4 tbsp refried beans", "Mild sauce: 500 g tomatoes, ½ onion, 1 garlic clove, pinch of oregano, simmered and blended", "Hot sauce: 15 dried chiles de árbol, 100 ml vinegar, 1 garlic clove, ½ tsp cumin, blended", "Pickled red onion, radishes and lime"],
+        steps: [
+          "Split the rolls along one side and spread with beans. Fill generously with pork.",
+          "Put each sandwich in a deep plate.",
+          "Ladle over the warm mild tomato sauce until “drowned”, or only halfway for a “half-drowned” one.",
+          "Add as much of the fierce chilli sauce as you dare, and top with onion and radish."
+        ]
+      },
+      image: { url: "https://upload.wikimedia.org/wikipedia/commons/d/db/Torta_ahogada_en_Guadalajara.jpg", author: "Stourb", license: "CC BY-SA 4.0", page: C + "Torta_ahogada_en_Guadalajara.jpg" }
+    },
+    {
+      id: "mysore-pak",
+      name: "Mysore pak",
+      nameHint: "Mysore pak",
+      course: "Sweet · Cooked and set",
+      blurb: "Golden, porous squares made from chickpea flour cooked with sugar syrup and lots of hot clarified butter. Rich, crumbly and fudgy.",
+      region: "South Asia",
+      continent: "Asia",
+      common: ["Gram (chickpea) flour", "Sugar", "Water"],
+      distinctive: ["A large amount of ghee", "Cardamom"],
+      note: "Invented in a palace kitchen in the early 20th century, by a cook who named it after his city when the king asked what it was called.",
+      origin: { place: "Mysuru (Mysore), Karnataka", country: "India", iso: "356", lat: 12.3052, lng: 76.6552, radiusKm: 40 },
+      disputed: "In Bangladesh a near-identical sweet, monsur, is traced to an Afghan confectioner in Mughal Delhi.",
+      story: "Tradition credits Kakasura Madappa, a cook in the royal kitchen of Mysore Palace, during the reign of Maharaja Krishna Raja Wadiyar IV in the early 20th century. He experimented with gram flour, sugar and ghee, and when the king asked its name he called it Mysore pak, after the city. It is now the signature sweet of Karnataka.",
+      recipe: {
+        serves: "Makes 16 pieces", time: "40 min",
+        ingredients: ["100 g gram flour, sifted", "200 g sugar", "100 ml water", "250 g ghee, kept hot", "Pinch of ground cardamom (optional)"],
+        steps: [
+          "Mix the gram flour with 4 tbsp of the melted ghee to a smooth paste. Grease a small tray.",
+          "Boil the sugar and water to a one-thread syrup (about 108°C).",
+          "Add the paste to the syrup and stir constantly over a medium heat, adding the hot ghee a ladle at a time. It will froth and bubble.",
+          "When it turns porous and pulls away from the pan, pour it into the tray. Cut into squares while warm."
+        ]
+      },
+      image: { url: W + "f/ff/Mysore_pak.jpg/960px-Mysore_pak.jpg", author: "Charles Haynes", license: "CC BY-SA 2.0", page: C + "Mysore_pak.jpg" }
+    },
+    {
+      id: "ofada-rice",
+      name: "Ofada rice and stew",
+      nameHint: "_____ rice and stew",
+      course: "Rice · With a fiery stew",
+      blurb: "Unpolished, fragrant local rice served with a fiery green pepper stew, cooked in palm oil until it darkens and studded with meat and boiled eggs.",
+      region: "West Africa",
+      continent: "Africa",
+      common: ["Brown local rice", "Onions", "Beef and tripe", "Boiled eggs"],
+      distinctive: ["Green bell peppers and Scotch bonnets", "Bleached palm oil", "Fermented locust beans (iru)", "Leaves to serve it on"],
+      note: "Named after the small farming town where this unpolished local rice was first grown.",
+      origin: { place: "Ofada, Ogun State", country: "Nigeria", iso: "566", lat: 6.86, lng: 3.43, radiusKm: 50 },
+      disputed: "Some accounts say the rice was first grown around Abeokuta, about 60 km away, and a traditional ruler there says it originated in his domain.",
+      story: "Ofada rice is an indigenous blend of rice grown in south-west Nigeria, almost entirely in Ogun State, and named after the town of Ofada, where it is said to have been first cultivated. It is unpolished, with a strong aroma, and is classically eaten with ayamase, a green pepper stew made with palm oil and locust beans.",
+      recipe: {
+        serves: "Serves 4", time: "2 hr",
+        ingredients: ["400 g Ofada rice, washed well", "4 green bell peppers, 4 Scotch bonnets and 1 onion, roughly blended", "200 ml palm oil", "2 tbsp fermented locust beans (iru)", "500 g beef and tripe, boiled until tender", "4 boiled eggs", "Stock cube and salt", "Banana or uma leaves, to serve (optional)"],
+        steps: [
+          "Cook the rice in plenty of water until tender, then drain.",
+          "Drain the pepper purée and boil it until most of the water has gone.",
+          "Heat the palm oil in a covered pot until it turns clear (open a window). Cool slightly, fry the sliced onion and locust beans, then add the peppers and fry for 20 minutes.",
+          "Add the meat, eggs and seasoning and cook for 10 minutes more. Serve with the rice, on leaves if you have them."
+        ]
+      },
+      image: { url: W + "3/3e/Ofada_rice_and_sauce.jpg/960px-Ofada_rice_and_sauce.jpg", author: "Adewuyi Israel", license: "CC BY-SA 4.0", page: C + "Ofada_rice_and_sauce.jpg" }
+    },
+    {
+      id: "milanesa-napolitana",
+      name: "Milanesa napolitana",
+      nameHint: "Milanesa napolitana",
+      course: "Main · Fried, then grilled",
+      blurb: "A thin breaded beef cutlet, fried, then topped with ham, tomato sauce and melted cheese and finished under the grill.",
+      region: "South America",
+      continent: "South America",
+      common: ["Beef", "Breadcrumbs", "Eggs", "Ham", "Tomato sauce"],
+      distinctive: ["Mozzarella", "Oregano"],
+      note: "Popular belief says it was invented in the 1940s by a cook trying to hide a burnt cutlet.",
+      origin: { place: "Buenos Aires", country: "Argentina", iso: "032", lat: -34.6037, lng: -58.3816, radiusKm: 40 },
+      disputed: null,
+      story: "Breaded cutlets came to the River Plate with Italian immigrants, many from Lombardy, and the milanesa became an everyday Argentine dish. The napolitana version, topped with tomato, ham and cheese, is a Buenos Aires creation; popular belief says a cook invented it in the 1940s to cover up a cutlet that had burnt.",
+      recipe: {
+        serves: "Serves 2", time: "40 min",
+        ingredients: ["2 thin slices of beef (topside or rump), pounded", "2 eggs, beaten with garlic, parsley and salt", "150 g dried breadcrumbs", "Oil for frying", "4 tbsp tomato sauce", "2 slices ham", "150 g mozzarella, sliced", "Oregano"],
+        steps: [
+          "Dip the beef in the egg mixture, then press into the breadcrumbs. Repeat for a thicker coat.",
+          "Shallow-fry in hot oil for 2 to 3 minutes a side until golden. Drain.",
+          "Spread with tomato sauce and top with ham and mozzarella.",
+          "Grill until the cheese bubbles, sprinkle with oregano and serve with chips."
+        ]
+      },
+      image: { url: W + "a/a9/Milanesa_napolitana.jpg/960px-Milanesa_napolitana.jpg", author: "kimberlykv", license: "CC BY 2.0", page: C + "Milanesa_napolitana.jpg" }
+    },
+    {
+      id: "obwarzanek",
+      name: "Obwarzanek",
+      nameHint: "Obwarzanek",
+      course: "Bread · Boiled, then baked",
+      blurb: "A braided ring of bread, boiled then baked, with a crunchy golden crust and a sweetish, chewy middle, scattered with seeds or salt.",
+      region: "Central Europe",
+      continent: "Europe",
+      common: ["Wheat flour", "Yeast", "Water", "Salt", "Sugar"],
+      distinctive: ["Poppy seeds", "Sesame seeds", "Coarse salt"],
+      note: "Recorded in a queen's household accounts in 1394. For centuries only specially chosen bakers were allowed to make them, and only during Lent.",
+      origin: { place: "Kraków", country: "Poland", iso: "616", lat: 50.0614, lng: 19.9366, radiusKm: 40 },
+      disputed: null,
+      story: "The earliest known record of these rings being baked in Kraków is an entry dated 2 March 1394 in the accounts of Queen Jadwiga and King Władysław Jagiełło. In 1496 the city's bakers' guild was given a monopoly on them, and for a long time they could be made only in Lent by designated bakers. They now have protected geographical status.",
+      recipe: {
+        serves: "Makes 10", time: "1 hr 30 min",
+        ingredients: ["500 g strong white flour", "7 g dried yeast", "1 tbsp sugar", "1 tsp salt", "280 ml warm water", "1 egg, beaten", "Poppy seeds, sesame seeds or coarse salt"],
+        steps: [
+          "Knead the flour, yeast, sugar, salt and water into a firm, smooth dough. Rest for 30 minutes.",
+          "Divide into 20 pieces and roll into thin ropes. Twist pairs together and join the ends into rings.",
+          "Boil the rings a few at a time for about 30 seconds, until they float. Drain.",
+          "Brush with egg, scatter with seeds or salt, and bake at 220°C for 15 to 18 minutes until golden."
+        ]
+      },
+      image: { url: W + "6/61/Obwarzanek_mak.jpg/960px-Obwarzanek_mak.jpg", author: "Manuel", license: "CC BY-SA 2.5", page: C + "Obwarzanek_mak.jpg" }
+    },
+    {
+      id: "cobb-salad",
+      name: "Cobb salad",
+      nameHint: "Cobb salad",
+      course: "Salad · Chopped",
+      blurb: "Finely chopped lettuce laid with rows of chicken, bacon, egg, avocado, tomato and blue cheese in neat stripes. A salad that's a whole meal.",
+      region: "North America",
+      continent: "North America",
+      common: ["Romaine lettuce", "Tomato", "Bacon", "Chicken breast", "Hard-boiled eggs"],
+      distinctive: ["Avocado", "Roquefort cheese", "Chives", "Red wine vinaigrette"],
+      note: "Legend says a restaurant owner threw it together near midnight from leftovers in his own kitchen.",
+      origin: { place: "Hollywood, Los Angeles", country: "United States", iso: "840", lat: 34.101, lng: -118.3265, radiusKm: 40 },
+      disputed: "Accounts disagree on who made it: owner Robert Cobb, his chef Paul Posti, or executive chef Robert Kreis, who may have created it as early as 1929. All of them place it at the Hollywood Brown Derby.",
+      story: "The most common story dates it to 1937 at the Hollywood Brown Derby restaurant, where it became a signature dish. It is named after owner Robert Howard Cobb, who is said to have raided the kitchen late at night and chopped up leftovers with bacon from the line cook. Another version says he made it, finely chopped, for the showman Sid Grauman after dental work.",
+      recipe: {
+        serves: "Serves 2", time: "30 min",
+        ingredients: ["1 romaine heart, finely chopped", "1 cooked chicken breast, diced", "4 rashers bacon, crisped and crumbled", "2 hard-boiled eggs, chopped", "1 avocado, diced", "1 tomato, diced", "60 g Roquefort, crumbled", "Chives", "Red wine vinaigrette"],
+        steps: [
+          "Spread the chopped lettuce over a wide, shallow bowl.",
+          "Lay the chicken, bacon, egg, avocado, tomato and cheese on top in neat rows.",
+          "Scatter with chopped chives.",
+          "Bring to the table, pour over the vinaigrette and toss together before eating."
+        ]
+      },
+      image: { url: W + "3/38/Cobb_salad%2C_15_October_2010.jpg/960px-Cobb_salad%2C_15_October_2010.jpg", author: "Jodimichelle", license: "CC BY-SA 2.0", page: C + "Cobb_salad,_15_October_2010.jpg" }
+    },
+    {
+      id: "adjarian-khachapuri",
+      name: "Adjarian khachapuri",
+      nameHint: "Adjarian khachapuri",
+      course: "Bread · Baked, finished at the table",
+      blurb: "A boat-shaped bread filled with molten, tangy cheese, served with a raw egg yolk and a slab of butter in the middle to stir in.",
+      region: "Western Asia",
+      continent: "Asia",
+      common: ["Flour", "Yeast", "Milk", "Butter", "Egg"],
+      distinctive: ["Brined white cheeses (imeruli and sulguni)", "A raw egg yolk, stirred in at the table"],
+      note: "Its shape is said to represent a boat on the sea, with the yolk as the sun.",
+      origin: { place: "Batumi, Adjara", country: "Georgia", iso: "268", lat: 41.6168, lng: 41.6367, radiusKm: 60 },
+      disputed: "Cheese bread is the national dish, with many regional shapes; this boat-shaped one belongs to the Black Sea region of Adjara as a whole, rather than to one town.",
+      story: "Khachapuri, cheese-filled bread, is Georgia's national dish and is on the country's list of intangible cultural heritage. The Adjarian version comes from Adjara on the Black Sea coast, whose capital is Batumi. Its open boat shape, filled with cheese and topped with butter and an egg yolk, is said to represent a boat, the sea and the sun.",
+      recipe: {
+        serves: "Makes 2", time: "1 hr 30 min",
+        ingredients: ["300 g plain flour", "5 g dried yeast", "150 ml warm milk", "1 tsp sugar and ½ tsp salt", "300 g mixed cheese: feta-style brined cheese and mozzarella, grated", "2 egg yolks", "40 g butter"],
+        steps: [
+          "Mix the flour, yeast, milk, sugar and salt into a soft dough and leave to rise for 1 hour.",
+          "Roll into two ovals. Roll the long sides inwards and pinch the ends to form boats.",
+          "Fill with the cheese and bake at 230°C for 12 to 15 minutes until golden.",
+          "Make a well in the cheese, drop in an egg yolk and a slab of butter, and return to the oven for 1 minute. Stir together at the table."
+        ]
+      },
+      image: { url: W + "0/02/Khachapuri_Adjaruli_with_egg_and_butter_2016.jpg/960px-Khachapuri_Adjaruli_with_egg_and_butter_2016.jpg", author: "Eugene Krasnaok", license: "CC BY 4.0", page: C + "Khachapuri_Adjaruli_with_egg_and_butter_2016.jpg" }
     }
   ];
 
@@ -1408,6 +1800,81 @@
       eaten: "Eaten at lunch with a glass of salty yoghurt drink. The waiter pours the hot butter over the plate as it reaches you.",
       note: "Named after the cook who created it in the late 19th century. His descendants still run the original restaurant and hold the trademark.",
       cityHint: "The first capital of the Ottoman Empire, at the foot of a snowy ski mountain, famous for silk, thermal baths and candied chestnuts."
+    },
+    "champon": {
+      eaten: "A hearty, cheap lunch slurped from a deep bowl, with the milky broth drunk to the last drop.",
+      note: "Created in 1899 by a Chinese restaurant as a cheap, filling meal for the hundreds of students then arriving from China.",
+      cityHint: "A hilly harbour city that for two centuries was the country's only window on the West, through a tiny fan-shaped island trading post."
+    },
+    "po-boy": {
+      eaten: "Ordered “dressed” at a corner shop and eaten with plenty of napkins, the crust shattering everywhere.",
+      note: "Named in 1929 by two former streetcar conductors, who fed their striking ex-colleagues for free.",
+      cityHint: "A river port near the mouth of the Mississippi, famous for jazz, Mardi Gras parades and wrought-iron balconies in its old French Quarter."
+    },
+    "dobos-torte": {
+      eaten: "A slice with coffee at an ornate old café; the caramel top cracks under the fork.",
+      note: "Created by a delicatessen owner who wanted a cake that would survive long journeys without a fridge. An emperor and empress were among the first to taste it.",
+      cityHint: "A capital made from twin cities facing each other across the Danube, famous for thermal baths and a neo-Gothic parliament on the riverbank."
+    },
+    "karantika": {
+      eaten: "Bought hot from a street cart and eaten in a baguette with harissa and cumin, or by the square.",
+      note: "Said to date from the 16th or 17th century, when a besieged foreign garrison had little left to eat but chickpeas. Its name comes from their word for “hot”.",
+      cityHint: "A Mediterranean port in the west of its country, overlooked by an old hilltop fortress, and the birthplace of raï music."
+    },
+    "saltena": {
+      eaten: "A mid-morning snack, sold until about noon. You bite off a corner and sip the juice, trying not to spill a drop.",
+      note: "Its name is the nickname of a woman exiled from across the border, who sold these to survive.",
+      cityHint: "A colonial silver-mining city more than 4,000 m up, one of the highest cities in the world, beneath a red mountain once said to be made of silver."
+    },
+    "dak-galbi": {
+      eaten: "Cooked on a hot plate set into the table and shared; when it's nearly gone, rice is fried in the leftover sauce.",
+      note: "Created in the 1960s by a pub owner who ran out of pork and used chicken instead. Soldiers and students loved it because it was cheap.",
+      cityHint: "A lakeside provincial city north-east of the capital, where a hugely popular 2002 TV romance was filmed."
+    },
+    "chiko-roll": {
+      eaten: "Grabbed from a fish-and-chip shop, footy ground or roadhouse and eaten one-handed straight from its bag.",
+      note: "Designed by a boilermaker-turned-caterer as a sturdier version of a flimsy roll he had seen sold at a football ground.",
+      cityHint: "A big inland country city on the Murrumbidgee River, with a name that repeats itself. The roll made its debut at its agricultural show."
+    },
+    "bossche-bol": {
+      eaten: "Eaten from a small paper case with your hands, leaning over the plate, at a bakery café or as a treat on a shopping trip.",
+      note: "Created in 1920 by a baker from another city who opened a shop in the same street as a rival selling a custard-filled version.",
+      cityHint: "A medieval provincial capital ringed by canals and old walls, hometown of a 15th-century painter of fantastical hells and paradises."
+    },
+    "torta-ahogada": {
+      eaten: "Ordered “half-drowned” or “fully drowned”, and eaten with the hands from a deep plate, sauce running down to the elbows. A favourite at football matches.",
+      note: "Local lore says it began when a street vendor dropped a sandwich into a pot of sauce. Its tough-crusted bread is said to descend from a French soldier's sourdough.",
+      cityHint: "The country's second-largest city, birthplace of mariachi music and capital of the state where tequila is made."
+    },
+    "mysore-pak": {
+      eaten: "A festival and wedding sweet, handed round in boxes of squares and eaten with the fingers.",
+      note: "Invented in a palace kitchen in the early 20th century, by a cook who named it after his city when the king asked what it was called.",
+      cityHint: "A former royal capital in the south, whose palace is lit by nearly 100,000 bulbs on festival nights. Famous for silk and sandalwood."
+    },
+    "ofada-rice": {
+      eaten: "Served on or wrapped in broad green leaves at parties, weddings and Sunday lunches, often with fried plantain.",
+      note: "Named after the small farming town where this unpolished local rice was first grown.",
+      cityHint: "A small farming town just off the busy expressway between the country's biggest city and the old university city of Ibadan."
+    },
+    "milanesa-napolitana": {
+      eaten: "Served with chips or mash at a neighbourhood restaurant, usually big enough to hang over the edge of the plate.",
+      note: "Popular belief says it was invented in the 1940s by a cook trying to hide a burnt cutlet.",
+      cityHint: "A sprawling capital on a wide, muddy estuary, known for tango, steakhouses and one of the widest avenues in the world."
+    },
+    "obwarzanek": {
+      eaten: "Bought from a blue street cart on the way to work or school, and eaten on the go for breakfast.",
+      note: "Recorded in a queen's household accounts in 1394. For centuries only specially chosen bakers were allowed to make them, and only during Lent.",
+      cityHint: "A former royal capital on the Vistula, with a vast medieval market square, a hilltop castle and a legend about a dragon."
+    },
+    "cobb-salad": {
+      eaten: "Brought to the table in neat stripes, then tossed with the dressing so every forkful has a bit of everything.",
+      note: "Legend says a restaurant owner threw it together near midnight from leftovers in his own kitchen.",
+      cityHint: "The film capital of the world, a district of a huge Pacific coast city, under a famous white sign on the hills."
+    },
+    "adjarian-khachapuri": {
+      eaten: "Brought bubbling to the table. You stir the yolk and butter into the hot cheese, then tear off the crust and dip it in.",
+      note: "Its shape is said to represent a boat on the sea, with the yolk as the sun.",
+      cityHint: "A subtropical Black Sea port near the Turkish border, known for its seaside boulevard and a moving steel statue of two lovers."
     }
   };
   window.DISHES.forEach((d) => Object.assign(d, HINTS[d.id]));
@@ -1453,7 +1920,22 @@
     "ajiaco": { name: "Ajiaco", local: "Ajiaco santafereño" },
     "bircher-muesli": { name: "Bircher muesli", local: "Birchermüesli" },
     "jerk-pork": { name: "Jerk pork" },
-    "iskender-kebap": { name: "İskender kebab", local: "İskender kebap" }
+    "iskender-kebap": { name: "İskender kebab", local: "İskender kebap" },
+    "champon": { name: "Champon", local: "ちゃんぽん" },
+    "po-boy": { name: "Po' boy" },
+    "dobos-torte": { name: "Dobos torte", local: "Dobostorta" },
+    "karantika": { name: "Karantika", local: "كرنطيطة · Garantita" },
+    "saltena": { name: "Salteña" },
+    "dak-galbi": { name: "Dak-galbi", local: "닭갈비" },
+    "chiko-roll": { name: "Chiko Roll" },
+    "bossche-bol": { name: "Bossche bol", local: "Chocoladebol" },
+    "torta-ahogada": { name: "Torta ahogada" },
+    "mysore-pak": { name: "Mysore pak", local: "ಮೈಸೂರು ಪಾಕ್" },
+    "ofada-rice": { name: "Ofada rice and stew", local: "Ofada rice · Ayamase" },
+    "milanesa-napolitana": { name: "Milanesa napolitana", local: "Milanesa a la napolitana" },
+    "obwarzanek": { name: "Obwarzanek", local: "Obwarzanek krakowski" },
+    "cobb-salad": { name: "Cobb salad" },
+    "adjarian-khachapuri": { name: "Adjarian khachapuri", local: "აჭარული ხაჭაპური · Acharuli" }
   };
   window.DISHES.forEach((d) => Object.assign(d, NAMES[d.id]));
 })();
