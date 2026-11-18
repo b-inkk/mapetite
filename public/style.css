@@ -39,7 +39,7 @@ h1, h2, h3 { font-family: var(--display); margin: 0; }
 .masthead h1 { font-size: 34px; font-weight: 800; letter-spacing: .01em; line-height: 1; }
 .masthead p { margin: 4px 0 0; font-style: italic; color: #cdb99a; }
 .masthead h1 { display: flex; align-items: center; gap: .18em; }
-.brandmark { width: 1.05em; height: 1.05em; flex: none; margin-left: -.12em; }
+.brandmark { width: 1.2em; height: 1.2em; flex: none; margin: -.08em 0 -.08em -.14em; }
 .linkbtn { background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .linkbtn:hover { color: #fff; }
 .foot { color: #b9a58a; font-size: 15px; text-align: center; padding-top: 16px; }
@@ -360,8 +360,8 @@ h1, h2, h3, .title, .btn, .tab, .big, .tile .v, .stamp, .card .nm, .origin .wher
 .checks { display: flex; gap: 16px; }
 /* Compass under the latest pin: an engraved compass rose in the map's ink. Its red point
    sweeps round and settles on one of eight directions towards the hometown. */
-.compass { position: absolute; left: -50px; top: -50px; width: 100px; height: 100px; pointer-events: none; }
-.compass svg { display: block; overflow: visible; }
+.compass { position: absolute; left: -42px; top: -42px; width: 84px; height: 84px; pointer-events: none; }
+.compass svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .compass .ring { fill: rgba(252,247,236,.55); stroke: #4a3528; stroke-width: .8; }
 .compass .lt, .compass .dk { stroke: #4a3528; stroke-width: .8; stroke-linejoin: round; }
 .compass .lt { fill: #fbf5e8; }
@@ -488,3 +488,24 @@ h1, h2, h3, .title, .btn, .tab, .big, .tile .v, .stamp, .card .nm, .origin .wher
   /* The turning page swings out towards you; don't let it widen the page sideways. */
   .desk { overflow-x: clip; }
 }
+
+/* ---------- Map pins: the logo's bitten pin, guess number in the hole ---------- */
+/* Overrides the old CSS teardrop above. Colours repeat the red-to-green set as --pin. */
+.mpin[class] { position: relative; width: 30px; height: 40px; border: 0; border-radius: 0; transform: none; box-shadow: none; background: none; --pin: var(--ink); filter: drop-shadow(-1px 3px 2px rgba(0,0,0,.35)); transform-origin: 50% 95%; }
+.mpin svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.mpin .body { fill: var(--pin); stroke: var(--edge, #fff8ea); stroke-width: 5; stroke-linejoin: round; paint-order: stroke; }
+.mpin .hole { fill: #fff8ea; }
+.mpin[class] b { position: absolute; left: 7.7px; top: 8.3px; width: 14px; transform: none; color: var(--ink); font: 700 13px/14px var(--display); text-align: center; }
+.mpin.miss { --pin: var(--tomato); } .mpin.country { --pin: var(--mustard); } .mpin.far { --pin: #5f2a22; } .mpin.neighbour { --pin: #d9772b; }
+.mpin.h1 { --pin: #c9211a; } .mpin.h2 { --pin: #e8701a; } .mpin.h3 { --pin: #e8bd22; } .mpin.h4 { --pin: #9cc02e; } .mpin.h5 { --pin: #3fa64b; }
+.mpin.win { --pin: #1c7a36; --edge: #f3d06a; }
+.mpin.new { animation-name: bitdrop; }
+.mpin.draft { animation: bitpop .22s ease-out, bob .9s .22s ease-in-out infinite alternate; }
+@keyframes bitdrop {
+  0% { transform: translateY(-70px); opacity: 0; }
+  55% { transform: scale(1.12, .88); opacity: 1; }
+  72% { transform: translateY(-9px); }
+  88% { transform: scale(1.05, .95); }
+  100% { transform: none; }
+}
+@keyframes bitpop { from { transform: scale(.3); opacity: 0; } to { transform: none; opacity: 1; } }

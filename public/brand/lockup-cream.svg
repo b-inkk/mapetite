@@ -1,9 +1,9 @@
 <!-- Mapetite: mark + wordmark, cream text for the desk -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 248 72">
-  <g transform="translate(0 4)">
-  <path d="M31.3 61 C25.5 52 11 41 11 26 A20 20 0 0 1 29.85 6.03 A6.8 6.8 0 0 0 38.11 10.85 A7.4 7.4 0 0 0 45.61 17.35 A6.6 6.6 0 0 0 50.96 24.8 A20 20 0 0 1 51 26 C51 41 36.5 52 31.3 61Z" fill="#b4472f"/>
-  <circle cx="30.6" cy="26.3" r="7.2" fill="#f8f1e2"/>
-  <g fill="#b4472f"><circle cx="56.2" cy="9.6" r="1.5"/><circle cx="58.6" cy="16.4" r="1.05"/><circle cx="52.4" cy="3.6" r=".8"/></g>
-</g>
+  <svg x="0" y="4" width="64" height="64" viewBox="5 5 58 58">
+  <path d="M31.3 61 C25.5 52 11 41 11 26 A20 20 0 0 1 23.41 7.5 A13 13 0 0 0 41.24 11.1 A13 13 0 0 0 50.99 26.45 A20 20 0 0 1 51 26 C51 41 36.5 52 31.3 61Z" fill="#b4472f"/>
+  <circle cx="30.6" cy="26.3" r="6.4" fill="#f8f1e2"/>
+  <g fill="#b4472f"><circle cx="55.6" cy="11.8" r="2.2"/><circle cx="58" cy="19.6" r="1.5"/><circle cx="51.4" cy="5.6" r="1.2"/></g>
+</svg>
   <text x="74" y="51" font-family="'IM Fell English', Georgia, serif" font-size="46" fill="#f1e4cb">Mapetite</text>
 </svg>

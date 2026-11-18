@@ -304,7 +304,9 @@
     return `<svg viewBox="-50 -50 100 100" width="100" height="100" aria-hidden="true"><circle class="ring" r="15"/>${shorts}${longs}
       <g class="lit"><path d="M0 0L-6.5 -12L0 -58L6.5 -12Z"/></g><circle class="hub" r="2.6"/></svg>`;
   })();
-  const pinIcon = (cls, label) => L.divIcon({ className: "", html: `<span class="mpin ${cls}"><b>${label}</b></span>`, iconSize: [26, 26], iconAnchor: [13, 32] });
+  // Map pins are the logo's bitten pin (without crumbs); the guess number sits in its hole.
+  const PIN_SVG = `<svg viewBox="8 3 46 61" aria-hidden="true"><path class="body" d="M31.3 61C25.5 52 11 41 11 26A20 20 0 0 1 23.41 7.5A13 13 0 0 0 41.24 11.1A13 13 0 0 0 50.99 26.45A20 20 0 0 1 51 26C51 41 36.5 52 31.3 61Z"/><circle class="hole" cx="30.6" cy="26.3" r="8.6"/></svg>`;
+  const pinIcon = (cls, label) => L.divIcon({ className: "", html: `<span class="mpin ${cls}">${PIN_SVG}<b>${label}</b></span>`, iconSize: [30, 40], iconAnchor: [15, 38] });
   const homeIcon = L.divIcon({ className: "", html: '<span class="home">★</span>', iconSize: [34, 34], iconAnchor: [17, 17] });
 
   const map = L.map("map", { worldCopyJump: true, minZoom: 2, maxZoom: OwnMap.maxZoom, attributionControl: false }).setView([25, 10], 2);
