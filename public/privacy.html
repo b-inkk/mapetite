@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy — Mapetite</title>
+<meta name="description" content="What Mapetite keeps, where it keeps it, and who else sees what. Short version: your progress stays in your own browser.">
+<link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
+<meta name="theme-color" content="#2e231c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Homemade+Apple&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* Privacy page only: one paper page on the desk, sized for reading. */
+  .pp-desk { max-width: 860px; }
+  .masthead a.pp-home { display: flex; align-items: center; gap: .18em; white-space: nowrap; color: inherit; text-decoration: none; }
+  .masthead a.pp-back { color: inherit; font-size: 15px; text-underline-offset: 3px; white-space: nowrap; }
+  .masthead a.pp-back:hover { color: #fff; }
+  .pp { border-radius: 4px; padding: 34px 48px 40px; }
+  .pp .pagehead p { font-style: italic; color: var(--ink-2); }
+  .pp h3 { font-size: 26px; margin: 30px 0 6px; line-height: 1.15; }
+  .pp h3 .pp-no { color: var(--tomato); margin-right: .35em; }
+  .pp p, .pp li { font-size: 16px; line-height: 1.6; }
+  .pp p { margin: 0 0 12px; }
+  .pp ul { margin: 0 0 12px; padding-left: 22px; }
+  .pp li { margin-bottom: 8px; }
+  .pp li::marker { color: var(--tomato); }
+  .pp a { color: var(--tomato); text-underline-offset: 3px; overflow-wrap: anywhere; }
+  .pp code { font-family: var(--body); background: var(--paper-2); padding: 1px 5px; border-radius: 3px; font-size: .95em; overflow-wrap: anywhere; }
+  .pp b { font-weight: 700; }
+  .pp-short { border: 1.5px dashed var(--ink-3); border-radius: 6px; padding: 16px 20px 6px; margin: 4px 0 8px; background: rgba(255,255,255,.35); }
+  .pp-short h3 { margin: 0 0 8px; font-size: 22px; }
+  .pp-signoff { margin-top: 32px; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 15px; color: var(--ink-2); }
+  .pp-foot a { color: inherit; text-underline-offset: 3px; }
+  .pp-foot a:hover { color: #fff; }
+  @media (max-width: 900px) {
+    .pp-desk.desk { padding: 10px 8px 28px; }
+    .pp { padding: 22px 18px 26px; }
+    .pp .pagehead h2 { font-size: 34px; }
+    .pp h3 { font-size: 23px; margin-top: 26px; }
+    .pp p, .pp li { font-size: 15px; }
+    .pp .pp-short h3 { margin-top: 0; font-size: 21px; }
+    .pp-short { padding: 14px 14px 4px; }
+    .masthead a.pp-back { font-size: 14px; }
+    .pp-wide { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="desk pp-desk">
+  <header class="masthead">
+    <div>
+      <h1><a class="pp-home" href="/"><img class="brandmark" src="brand/logo.svg" alt="">Mapetite</a></h1>
+      <p>Every recipe starts somewhere</p>
+    </div>
+    <a class="pp-back" href="/">← Back<span class="pp-wide"> to the game</span></a>
+  </header>
+
+  <div class="book">
+    <article class="page pp">
+      <header class="pagehead">
+        <h2>Privacy</h2>
+        <p>What Mapetite keeps, where it keeps it, and who else gets a look. Last updated 18 November 2026.</p>
+      </header>
+
+      <div class="pp-short">
+        <h3>The short version</h3>
+        <ul>
+          <li>No accounts, no sign-up, no ads, no tracking.</li>
+          <li>Your progress is saved in your own browser, not on our servers. We never see it.</li>
+          <li>Mapetite sets no cookies of its own.</li>
+          <li>To show the page, your browser fetches fonts, a map library and dish photos from a few outside services. They can see your IP address, as any website can.</li>
+        </ul>
+      </div>
+
+      <h3><span class="pp-no">1.</span>What is kept, and where</h3>
+      <p>Everything Mapetite remembers about your games lives in your browser's local storage, under the name <code>miseenmap.v2</code>. That includes:</p>
+      <ul>
+        <li>which dishes you have played and the pins you dropped,</li>
+        <li>your favourites, streak and stats,</li>
+        <li>your options (sound and place names).</li>
+      </ul>
+      <p>This stays on your device. It is never sent to us, and we keep no copy. If you add <code>?profile=</code> and a name to the address, the game keeps a separate save under that name, also only in your browser.</p>
+      <p>"Share result" copies a little grid of your guesses to your clipboard. Nothing is sent anywhere unless you paste it somewhere yourself.</p>
+
+      <h3><span class="pp-no">2.</span>Who else sees what</h3>
+      <p>Mapetite is a plain web page. Loading it means your browser asks a few services for files, and each of them sees your IP address, your browser type, and that the request came from mapetite.fun. None of them gets your game progress.</p>
+      <ul>
+        <li><b>Cloudflare</b> hosts the site. Like any web host, it handles each request and may keep short-lived logs to run and protect the service. It may count visits, too, without cookies. It may sometimes set a strictly necessary security cookie to keep bots out. <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare's privacy policy</a>.</li>
+        <li><b>Google Fonts</b> (<code>fonts.googleapis.com</code>, <code>fonts.gstatic.com</code>) supplies the typefaces. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's privacy policy</a>.</li>
+        <li><b>unpkg</b> (<code>unpkg.com</code>) supplies Leaflet, the code that lets you pan and zoom the map.</li>
+        <li><b>Wikimedia Commons</b> (<code>upload.wikimedia.org</code>, <code>thumb.wikimedia.org</code>) hosts the dish photos, which load straight from there. <a href="https://foundation.wikimedia.org/wiki/Policy:Privacy_policy" target="_blank" rel="noopener">Wikimedia's privacy policy</a>.</li>
+      </ul>
+      <p>The map itself, its borders and place names, comes from mapetite.fun. We do not sell or share your personal information, and we have no advertising or analytics partners.</p>
+
+      <h3><span class="pp-no">3.</span>Clearing the table</h3>
+      <p>Your data is yours to throw out whenever you like:</p>
+      <ul>
+        <li>In the game, open <b>Options → Reset progress</b>. That wipes every recipe, pin and streak from this browser.</li>
+        <li>Or clear the site data for mapetite.fun in your browser's settings.</li>
+        <li>In a private or incognito window, nothing is kept once you close it.</li>
+      </ul>
+      <p>Since we never get a copy, there is nothing for us to delete on our side.</p>
+
+      <h3><span class="pp-no">4.</span>Your rights</h3>
+      <p>If you live in the UK, the EU or the EEA, data protection law gives you the right to ask what personal data we hold about you, and to have it corrected or deleted. You may also object to how it is used. The only personal data involved is the request information the services above handle in order to serve and protect the site, which is a legitimate interest. Write to us at the address below with any request. You can also complain to your local data protection authority.</p>
+      <p>If you live in California or elsewhere in the US: we do not sell or share personal information, for money or otherwise.</p>
+
+      <h3><span class="pp-no">5.</span>Children</h3>
+      <p>Mapetite is fine for cooks of any age. There are no accounts, no chat and no way to send us anything through the game, so we do not collect personal information from anyone, children under 13 included.</p>
+
+      <h3><span class="pp-no">6.</span>Changes to this policy</h3>
+      <p>If Mapetite changes how it handles data, this page will be updated first, with a new date at the top. If ads or analytics that use cookies are ever added, this page will say so before they go in. Where the law calls for it, you will be asked first.</p>
+
+      <h3><span class="pp-no">7.</span>Contact</h3>
+      <p>Questions, worries or a recipe tip: <a href="mailto:hello@mapetite.fun">hello@mapetite.fun</a>.</p>
+
+      <p class="pp-signoff">Mapetite is a small independent project. This page describes the site as it is today.</p>
+    </article>
+  </div>
+
+  <footer class="foot pp-foot">
+    <a href="/">Back to today's dish</a>
+  </footer>
+</div>
+</body>
+</html>

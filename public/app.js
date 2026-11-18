@@ -183,6 +183,22 @@
   }
   const mask = (name) => name.replace(/[^\s]/g, "_");
 
+  // The photo credit the Creative Commons licences ask for, kept as small as it can be: the
+  // photographer, the licence (linked) and "cropped", written in the print's bottom margin.
+  // The link to the photo's Wikimedia page names the dish, so it only appears once the dish is done.
+  const licenceUrl = (lic) => {
+    if (lic === "CC0") return "https://creativecommons.org/publicdomain/zero/1.0/";
+    const m = lic.match(/^CC (BY(?:-SA)?) ([\d.]+)$/);
+    return m ? `https://creativecommons.org/licenses/${m[1].toLowerCase()}/${m[2]}/` : "";
+  };
+  const creditText = (d) => `Photo: ${d.image.author}, ${d.image.license}, cropped`;
+  function photoCredit(d, done) {
+    const lic = licenceUrl(d.image.license);
+    const licHTML = lic ? `<a href="${lic}" target="_blank" rel="noopener license">${esc(d.image.license)}</a>` : esc(d.image.license);
+    const src = done ? ` · <a href="${esc(d.image.page)}" target="_blank" rel="noopener">source</a>` : "";
+    return `<figcaption class="pcredit">${esc(d.image.author)} · ${licHTML}, cropped${src}</figcaption>`;
+  }
+
   function recipeHTML(d, res, opts = {}) {
     const idx = DISHES.indexOf(d);
     const misses = res.guesses.filter((g) => g.status !== "win").length;
@@ -204,7 +220,7 @@
         ? `<div class="stamp won">Mapetite fulfilled<small>in ${res.guesses.length} pin${res.guesses.length > 1 ? "s" : ""}</small></div>`
         : `<div class="stamp lost">Still hungry<small>recipe saved</small></div>`;
     }
-    h += `<div class="top"><figure class="photo"><img src="${esc(d.image.url)}" alt="${res.done ? esc(d.name) : "Photo of the mystery dish"}">${stamp}</figure>
+    h += `<div class="top"><figure class="photo"><img src="${esc(d.image.url)}" alt="${res.done ? esc(d.name) : "Photo of the mystery dish"}">${stamp}${photoCredit(d, res.done)}</figure>
       <div class="intro"><h2 class="title" aria-label="${res.done ? esc(d.name) : "Mystery dish"}">${titleHTML(title)}</h2>
       ${res.done && d.local ? `<p class="local">${esc(d.local)}</p>` : ""}<p class="course">${esc(d.course)}</p><p class="blurb">${esc(d.blurb)}</p></div></div>`;
 
@@ -231,7 +247,6 @@
       <button class="btn fav${isFav(d) ? " on" : ""}" data-action="fav" data-id="${d.id}">${isFav(d) ? "♥ Favourite" : "♡ Add to favourites"}</button>
       ${opts.read ? "" : `<button class="btn" data-action="share">Share result</button><button class="btn" data-action="goto" data-view="cookbook">Play another</button>`}
     </div>`;
-    h += `<p class="credit">Photo: ${esc(d.image.author)}, ${esc(d.image.license)}, via <a href="${esc(d.image.page)}" target="_blank" rel="noopener">Wikimedia Commons</a>. Cropped to fit.</p>`;
     return h;
   }
 
@@ -474,7 +489,7 @@
     }
     const action = mode === "cook" ? "read" : "play";
     return `<button class="card" data-action="${action}" data-idx="${i}">
-      <img src="${esc(d.image.url)}" alt="" loading="lazy">${tag}${isFav(d) ? '<span class="heart">♥</span>' : ""}
+      <img src="${esc(d.image.url)}" alt="" title="${esc(creditText(d))}" loading="lazy">${tag}${isFav(d) ? '<span class="heart">♥</span>' : ""}
       <span class="no">Dish No. ${i + 1}<em>${dishDate(i)}</em></span><span class="nm">${name}</span><span class="sub">${sub}</span></button>`;
   }
 
@@ -678,13 +693,6 @@
     </ol>
     <div class="actions"><button class="btn primary" data-action="close">Start cooking</button></div>`;
 
-  function creditsHTML() {
-    return `<h2>Credits</h2>
-      <h3>Map</h3><p class="credit">The map is drawn by Mapetite from open data: shapes, rivers and borders from <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (public domain), towns and cities from <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> (CC BY 4.0).</p>
-      <h3>Photos</h3><p>Dish names are hidden here, but the source links are spoilers.</p><ul class="creditlist">${OUT.map((d, i) =>
-      `<li>Dish No. ${i + 1}: ${esc(d.image.author)}, ${esc(d.image.license)} · <a href="${esc(d.image.page)}" target="_blank" rel="noopener">source</a></li>`).join("")}</ul>
-      <p class="credit">Photos are from Wikimedia Commons and are shown cropped.</p>`;
-  }
 
   function shareText() {
     const res = resOf(cur);
@@ -707,7 +715,6 @@
     const a = el.dataset.action;
     if (a === "drop") dropPin();
     else if (a === "how") openSheet(HOW);
-    else if (a === "credits") openSheet(creditsHTML());
     else if (a === "close") closeSheet();
     else if (a === "goto") show(el.dataset.view);
     else if (a === "share") copy(shareText());
