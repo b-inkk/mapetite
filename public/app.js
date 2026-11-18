@@ -228,6 +228,22 @@
     return h;
   }
 
+  // A pin this close to the hometown wins: each dish's radius in data.js, made 25% roomier.
+  const winKm = (o) => o.radiusKm * 1.25;
+
+  // The compass: from the second pin on, every pin also says which way the hometown lies,
+  // and the latest pin gets a needle pointing there on the map.
+  const COMPASS_FROM = 2; // pin number the compass starts on
+  const DIRS = [["north", "↑"], ["north-east", "↗"], ["east", "→"], ["south-east", "↘"], ["south", "↓"], ["south-west", "↙"], ["west", "←"], ["north-west", "↖"]];
+  function bearingTo(g, o) {
+    const r = Math.PI / 180, f1 = g.lat * r, f2 = o.lat * r, dl = (o.lng - g.lng) * r;
+    const b = Math.atan2(Math.sin(dl) * Math.cos(f2), Math.cos(f1) * Math.sin(f2) - Math.sin(f1) * Math.cos(f2) * Math.cos(dl)) / r;
+    return (b + 360) % 360;
+  }
+  const dirOf = (g, o) => DIRS[Math.round(bearingTo(g, o) / 45) % 8];
+  // Pins that get a direction (the winning pin needs none).
+  const guided = (res, i) => res.guesses[i].status !== "win" && i + 1 >= COMPASS_FROM;
+
   function feedbackHTML(d, res) {
     const o = d.origin, g = res.guesses[res.guesses.length - 1];
     if (!g) return `Tap the map to place a pin, drag it to adjust, then press <strong>Drop pin</strong>. You have ${MAX_PINS} pins.`;
@@ -235,9 +251,11 @@
     if (res.done) return `<span class="hand">Still hungry.</span> You are out of pins. This dish was born in <strong>${esc(o.place)}, ${esc(o.country)}</strong>, ${fmt(g.km)} km from your last pin.`;
     const left = MAX_PINS - res.guesses.length;
     const tail = ` ${left} pin${left > 1 ? "s" : ""} left.`;
-    if (g.status === "country") return `<span class="hand">Right country!</span> Now find the hometown: it is <strong>${aboutKm(g.km)}</strong>. The hometown hint has inked in.${tail}`;
-    const where = g.country ? `landed in <strong>${esc(g.country)}</strong>` : "landed in open water";
-    return `That pin ${where}. <strong>${TIER_TEXT[g.tier]}</strong>, ${aboutKm(g.km)}.${tail}`;
+    const [dir, arrow] = dirOf(g, o);
+    const dist = guided(res, res.guesses.length - 1) ? `${aboutKm(g.km)} to the ${dir} <span class="arrow">${arrow}</span>` : aboutKm(g.km);
+    if (g.status === "country") return `<span class="hand">Right country!</span> The hometown is <strong>${dist}</strong>.${tail}`;
+    const where = g.country ? `Landed in <strong>${esc(g.country)}</strong>` : "Landed in open water";
+    return `${where}. ${TIER_TEXT[g.tier]}, <strong>${dist}</strong>.${tail}`;
   }
 
   function logHTML(res) {
@@ -245,7 +263,8 @@
       const txt = g.status === "win" ? "found the hometown"
         : g.status === "country" ? `${esc(g.country || "")} · right country · ${bandOf(g.km)}`
         : `${esc(g.country || "open water")} · ${aboutKm(g.km)}`;
-      return `<li><span class="dot ${heat(g)}"></span><span>Pin ${i + 1}: ${txt}</span></li>`;
+      const way = guided(res, i) ? ` · ${dirOf(g, cur.origin)[1]} ${dirOf(g, cur.origin)[0]}` : "";
+      return `<li><span class="dot ${heat(g)}"></span><span>Pin ${i + 1}: ${txt}${way}</span></li>`;
     }).join("");
   }
 
@@ -319,8 +338,20 @@
       const g = res.guesses[justDropped];
       L.marker([g.lat, g.lng], { interactive: false, icon: L.divIcon({ className: "", html: `<span class="ripple ${heat(g)}"></span>`, iconSize: [0, 0] }) }).addTo(gl);
     }
+    // The compass sits under the latest pin, its needle pointing at the hometown on screen.
+    const lastI = res.guesses.length - 1;
+    if (!res.done && lastI >= 0 && guided(res, lastI)) {
+      const g = res.guesses[lastI], a = map.project([g.lat, g.lng], 0);
+      let lng = o.lng; while (lng - g.lng > 180) lng -= 360; while (lng - g.lng < -180) lng += 360; // the nearer way round
+      const b = map.project([o.lat, lng], 0), deg = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI + 90;
+      const spin = justDropped === lastI ? " spin" : "";
+      L.marker([g.lat, g.lng], { interactive: false, zIndexOffset: -200, icon: L.divIcon({ className: "", iconSize: [0, 0], html:
+        `<span class="compass${spin}" style="--deg:${deg.toFixed(1)}deg"><svg viewBox="-50 -50 100 100" width="100" height="100" aria-hidden="true">
+          <circle r="30" class="ring"/><path class="ticks" d="M30 0h-6M0 30v-6M-30 0h6"/><path class="north" d="M0 -30v-7"/>
+          <g class="needle"><path d="M0 -50 L10 -30 L0 -35 L-10 -30 Z"/></g></svg></span>` }) }).addTo(gl);
+    }
     if (res.done) {
-      L.circle([o.lat, o.lng], { radius: o.radiusKm * 1000, color: "#6d7b3c", weight: 1.5, fillOpacity: 0.12, interactive: false }).addTo(gl);
+      L.circle([o.lat, o.lng], { radius: winKm(o) * 1000, color: "#6d7b3c", weight: 1.5, fillOpacity: 0.12, interactive: false }).addTo(gl);
       L.marker([o.lat, o.lng], { icon: homeIcon, zIndexOffset: 500 }).addTo(gl).bindPopup(`<b>${esc(cur.name)}</b><br>${esc(o.place)}, ${esc(o.country)}`);
       const last = res.guesses[res.guesses.length - 1];
       if (!res.won && last) L.polyline([[last.lat, last.lng], [o.lat, o.lng]], { color: "#b4472f", weight: 2, dashArray: "4 6", interactive: false }).addTo(gl);
@@ -338,7 +369,7 @@
     const ll = draft.getLatLng().wrap();
     const km = haversine(ll.lat, ll.lng, o.lat, o.lng);
     const c = countryAt(ll.lng, ll.lat);
-    const status = km <= o.radiusKm ? "win" : c && c.id === o.iso ? "country" : "miss";
+    const status = km <= winKm(o) ? "win" : c && c.id === o.iso ? "country" : "miss";
     const tier = status === "miss" ? tierOf(c || nearestCountry(ll.lng, ll.lat), o.iso) : null;
     const firstInCountry = status === "country" && !res.guesses.some((g) => g.status === "country");
     res.guesses.push({ lat: +ll.lat.toFixed(4), lng: +ll.lng.toFixed(4), km: Math.round(km), country: c ? c.name : null, status, tier });
@@ -623,6 +654,7 @@
       <li>Every pin tells you roughly how far away the hometown is, and changes colour from cold to hot:
         <span class="key h1"></span>red is far, <span class="key h3"></span>yellow is closer, <span class="key h5"></span>green is very close. Each miss also inks in another part of the recipe.</li>
       <li>Pin the right country and its border is outlined, and a hint about the town itself inks in.</li>
+      <li>From your second pin on, a compass also points the way to the hometown.</li>
       <li><span class="key win"></span>Pin the hometown itself to win. The full recipe and its origin story are saved to your cookbook.</li>
     </ol>
     <div class="actions"><button class="btn primary" data-action="close">Start cooking</button></div>`;
@@ -637,7 +669,7 @@
 
   function shareText() {
     const res = resOf(cur);
-    const lines = res.guesses.map((g) => g.status === "win" ? "📍✅ Mapetite fulfilled!" : g.status === "country" ? `📍${{ h1: "🟥", h2: "🟧", h3: "🟨", h4: "🟩", h5: "🟩" }[heat(g)]} right country · ${aboutKm(g.km)}` : `📍${{ h1: "🟥", h2: "🟧", h3: "🟨", h4: "🟩", h5: "🟩" }[heat(g)]} ${TIER_TEXT[g.tier].toLowerCase()} · ${aboutKm(g.km)}`);
+    const lines = res.guesses.map((g, i) => g.status === "win" ? "📍✅ Mapetite fulfilled!" : g.status === "country" ? `📍${{ h1: "🟥", h2: "🟧", h3: "🟨", h4: "🟩", h5: "🟩" }[heat(g)]} right country · ${aboutKm(g.km)}${guided(res, i) ? " " + dirOf(g, cur.origin)[1] : ""}` : `📍${{ h1: "🟥", h2: "🟧", h3: "🟨", h4: "🟩", h5: "🟩" }[heat(g)]} ${TIER_TEXT[g.tier].toLowerCase()} · ${aboutKm(g.km)}${guided(res, i) ? " " + dirOf(g, cur.origin)[1] : ""}`);
     return `Mapetite · Dish No. ${curIdx + 1} · ${res.won ? res.guesses.length : "X"}/${MAX_PINS}\n${lines.join("\n")}`;
   }
   function copy(text) {
@@ -671,17 +703,24 @@
       if (reader) { const d = DISHES[+reader.dataset.idx]; reader.innerHTML = recipeHTML(d, resOf(d), { read: true }); renderCookbook(); }
       if (cur.id === id) renderPlay();
     }
-    else if (a === "reset") {
-      if (confirm("Clear all saved progress in this browser?")) { state = blank(); state.prefs.seenHow = true; save(); loadDish(todayIdx); show("play"); toast("Progress cleared"); }
+    // Reset asks on the page itself (the browser's own confirm box is blocked in some browsers),
+    // then puts everything back as a first visit, with the options back to on.
+    else if (a === "reset") openSheet(`<h2>Reset progress?</h2>
+      <p>This clears every recipe, pin and streak saved in this browser. It can't be undone.</p>
+      <p class="sheetbtns"><button class="btn primary" data-action="reset-yes">Yes, reset</button><button class="btn" data-action="close">Keep my progress</button></p>`);
+    else if (a === "reset-yes") {
+      state = blank(); state.prefs.seenHow = true;
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      save(); syncOptions(); setTiles(); clearDraft(); closeSheet();
+      loadDish(todayIdx); show("play"); toast("Progress cleared");
     }
   });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeSheet(); });
 
-  const st = $("#soundToggle");
-  st.checked = state.prefs.sound !== false;
+  const st = $("#soundToggle"), lt = $("#labelsToggle");
+  function syncOptions() { st.checked = state.prefs.sound !== false; lt.checked = state.prefs.labels !== false; }
+  syncOptions();
   st.addEventListener("change", () => { state.prefs.sound = st.checked; save(); if (st.checked) sfx.place(); });
-  const lt = $("#labelsToggle");
-  lt.checked = state.prefs.labels;
   lt.addEventListener("change", () => { state.prefs.labels = lt.checked; save(); setTiles(); });
 
   /* ---------- Start ---------- */
