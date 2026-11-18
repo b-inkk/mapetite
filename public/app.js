@@ -8,9 +8,10 @@
   const KEY = "miseenmap.v2" + (new URLSearchParams(location.search).get("profile") || "");
   // Launch day: Dish No. 1 is released on this date and one new dish follows every day after.
   // Past dishes stay free to play from the cookbook; future ones stay hidden until their day.
-  // No launch date is set yet, so this starts the count on the day the site went up at
-  // mapetite.fun. Change it to the real launch day (months count from 0: 10 = November).
-  const EPOCH = new Date(2026, 10, 17); // 17 Nov 2026
+  // No launch date is set yet. For the prototype this is back-dated 12 days before the site
+  // went up at mapetite.fun (17 Nov 2026), so there are 12 past dishes to play from day one.
+  // Change it to the real launch day (months count from 0: 10 = November).
+  const EPOCH = new Date(2026, 10, 5); // 5 Nov 2026
   const BORDERS_URL = "map/countries-50m.json";
 
   const $ = (s, r = document) => r.querySelector(s);
