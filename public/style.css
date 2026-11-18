@@ -417,8 +417,8 @@ h1, h2, h3, .title, .btn, .tab, .big, .tile .v, .stamp, .card .nm, .origin .wher
 .stamp.won { font-size: 13px; }
 
 /* The result stamp sits on the corner of the photo. */
-.photo .stamp { top: auto; right: -16px; bottom: 38px; z-index: 2; }
-@media (max-width: 900px) { .photo .stamp { right: 8px; bottom: 38px; top: auto; } }
+.photo .stamp { top: auto; right: -16px; bottom: -14px; z-index: 2; }
+@media (max-width: 900px) { .photo .stamp { right: 8px; bottom: -12px; top: auto; } }
 
 /* Fallback OpenStreetMap tiles: soften the bright colours towards the cookbook palette. */
 
@@ -504,10 +504,12 @@ h1, h2, h3, .title, .btn, .tab, .big, .tile .v, .stamp, .card .nm, .origin .wher
   100% { transform: none; }
 }
 @keyframes bitpop { from { transform: scale(.3); opacity: 0; } to { transform: none; opacity: 1; } }
-/* Credits kept out of the way: the photo's in the print's bottom margin, the place names'
-   in the map's corner, the way printed maps carry theirs. */
-.photo .pcredit { margin: 6px 0 -3px; font-size: 10.5px; line-height: 1.25; color: var(--ink-3); letter-spacing: 0; overflow-wrap: anywhere; }
-.photo .pcredit a { color: inherit; }
+/* Credits kept out of the way: the photo's in small print at the bottom-left of the recipe
+   page, the place names' in the map's corner, the way printed maps carry theirs. */
+.pcredit { margin: 18px 0 0; font-size: 10.5px; line-height: 1.3; color: var(--ink-3); letter-spacing: 0; overflow-wrap: anywhere; }
+.pcredit a { color: inherit; }
+#recipe { padding-bottom: 44px; }
+#recipe > .pcredit { position: absolute; left: 0; right: 0; bottom: 12px; margin: 0; padding-left: inherit; padding-right: inherit; }
 .mapcredit { position: absolute; right: 10px; bottom: 10px; z-index: 500; padding: 1px 5px; font-size: 10px; line-height: 1.4; color: #8a7663; background: rgba(248,241,226,.78); text-decoration: none; border-radius: 2px; }
 .mapcredit:hover { text-decoration: underline; }
 .optfoot { margin: 22px 0 0; font-size: 14px; }

@@ -183,20 +183,19 @@
   }
   const mask = (name) => name.replace(/[^\s]/g, "_");
 
-  // The photo credit the Creative Commons licences ask for, kept as small as it can be: the
-  // photographer, the licence (linked) and "cropped", written in the print's bottom margin.
-  // The link to the photo's Wikimedia page names the dish, so it only appears once the dish is done.
+  // The photo credit, kept to the least the licences ask for, in small print at the bottom-left
+  // of the page: "Photo by <name>", plus the licence linked to its text for CC BY / BY-SA photos
+  // (those licences require it; CC0 photos need nothing). No link to the photo's Wikimedia page,
+  // since its file name gives the dish away.
   const licenceUrl = (lic) => {
-    if (lic === "CC0") return "https://creativecommons.org/publicdomain/zero/1.0/";
     const m = lic.match(/^CC (BY(?:-SA)?) ([\d.]+)$/);
     return m ? `https://creativecommons.org/licenses/${m[1].toLowerCase()}/${m[2]}/` : "";
   };
-  const creditText = (d) => `Photo: ${d.image.author}, ${d.image.license}, cropped`;
-  function photoCredit(d, done) {
+  const creditText = (d) => `Photo by ${d.image.author}${licenceUrl(d.image.license) ? ` · ${d.image.license}` : ""}`;
+  function photoCredit(d) {
     const lic = licenceUrl(d.image.license);
-    const licHTML = lic ? `<a href="${lic}" target="_blank" rel="noopener license">${esc(d.image.license)}</a>` : esc(d.image.license);
-    const src = done ? ` · <a href="${esc(d.image.page)}" target="_blank" rel="noopener">source</a>` : "";
-    return `<figcaption class="pcredit">${esc(d.image.author)} · ${licHTML}, cropped${src}</figcaption>`;
+    const licHTML = lic ? ` · <a href="${lic}" target="_blank" rel="noopener license">${esc(d.image.license)}</a>` : "";
+    return `<p class="pcredit">Photo by ${esc(d.image.author)}${licHTML}</p>`;
   }
 
   function recipeHTML(d, res, opts = {}) {
@@ -220,7 +219,7 @@
         ? `<div class="stamp won">Mapetite fulfilled<small>in ${res.guesses.length} pin${res.guesses.length > 1 ? "s" : ""}</small></div>`
         : `<div class="stamp lost">Still hungry<small>recipe saved</small></div>`;
     }
-    h += `<div class="top"><figure class="photo"><img src="${esc(d.image.url)}" alt="${res.done ? esc(d.name) : "Photo of the mystery dish"}">${stamp}${photoCredit(d, res.done)}</figure>
+    h += `<div class="top"><figure class="photo"><img src="${esc(d.image.url)}" alt="${res.done ? esc(d.name) : "Photo of the mystery dish"}">${stamp}</figure>
       <div class="intro"><h2 class="title" aria-label="${res.done ? esc(d.name) : "Mystery dish"}">${titleHTML(title)}</h2>
       ${res.done && d.local ? `<p class="local">${esc(d.local)}</p>` : ""}<p class="course">${esc(d.course)}</p><p class="blurb">${esc(d.blurb)}</p></div></div>`;
 
@@ -229,7 +228,7 @@
       h += hint(2, "How it's eaten", `<p>${esc(d.eaten)}</p>`);
       h += hint(3, "Cook's note", `<p>${esc(d.note)}</p>`);
       h += hint(4, "The hometown", `<p>${esc(d.cityHint)}</p>`, unlocked >= 4 || inCountry, "after miss 4, or the right country");
-      return h;
+      return h + photoCredit(d);
     }
 
     const o = d.origin;
@@ -247,7 +246,7 @@
       <button class="btn fav${isFav(d) ? " on" : ""}" data-action="fav" data-id="${d.id}">${isFav(d) ? "♥ Favourite" : "♡ Add to favourites"}</button>
       ${opts.read ? "" : `<button class="btn" data-action="share">Share result</button><button class="btn" data-action="goto" data-view="cookbook">Play another</button>`}
     </div>`;
-    return h;
+    return h + photoCredit(d);
   }
 
   // A pin this close to the hometown wins: each dish's radius in data.js, made 25% roomier.
