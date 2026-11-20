@@ -162,7 +162,7 @@ for (const row of fs.readFileSync(`${D}/cities1000.txt`, "utf8").split("\n")) {
 // Districts and villages some dish hometowns are named after that GeoNames doesn't list.
 for (const [name, lat, lng, cc, flag] of [
   ["Daryaganj", 28.6448, 77.24, "IN", 3], ["Dadar", 19.0178, 72.8478, "IN", 3], ["Nanxiang", 31.297, 121.313, "CN", 3],
-  ["South Philadelphia", 39.9334, -75.1592, "US", 3], ["Boston Bay", 18.17, -76.333, "JM", 0]
+  ["South Philadelphia", 39.9334, -75.1592, "US", 3], ["Boston Bay", 18.17, -76.333, "JM", 0], ["Chorrillos", -12.1686, -77.0252, "PE", 3]
 ]) places.push({ name, ascii: name, alt: "", lat, lng, pop: 0, flag, cc });
 console.log("geonames places", places.length);
 const km = (a, b) => { const R = 6371, r = Math.PI / 180, dLat = (b.lat - a.lat) * r, dLng = (b.lng - a.lng) * r; const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLng / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };

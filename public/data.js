@@ -175,7 +175,7 @@
       distinctive: ["Dried fenugreek leaves", "Garam masala", "Mild red chilli powder"],
       note: "Created around 1950 by restaurateurs who had fled across a newly drawn border, as a way to rescue leftover clay-oven chicken.",
       origin: { place: "Daryaganj, Delhi", country: "India", iso: "356", lat: 28.6448, lng: 77.24, radiusKm: 40 },
-      disputed: "Two families descended from the Moti Mahal founders each claim the invention. Both claims place it in Delhi.",
+      disputed: "Two families descended from the Moti Mahal founders each claim it, both in Delhi.",
       story: "After Partition in 1947, a group of Punjabi restaurateurs from Peshawar opened Moti Mahal in Daryaganj, Delhi. Butter chicken is credited to its kitchen, where leftover tandoori chicken was simmered in a tomato, butter and cream gravy to keep it from drying out.",
       recipe: {
         serves: "Serves 4", time: "1 hr, plus marinating",
@@ -201,7 +201,7 @@
       distinctive: ["Fresh cheese curds", "Brown gravy"],
       note: "Born in rural dairy country in the late 1950s. One cook is said to have warned it would make “a damn mess”.",
       origin: { place: "Centre-du-Québec", country: "Canada", iso: "124", lat: 45.92, lng: -72.2, radiusKm: 70 },
-      disputed: "Warwick and Drummondville both claim the first poutine. Any pin in the Centre-du-Québec region counts.",
+      disputed: "Warwick and Drummondville both claim the first one. Any pin in Centre-du-Québec counts.",
       story: "In Warwick, Fernand Lachance of Le Lutin qui rit is said to have mixed fries and curds for a customer in 1957. In Drummondville, Jean-Paul Roy of Le Roy Jucep says he was first to serve fries, curds and gravy together in 1964. Both towns sit in Quebec's cheese-making heartland.",
       recipe: {
         serves: "Serves 4", time: "45 min",
@@ -385,7 +385,7 @@
       distinctive: ["Apricot jam", "Chocolate glaze", "Unsweetened whipped cream"],
       note: "The story goes that a 16-year-old kitchen apprentice created it in 1832, when a powerful prince demanded a new dessert for his guests.",
       origin: { place: "Vienna", country: "Austria", iso: "040", lat: 48.2039, lng: 16.3694, radiusKm: 40 },
-      disputed: "Franz Sacher himself later dated it to the 1840s, at his catering business in Pressburg (now Bratislava, Slovakia, about 55 km away). The 1832 Vienna date comes from his son. The Hotel Sacher and the Demel pastry shop also fought for years over who sells the original.",
+      disputed: "Franz Sacher later dated it to the 1840s in Pressburg, now Bratislava. The 1832 Vienna date comes from his son.",
       story: "Franz Sacher was an apprentice in Prince Metternich's kitchen in Vienna. According to his son Eduard, who founded the Hotel Sacher, the cake was first made for the prince and his guests in 1832. No documents from the time confirm it, but the hotel still bakes it to a secret recipe.",
       recipe: {
         serves: "Serves 10", time: "2 hr, plus cooling",
@@ -411,7 +411,7 @@
       distinctive: ["Cassava", "Dried fermented fish", "A stuffing of parsley, garlic and chilli", "Tamarind"],
       note: "Oral tradition credits a cook from a fishing quarter, whose rice and fish is said to have caught a colonial governor's attention.",
       origin: { place: "Saint-Louis", country: "Senegal", iso: "686", lat: 16.0326, lng: -16.4818, radiusKm: 40 },
-      disputed: "Little is documented about Penda Mbaye, the cook usually credited, and accounts of when she lived range from the 19th century to the 20th. The city's claim is the traditional one.",
+      disputed: "Little is known about Penda Mbaye, the cook usually credited. Accounts place her anywhere from the 19th century to the 20th.",
       story: "The dish is traditionally attributed to Saint-Louis, the old colonial capital at the mouth of the Senegal River, in the 19th century. Local tradition names Penda Mbaye of the Guet Ndar fishing quarter as its creator. It is now the national dish of Senegal and was added to UNESCO's list of intangible cultural heritage in 2021.",
       recipe: {
         serves: "Serves 6", time: "2 hr",
@@ -437,7 +437,7 @@
       distinctive: ["Mayonnaise", "Coriander"],
       note: "Created in 1955 by a family-run café to honour a local woman who had just been crowned the most beautiful in the world.",
       origin: { place: "Caracas", country: "Venezuela", iso: "862", lat: 10.496, lng: -66.88, radiusKm: 40 },
-      disputed: "Accounts differ on which member of the Álvarez family created it, but they all place it in the capital in 1955.",
+      disputed: "Accounts differ on which of the Álvarez family made it, but all place it in Caracas in 1955.",
       story: "In 1955 Susana Duijm became the first Venezuelan, and first Latin American, to win Miss World. The Álvarez family, who ran an arepa café near Sabana Grande in Caracas, created a new filling in her honour. “Reina” means queen and “pepiada” was slang of the day for a curvy beauty.",
       recipe: {
         serves: "Makes 6", time: "50 min",
@@ -462,8 +462,9 @@
       common: ["Sponge or butter cake", "Icing sugar", "Cocoa powder", "Butter", "Milk"],
       distinctive: ["Desiccated coconut"],
       note: "Said to have been thrown together by a governor's French chef who had to feed unexpected guests with day-old sponge cake. It is named after his employer.",
-      origin: { place: "Brisbane and Toowoomba, Queensland", country: "Australia", iso: "036", lat: -27.52, lng: 152.5, radiusKm: 70 },
-      disputed: "Accounts disagree on whether it was first served at Government House in Brisbane or at Harlaxton House in Toowoomba, where the governor went to escape the summer heat. Any pin close to either counts.",
+      origin: { place: "Brisbane, Queensland", country: "Australia", iso: "036", lat: -27.4705, lng: 153.026, radiusKm: 40 },
+      disputed: "Some say it was first served at Government House in Brisbane, others at Harlaxton House in Toowoomba, the governor's summer retreat.",
+      alt: { place: "Toowoomba, Queensland", country: "Australia", iso: "036", lat: -27.5606, lng: 151.9539, radiusKm: 40 },
       story: "The cake is named after Lord Lamington, Governor of Queensland from 1896 to 1901, or possibly his wife. Most accounts credit his chef, Armand Galland, who cut up leftover sponge, dipped it in chocolate and rolled it in coconut. Galland's wife was from Tahiti, where coconut was common. The earliest known reference linking the cake to Lord Lamington dates from 1927.",
       recipe: {
         serves: "Makes 16", time: "1 hr, plus setting",
@@ -489,7 +490,7 @@
       distinctive: ["Mustard seeds", "Curry leaves", "Turmeric", "Dry garlic and coconut chutney"],
       note: "First sold outside a railway station in 1966, as cheap fuel for workers from the city's cotton mills.",
       origin: { place: "Dadar, Mumbai", country: "India", iso: "356", lat: 19.0178, lng: 72.8478, radiusKm: 40 },
-      disputed: "Ashok Vaidya is usually credited, but Sudhakar Mhatre started a similar stall around the same time, and the Vaze family's Khidki Vada Pav in Kalyan also dates from the late 1960s. All three are in the Mumbai area.",
+      disputed: "Sudhakar Mhatre opened a similar stall around the same time, and Kalyan's Khidki Vada Pav also dates from the late 1960s. All are in the Mumbai area.",
       story: "Ashok Vaidya is often credited with opening the first vada pav stall outside Dadar station in 1966. The snack fed workers from the textile mills of central Mumbai: it was cheap, quick and, unlike curry and flatbread, easy to eat on a crowded train. It is now the city's signature snack.",
       recipe: {
         serves: "Makes 8", time: "45 min",
@@ -541,7 +542,8 @@
       distinctive: ["Ham", "Pineapple"],
       note: "Created in 1962 by a Greek immigrant restaurateur, inspired by the sweet-and-sour dishes his diner also served. The name comes from a brand of tinned fruit.",
       origin: { place: "Chatham, Ontario", country: "Canada", iso: "124", lat: 42.4048, lng: -82.191, radiusKm: 40 },
-      disputed: "A pizza called “Hawaiian”, with pineapple and papaya but no ham, was sold in Portland, Oregon, in 1957. The ham-and-pineapple version is credited to Chatham.",
+      disputed: "A “Hawaiian” pizza with pineapple and papaya but no ham was sold in Portland, Oregon, in 1957.",
+      alt: { place: "Portland, Oregon", country: "United States", iso: "840", lat: 45.5152, lng: -122.6784, radiusKm: 40 },
       story: "Sam Panopoulos, born in Greece, ran the Satellite Restaurant in Chatham, Ontario. In 1962 he tried tinned pineapple on a pizza, inspired by the sweet-and-sour flavours of the Canadian-Chinese dishes he also cooked. It was slow to catch on. He named it after the brand of the tinned pineapple, not the islands.",
       recipe: {
         serves: "Makes 2", time: "30 min, plus proving",
@@ -567,7 +569,7 @@
       distinctive: ["Hot chillies", "Parsley", "Seven-spice mix"],
       note: "Named after a butcher who began selling it from his shop in 1971.",
       origin: { place: "Cairo", country: "Egypt", iso: "818", lat: 30.053, lng: 31.243, radiusKm: 40 },
-      disputed: "Some writers link it to a stuffed bread described in a 13th-century cookbook, Kitab al-Wusla ila al-Habib.",
+      disputed: "Some writers link it to a stuffed bread in a 13th-century cookbook, Kitab al-Wusla ila al-Habib.",
       story: "According to the usual story, a butcher named Ahmed al-Hawawshi invented it in 1971 at his shop in the Tawfikiya market in downtown Cairo. It spread across the city and then the rest of Egypt, and is now also made at home.",
       recipe: {
         serves: "Makes 4", time: "45 min",
@@ -593,7 +595,8 @@
       distinctive: ["Sliced sausages", "Oregano"],
       note: "Popular belief says it was first served around 1970 at a bohemian bar at the end of an alley, as a cheap plate young customers could share.",
       origin: { place: "Valparaíso", country: "Chile", iso: "152", lat: -33.0472, lng: -71.6127, radiusKm: 40 },
-      disputed: "Another story says Chilean soldiers improvised it during the War of the Pacific, around the battle of Chorrillos in Peru (1881). The name may also come from the chorizo it once contained.",
+      disputed: "Another story says Chilean soldiers improvised it near Chorrillos, Peru, during the War of the Pacific (1881).",
+      alt: { place: "Chorrillos, Lima", country: "Peru", iso: "604", lat: -12.1686, lng: -77.0252, radiusKm: 30 },
       story: "In Chile the dish is usually traced to J. Cruz, a bar in Valparaíso that was popular with poets and late-night drinkers. Around 1970 the owner wanted a cheap starter young customers could share, and scaled up a steak with chips, onions and eggs to feed a table.",
       recipe: {
         serves: "Serves 3–4", time: "40 min",
@@ -619,7 +622,8 @@
       distinctive: ["Pork-skin jelly", "Black vinegar", "Rice wine"],
       note: "Born in a market town on the edge of a great port city in the 19th century. The soup inside starts out as a cold jelly.",
       origin: { place: "Nanxiang, Shanghai", country: "China", iso: "156", lat: 31.297, lng: 121.313, radiusKm: 40 },
-      disputed: "The idea of a soup-filled bun goes back to Kaifeng in the Song dynasty, and nearby Suzhou, Wuxi and Nanjing have their own styles. The modern version is credited to Nanxiang.",
+      disputed: "Soup-filled buns go back to Kaifeng in the Song dynasty, and Suzhou, Wuxi and Nanjing have their own styles.",
+      alt: { place: "Kaifeng", country: "China", iso: "156", lat: 34.7972, lng: 114.3076, radiusKm: 40 },
       story: "Shanghai-style xiaolongbao began in Nanxiang, a town next to Shanghai that is now part of its Jiading district. They developed from the soup buns of Kaifeng, the Northern Song capital, and spread from Nanxiang into downtown Shanghai and then the world.",
       recipe: {
         serves: "Makes about 30", time: "2 hr, plus chilling",
@@ -645,7 +649,8 @@
       distinctive: ["Mascarpone", "Ladyfinger biscuits"],
       note: "Made famous by a restaurant whose owner's wife and pastry chef created it on Christmas Eve 1969. Its name is a cheerful command.",
       origin: { place: "Treviso", country: "Italy", iso: "380", lat: 45.6669, lng: 12.243, radiusKm: 40 },
-      disputed: "Friuli-Venezia Giulia disputes it. Mario Cosolo served a “Tirime su” at Al Vetturino in Pieris from the 1940s, though his used cream, sponge and Marsala rather than mascarpone and coffee.",
+      disputed: "Mario Cosolo served a “Tirime su” in Pieris, Friuli, from the 1940s, made with cream, sponge and Marsala rather than mascarpone and coffee.",
+      alt: { place: "Pieris, Friuli-Venezia Giulia", country: "Italy", iso: "380", lat: 45.8133, lng: 13.4453, radiusKm: 30 },
       story: "The modern recipe is credited to Le Beccherie restaurant in Treviso, where owner Ado Campeol's wife Alba di Pillo and pastry chef Roberto Linguanotto created it on 24 December 1969. It is not found in cookbooks before the 1960s, and spread worldwide in the 1980s.",
       recipe: {
         serves: "Serves 6", time: "30 min, plus 6 hr chilling",
@@ -671,7 +676,7 @@
       distinctive: ["Cheese sauce or provolone"],
       note: "Two brothers who ran a hot-dog stand tried a chopped-beef sandwich in the early 1930s. A passing taxi driver told them to sell that instead.",
       origin: { place: "South Philadelphia", country: "United States", iso: "840", lat: 39.9334, lng: -75.1592, radiusKm: 40 },
-      disputed: "The exact story is debated, and the cheese came later: it is credited to “Cocky Joe” Lorenza, a manager at the brothers' Ridge Avenue branch.",
+      disputed: "The cheese came later, credited to “Cocky Joe” Lorenza, a manager at the brothers' Ridge Avenue branch.",
       story: "Pat and Harry Olivieri are usually credited with the sandwich, which they began selling at their hot-dog stand near South Philadelphia's Italian Market in the early 1930s. It was so popular that Pat opened a restaurant, Pat's King of Steaks, which still trades at the same corner.",
       recipe: {
         serves: "Makes 2", time: "20 min",
@@ -697,7 +702,7 @@
       distinctive: ["Prawns", "Water chestnuts"],
       note: "Credited to a Chinese-Australian restaurateur who in the 1940s made a dumpling bigger and sturdier, then sold it by the thousand to fish-and-chip shops.",
       origin: { place: "Melbourne", country: "Australia", iso: "036", lat: -37.811, lng: 144.968, radiusKm: 40 },
-      disputed: "The name was in print by 1928, so similar dumplings were sold before him. His daughter credits him with the shape and with mass-producing it, not with inventing it.",
+      disputed: "The name was in print by 1928, so similar dumplings came before him. His daughter credits him with the shape and mass production, not the invention.",
       story: "William Chen Wing Young, whose family came from Guangdong, is credited with developing the dim sim in Melbourne around 1945 and producing it commercially. His recipe used pork, prawns, water chestnuts, spring onion and soy. Melbourne's fish-and-chip shops took it up and it became an Australian takeaway staple.",
       recipe: {
         serves: "Makes 16", time: "1 hr",
@@ -775,7 +780,8 @@
       distinctive: ["Pickled cucumber", "Cheese melted in a water bath"],
       note: "Ordered to his own specifications in 1934 by a law student. It is named after his nickname, which came from his hometown.",
       origin: { place: "São Paulo", country: "Brazil", iso: "076", lat: -23.543, lng: -46.638, radiusKm: 40 },
-      disputed: "The town of Bauru, 330 km inland, has adopted it as its official sandwich, but the sandwich itself was born in the state capital.",
+      disputed: "The town of Bauru, 330 km inland, made it its official sandwich, though it was first made in the state capital.",
+      alt: { place: "Bauru", country: "Brazil", iso: "076", lat: -22.3147, lng: -49.0606, radiusKm: 40 },
       story: "In 1934 Casimiro Pinto Neto, a student at the São Paulo law school who was nicknamed “Bauru” after his hometown, walked into Ponto Chic, a student hangout, and asked the cook to make a sandwich to his own recipe. It became the bar's best seller. Ponto Chic still serves it.",
       recipe: {
         serves: "Makes 2", time: "15 min",
@@ -801,7 +807,7 @@
       distinctive: ["Duck or goose confit", "Pork rind"],
       note: "Tradition says it was first cooked in 1355 by townspeople under siege, who pooled their last provisions to feed the defenders.",
       origin: { place: "Castelnaudary", country: "France", iso: "250", lat: 43.3183, lng: 1.9539, radiusKm: 50 },
-      disputed: "Nearby Carcassonne and Toulouse each have their own version and each likes to call theirs the true one. Castelnaudary's claim is the traditional origin.",
+      disputed: "Carcassonne and Toulouse each call their own version the true one.",
       story: "According to tradition, the dish was invented in Castelnaudary in 1355, when the town was besieged by the English during the Hundred Years' War. It takes its name from the cassole, the clay pot it bakes in, once made in the nearby village of Issel. The beans themselves came later: medieval versions used broad beans.",
       recipe: {
         serves: "Serves 6", time: "4 hr, plus soaking",
@@ -853,7 +859,8 @@
       distinctive: ["Spam", "Hot dogs", "Baked beans", "Processed cheese slice", "Chilli paste (gochujang)"],
       note: "Born in the hungry years after a war, using processed meat smuggled out of foreign military camps.",
       origin: { place: "Uijeongbu", country: "South Korea", iso: "410", lat: 37.7381, lng: 127.0337, radiusKm: 40 },
-      disputed: "Pyeongtaek, Munsan and Dongducheon, all home to US bases, are also put forward as birthplaces, and Pyeongtaek's Songtan district has its own style. Uijeongbu claims to have made it first.",
+      disputed: "Pyeongtaek, Munsan and Dongducheon, all US base towns, also claim it.",
+      alt: { place: "Pyeongtaek", country: "South Korea", iso: "410", lat: 36.9921, lng: 127.1129, radiusKm: 30 },
       story: "After the Korean War, food was scarce and American goods like Spam and sausages could only be had from US army bases, often through the black market. Cooks added them to spicy Korean stew. Uijeongbu, north of Seoul beside several US camps, claims to have first made it and has a street lined with restaurants serving it.",
       recipe: {
         serves: "Serves 3", time: "25 min",
@@ -957,7 +964,7 @@
       distinctive: ["Chilli paste (sambal)", "Fried buns (mantou)"],
       note: "First sold from a pushcart beside a river in 1956 by a woman whose husband caught the crabs.",
       origin: { place: "Kallang, Singapore", country: "Singapore", iso: "702", lat: 1.307, lng: 103.87, radiusKm: 40 },
-      disputed: "Malaysia also claims the dish, and spicy crab dishes are older in the region. The modern version is credited to Singapore.",
+      disputed: "Malaysia also claims it, and spicy crab dishes in the region are older.",
       story: "In the 1950s Cher Yam Tian began stir-frying crabs caught by her husband, Lim Choon Ngee, in tomato sauce and chilli. In 1956 they started selling it from a pushcart along the Kallang River, and in 1963 opened Palm Beach Seafood. In the 1960s chef Hooi Kok Wai added sambal, egg and vinegar to create the thicker, tangier sauce known today.",
       recipe: {
         serves: "Serves 2–3", time: "40 min",
@@ -983,7 +990,7 @@
       distinctive: ["Fresh walnuts", "Pomegranate seeds", "Peach, apple and pear", "Parsley"],
       note: "Said to have been first made by convent nuns in 1821 for a general celebrating independence. Its colours match the new flag.",
       origin: { place: "Puebla", country: "Mexico", iso: "484", lat: 19.0414, lng: -98.2063, radiusKm: 40 },
-      disputed: "Historians disagree on which convent made it first: the Augustinian nuns of Santa Mónica or the Poor Clares.",
+      disputed: "Historians differ on which convent made it first: the Augustinian nuns of Santa Mónica or the Poor Clares.",
       story: "The traditional chile en nogada comes from Puebla. It is said to have been served for the first time to Agustín de Iturbide when he passed through the city after signing the Treaty of Córdoba, which secured Mexico's independence in 1821. Its green, white and red echo the Mexican flag.",
       recipe: {
         serves: "Serves 6", time: "2 hr",
@@ -1009,7 +1016,7 @@
       distinctive: ["Garam masala", "Paprika", "Ground coriander"],
       note: "Said to have been improvised for a customer who complained that his grilled chicken was too dry and asked for some gravy.",
       origin: { place: "Glasgow", country: "United Kingdom", iso: "826", lat: 55.873, lng: -4.283, radiusKm: 40 },
-      disputed: "Glasgow's Taj Mahal restaurant said it served the dish in the 1950s, and other sources credit Bangladeshi chefs across Britain in the 1960s. A London restaurateur says the tomato-soup story was invented for journalists.",
+      disputed: "Others credit Bangladeshi chefs across Britain in the 1960s, and a London restaurateur calls the tomato-soup story a tale for journalists.",
       story: "The best-known account credits Ali Ahmed Aslam of the Shish Mahal restaurant in Glasgow, who is said to have made a sauce from tinned tomato soup and spices for a customer who wanted something with his chicken tikka. Food historians are divided, but agree the dish was created in Britain. It has been called a British national dish.",
       recipe: {
         serves: "Serves 4", time: "1 hr, plus marinating",
@@ -1035,7 +1042,8 @@
       distinctive: ["Dried green split peas", "Tomato sauce"],
       note: "Sold late at night from horse-drawn pie carts on the city's streets from the late 19th century.",
       origin: { place: "Adelaide", country: "Australia", iso: "036", lat: -34.9285, lng: 138.6007, radiusKm: 40 },
-      disputed: "Port Pirie, a smelter town about 200 km to the north, also claims it, pointing to a 1914 newspaper advertisement for pie floaters.",
+      disputed: "Port Pirie, 200 km north, also claims it, citing a 1914 newspaper advert for pie floaters.",
+      alt: { place: "Port Pirie", country: "Australia", iso: "036", lat: -33.1858, lng: 138.0169, radiusKm: 40 },
       story: "The pie floater is believed to date from the 1890s and became the signature meal of Adelaide's street pie carts, which served night owls into the small hours. In 2003 it was named a South Australian Heritage Icon.",
       recipe: {
         serves: "Serves 4", time: "1 hr 30 min",
@@ -1087,7 +1095,7 @@
       distinctive: ["Guascas (a wild Andean herb)", "Capers", "Cream", "Avocado"],
       note: "A highland soup that calls for three kinds of potato. The smallest, yellowest one melts away to thicken the broth.",
       origin: { place: "Bogotá", country: "Colombia", iso: "170", lat: 4.5981, lng: -74.0758, radiusKm: 40 },
-      disputed: "Cuba and Peru have their own, quite different ajiacos, and scholars disagree about where the name began. The chicken and guascas version belongs to Bogotá.",
+      disputed: "Cuba and Peru have their own, quite different ajiacos, and where the name began is unclear.",
       story: "This version, ajiaco santafereño, is named after Santa Fe, the capital's colonial name, and is Bogotá's signature dish. It has no single inventor: it grew out of the potato-rich cooking of the Andean highlands around the city, with guascas, a herb that grows wild there, giving its distinctive flavour.",
       recipe: {
         serves: "Serves 6", time: "1 hr 30 min",
@@ -1139,7 +1147,7 @@
       distinctive: ["Allspice (pimento)", "Scotch bonnet chillies", "Pimento wood smoke"],
       note: "A way of cooking kept alive by communities who escaped slavery to the mountains. It was first sold at roadside stands by a beach in the 1930s.",
       origin: { place: "Boston Bay, Portland", country: "Jamaica", iso: "388", lat: 18.17, lng: -76.333, radiusKm: 40 },
-      disputed: "Jerk is older than any one town. It grew from the barbecue methods of the island's Taíno people and the cooking of the Maroons in the mountains. Boston Bay is where it was first sold commercially and is often called its birthplace, but some sources say only that it is jerk's spiritual home.",
+      disputed: "Jerk is older than any one town, rooted in Taíno barbecue and Maroon cooking. Some call Boston Bay its spiritual home rather than its birthplace.",
       story: "Jerk seasoning and slow-smoking come from the Taíno and from the Maroons, Africans who escaped slavery and lived in Jamaica's interior. In the 1930s the first commercial jerk pork stand, using Maroon recipes, opened at Boston Bay on the island's north-east coast. Its row of jerk huts is still a place of pilgrimage.",
       recipe: {
         serves: "Serves 6", time: "3 hr, plus marinating",
@@ -1219,7 +1227,7 @@
       distinctive: ["Cornmeal-fried shrimp or oysters", "Roast beef in gravy", "Hot sauce"],
       note: "Named in 1929 by two former streetcar conductors, who fed their striking ex-colleagues for free.",
       origin: { place: "New Orleans, Louisiana", country: "United States", iso: "840", lat: 29.96, lng: -90.055, radiusKm: 40 },
-      disputed: "A New Orleans historian doubts the Martins' story, and fried-oyster “loaves” on French bread were sold in the city long before. Every version places the sandwich in New Orleans.",
+      disputed: "A local historian doubts the Martins' story, and fried-oyster “loaves” on French bread were sold in the city long before.",
       story: "Benny and Clovis Martin, former streetcar conductors, opened a restaurant in New Orleans in 1921. During a four-month streetcar strike in 1929 they gave free sandwiches to strikers; Benny Martin later said that when another striker walked in, staff would joke “here comes another poor boy”. The same year, John Gendusa's bakery first baked the long loaf used for the sandwich.",
       recipe: {
         serves: "Makes 2", time: "30 min",
@@ -1271,7 +1279,7 @@
       distinctive: ["Ground cumin", "Harissa", "Baguette, to wrap it in"],
       note: "Said to date from the 16th or 17th century, when a besieged foreign garrison had little left to eat but chickpeas. Its name comes from their word for “hot”.",
       origin: { place: "Oran", country: "Algeria", iso: "012", lat: 35.6971, lng: -0.6308, radiusKm: 40 },
-      disputed: "Similar chickpea bakes are found around the western Mediterranean, including farinata in Liguria, socca in Nice and calentita in Gibraltar. The siege story is a legend, but this version is Oran's.",
+      disputed: "Similar chickpea bakes are found around the western Mediterranean: farinata in Liguria, socca in Nice, calentita in Gibraltar. The siege story is a legend.",
       story: "Karantika was introduced to Oran during the Spanish occupation of the city in the 16th century, and remains its speciality. One account says it began during an Ottoman siege of the Spanish garrison, when dried chickpeas were almost all the food left. The name comes from the Spanish calentita or caliente, “hot”. Spanish settlers spread it across Algeria during French rule.",
       recipe: {
         serves: "Serves 6", time: "50 min, plus resting",
@@ -1297,7 +1305,7 @@
       distinctive: ["Gelatine-set spicy broth", "Raisins", "Olives", "Hard-boiled egg"],
       note: "Its name is the nickname of a woman exiled from across the border, who sold these to survive.",
       origin: { place: "Potosí", country: "Bolivia", iso: "068", lat: -19.5836, lng: -65.7531, radiusKm: 40 },
-      disputed: "It is not from Salta in Argentina: the name is usually traced to Juana Manuela Gorriti, a woman from Salta exiled to Potosí in the 19th century. A popular story that it was invented by a Potosí woman named Leonora de Flores comes from a 2002 novel, and its author says he made it up.",
+      disputed: "The name traces to Juana Manuela Gorriti, a woman from Salta, Argentina, exiled to Potosí. The tale of a cook named Leonora de Flores comes from a 2002 novel.",
       story: "Empanadas came to South America with the Spanish. In Potosí, the cold silver-mining city, a soupier version with broth, chilli and potato emerged and spread across Bolivia. By the most common account, the name comes from Juana Manuela Gorriti, exiled from Salta to Potosí, who sold “soupy empanadas” and was known as “la salteña”.",
       recipe: {
         serves: "Makes 12", time: "2 hr, plus overnight chilling",
@@ -1349,7 +1357,8 @@
       distinctive: ["Barley", "Green beans", "A thick egg-and-flour pastry tube"],
       note: "Designed by a boilermaker-turned-caterer as a sturdier version of a flimsy roll he had seen sold at a football ground.",
       origin: { place: "Wagga Wagga, New South Wales", country: "Australia", iso: "036", lat: -35.1082, lng: 147.3598, radiusKm: 40 },
-      disputed: "Its creator came from Bendigo in Victoria and got the idea at a Melbourne football ground. Wagga Wagga is where it was first sold.",
+      disputed: "Bendigo claims it too: its creator came from there, and got the idea at a Melbourne football ground.",
+      alt: { place: "Bendigo, Victoria", country: "Australia", iso: "036", lat: -36.757, lng: 144.2794, radiusKm: 40 },
       story: "Frank McEncroe, a boilermaker from Bendigo who had turned to catering at football matches and shows, saw Chinese chop suey rolls on sale outside the Richmond Cricket Ground in 1950. He wanted something larger and tougher that could be eaten on the go, and his roll made its debut at the Wagga Wagga Agricultural Show in 1951. By the 1970s 40 million were sold a year.",
       recipe: {
         serves: "Makes 8", time: "1 hr 30 min",
@@ -1375,7 +1384,7 @@
       distinctive: ["Whipped cream", "Dark chocolate icing"],
       note: "Created in 1920 by a baker from another city who opened a shop in the same street as a rival selling a custard-filled version.",
       origin: { place: "'s-Hertogenbosch", country: "Netherlands", iso: "528", lat: 51.6978, lng: 5.3037, radiusKm: 40 },
-      disputed: "A baker named Lambermont sold a custard-filled forerunner in the same street before 1900, and later a chocolate version of his own. Both claims are in the same city.",
+      disputed: "A baker named Lambermont sold a custard-filled forerunner on the same street before 1900.",
       story: "In 1920 Henri van der Zijde, a baker from The Hague, opened a shop on the Vischstraat in 's-Hertogenbosch, where he made a large choux ball filled with whipped cream and covered in real chocolate. His heirs see it as the first true one. In the city it is simply called a chocoladebol; the name “Bossche bol” caught on as it became famous elsewhere.",
       recipe: {
         serves: "Makes 6", time: "1 hr 15 min",
@@ -1427,7 +1436,7 @@
       distinctive: ["A large amount of ghee", "Cardamom"],
       note: "Invented in a palace kitchen in the early 20th century, by a cook who named it after his city when the king asked what it was called.",
       origin: { place: "Mysuru (Mysore), Karnataka", country: "India", iso: "356", lat: 12.3052, lng: 76.6552, radiusKm: 40 },
-      disputed: "In Bangladesh a near-identical sweet, monsur, is traced to an Afghan confectioner in Mughal Delhi.",
+      disputed: "Bangladesh's near-identical monsur is traced to an Afghan confectioner in Mughal Delhi.",
       story: "Tradition credits Kakasura Madappa, a cook in the royal kitchen of Mysore Palace, during the reign of Maharaja Krishna Raja Wadiyar IV in the early 20th century. He experimented with gram flour, sugar and ghee, and when the king asked its name he called it Mysore pak, after the city. It is now the signature sweet of Karnataka.",
       recipe: {
         serves: "Makes 16 pieces", time: "40 min",
@@ -1453,7 +1462,7 @@
       distinctive: ["Green bell peppers and Scotch bonnets", "Bleached palm oil", "Fermented locust beans (iru)", "Leaves to serve it on"],
       note: "Named after the small farming town where this unpolished local rice was first grown.",
       origin: { place: "Ofada, Ogun State", country: "Nigeria", iso: "566", lat: 6.86, lng: 3.43, radiusKm: 50 },
-      disputed: "Some accounts say the rice was first grown around Abeokuta, about 60 km away, and a traditional ruler there says it originated in his domain.",
+      disputed: "Some say it was first grown around Abeokuta, 60 km away, whose traditional ruler claims it.",
       story: "Ofada rice is an indigenous blend of rice grown in south-west Nigeria, almost entirely in Ogun State, and named after the town of Ofada, where it is said to have been first cultivated. It is unpolished, with a strong aroma, and is classically eaten with ayamase, a green pepper stew made with palm oil and locust beans.",
       recipe: {
         serves: "Serves 4", time: "2 hr",
@@ -1531,7 +1540,7 @@
       distinctive: ["Avocado", "Roquefort cheese", "Chives", "Red wine vinaigrette"],
       note: "Legend says a restaurant owner threw it together near midnight from leftovers in his own kitchen.",
       origin: { place: "Hollywood, Los Angeles", country: "United States", iso: "840", lat: 34.101, lng: -118.3265, radiusKm: 40 },
-      disputed: "Accounts disagree on who made it: owner Robert Cobb, his chef Paul Posti, or executive chef Robert Kreis, who may have created it as early as 1929. All of them place it at the Hollywood Brown Derby.",
+      disputed: "Accounts credit owner Robert Cobb, his chef Paul Posti, or executive chef Robert Kreis, perhaps as early as 1929.",
       story: "The most common story dates it to 1937 at the Hollywood Brown Derby restaurant, where it became a signature dish. It is named after owner Robert Howard Cobb, who is said to have raided the kitchen late at night and chopped up leftovers with bacon from the line cook. Another version says he made it, finely chopped, for the showman Sid Grauman after dental work.",
       recipe: {
         serves: "Serves 2", time: "30 min",
@@ -1557,7 +1566,7 @@
       distinctive: ["Brined white cheeses (imeruli and sulguni)", "A raw egg yolk, stirred in at the table"],
       note: "Its shape is said to represent a boat on the sea, with the yolk as the sun.",
       origin: { place: "Batumi, Adjara", country: "Georgia", iso: "268", lat: 41.6168, lng: 41.6367, radiusKm: 60 },
-      disputed: "Cheese bread is the national dish, with many regional shapes; this boat-shaped one belongs to the Black Sea region of Adjara as a whole, rather than to one town.",
+      disputed: "This boat-shaped one belongs to all of Adjara rather than one town.",
       story: "Khachapuri, cheese-filled bread, is Georgia's national dish and is on the country's list of intangible cultural heritage. The Adjarian version comes from Adjara on the Black Sea coast, whose capital is Batumi. Its open boat shape, filled with cheese and topped with butter and an egg yolk, is said to represent a boat, the sea and the sun.",
       recipe: {
         serves: "Makes 2", time: "1 hr 30 min",

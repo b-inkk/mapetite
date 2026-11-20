@@ -1,10 +1,30 @@
 {
-  // Mapetite is a static site: Cloudflare serves the files in this folder as-is.
+  // Mapetite: Cloudflare serves the files in ./public as-is. A small Worker (src/worker.js)
+  // answers only /api/* (Tasty/Bleh votes, finished-dish results, dish stats) and stores them in D1.
   "name": "mapetite",
+  "main": "src/worker.js",
   "compatibility_date": "2026-10-01",
   "assets": {
-    "directory": "./public"
+    "directory": "./public",
+    "binding": "ASSETS",
+    // Every other path is a plain file; only the API wakes the Worker.
+    "run_worker_first": ["/api/*"]
   },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "mapetite",
+      // Created 19 Nov 2026 with `npx wrangler d1 create mapetite`; tables come from migrations/.
+      "database_id": "7bb85173-3b0b-4046-97f9-0e4f1d68e70f",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // In-memory write limit per visitor (keyed on a hash of the IP that is never stored).
+  "ratelimits": [
+    { "name": "WRITE_LIMIT", "namespace_id": "1001", "simple": { "limit": 30, "period": 60 } }
+  ],
+  // Nightly at 03:17 UTC: fold rows older than 12 months into per-dish totals and delete them.
+  "triggers": { "crons": ["17 3 * * *"] },
   // Served only at mapetite.fun (set up in the Cloudflare dashboard). Keep the old
   // *.workers.dev addresses off, or every deploy would switch them back on.
   "workers_dev": false,

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy — Mapetite</title>
-<meta name="description" content="Mapetite has no accounts, no ads and no analytics. Your games are saved in your own browser.">
+<meta name="description" content="Mapetite has no accounts and no ads. Your games are saved in your own browser; dish votes and results are counted under a random id.">
 <link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="brand/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
@@ -59,28 +59,37 @@
     <article class="page pp">
       <header class="pagehead">
         <h2>Privacy</h2>
-        <p>Effective 18 November 2026</p>
+        <p>Effective 19 November 2026</p>
       </header>
 
-      <p class="pp-lead">Mapetite is a daily game at mapetite.fun, run by one person. The short version: there are no accounts, no ads and no analytics, and nothing about your games is sent to us. Your progress is saved in your own browser. The details are below.</p>
+      <p class="pp-lead">Mapetite is a daily game at mapetite.fun, run by one person. The short version: there are no accounts and no ads, and your progress is saved in your own browser. When you vote Tasty or Bleh on a dish, or finish one, a small record goes to our server under a random id that isn't linked to you, so everyone can see how each dish is doing. We count visits without cookies. The details are below.</p>
 
       <h3>What stays on your device</h3>
-      <p>The game saves everything in your browser's local storage, under the name <code>miseenmap.v2</code>: the dishes you've played, where you dropped your pins, your favourites, your streak and stats, and your sound and place-name settings. If you add <code>?profile=</code> and a name to the address, the game keeps a separate save under that name in the same place. Clearing the site's data erases all of it.</p>
+      <p>The game saves everything in your browser's local storage, under the name <code>miseenmap.v2</code>: the dishes you've played, where you dropped your pins, your Tasty or Bleh votes, your favourites, your streak and stats, and your sound and place-name settings. Next to it, under <code>miseenmap.pid</code>, sits your random player id (see below). If you add <code>?profile=</code> and a name to the address, the game keeps a separate save, with its own player id, under that name in the same place. Clearing the site's data erases all of it.</p>
 
       <h3>What reaches our server</h3>
-      <p>Nothing about your games. Your pins are checked in your browser, and no guesses, scores or results are sent to us. The server only sends out the pages, the map and the dish list.</p>
+      <p>Your pins are still checked in your browser. Two things are sent to us, and only when you do them:</p>
+      <ul>
+        <li><b>Your Tasty or Bleh vote</b> on a dish: the dish, your vote and the date. You can change it or take it back at any time, and we keep only your latest vote. This powers the split you see after voting, such as "82% tasty".</li>
+        <li><b>Your result when you finish a dish</b>: the dish, the date, whether it was that day's dish, whether you found the hometown and how many pins you used, and for each pin the country it landed in and how many kilometres it was from the hometown. Not where on the map you dropped it. Only your first finish of each dish counts. This powers lines such as "34% found it on the first pin", and tells us which dishes are too easy or too hard.</li>
+        <li><b>A random player id</b>, sent with both, so a changed vote replaces the old one and a replayed dish isn't counted twice. Your browser makes it up the first time you vote or finish a dish. It isn't linked to your IP address, a name, an email or anything else about you.</li>
+      </ul>
+      <p>We don't store IP addresses. To stop anyone flooding the server, requests are counted for a minute against a scrambled (hashed) form of the IP address, held only in memory and never written down. A dish's numbers are shown only once at least 10 players are behind them.</p>
+      <p>After 12 months, each vote and result is folded into plain per-dish totals, and the row with the player id is deleted.</p>
       <p>The Share button copies your result (the dish number and how close each pin was, with no name) to your clipboard. You choose where to paste it.</p>
 
       <h3>Cookies</h3>
-      <p>We don't set any cookies. Cloudflare, our host, may set one short-lived security cookie if it thinks a visitor might be a bot. It isn't used for tracking or ads.</p>
+      <p>We don't set any cookies, and neither does our visit counter. Cloudflare, our host, may set one short-lived security cookie if it thinks a visitor might be a bot. It isn't used for tracking or ads.</p>
 
       <h3>Analytics</h3>
-      <p>There is no analytics code on the site. As part of hosting, Cloudflare may count visits for us without cookies (page views, rough country, browser type).</p>
+      <p>We use Cloudflare Web Analytics to count visits. It doesn't use cookies or local storage and doesn't follow you from site to site. A small script from Cloudflare reports each page view: the page, the site you came from, your rough country, your browser and device type, and how fast the page loaded. We only ever see these as totals.</p>
+      <p>The votes and results above are counted per dish, not per person. There is no Google Analytics, no advertising code and no other tracker.</p>
 
       <h3>Who touches the data</h3>
-      <p>Loading the site means your browser fetches files from these services. Each one sees your IP address, your browser type, and that the request came from mapetite.fun. None of them sees your progress.</p>
+      <p>Loading the site means your browser fetches files from these services. Each one sees your IP address, your browser type, and that the request came from mapetite.fun. Only Cloudflare receives your votes and results, and none of them sees the progress saved in your browser.</p>
       <ul>
-        <li><b>Cloudflare</b> hosts the site and keeps standard short-lived request logs. <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Privacy policy</a></li>
+        <li><b>Cloudflare</b> hosts the site, keeps standard short-lived request logs, and runs Web Analytics (<code>static.cloudflareinsights.com</code>, <code>cloudflareinsights.com</code>). <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Privacy policy</a></li>
+        <li><b>Cloudflare D1</b>, Cloudflare's database, stores the votes and results described above for us.</li>
         <li><b>Google Fonts</b> (<code>fonts.googleapis.com</code>, <code>fonts.gstatic.com</code>) serves the fonts. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy policy</a></li>
         <li><b>unpkg</b> (<code>unpkg.com</code>) serves Leaflet, the code that lets you drag and zoom the map.</li>
         <li><b>Wikimedia Commons</b> (<code>upload.wikimedia.org</code>, <code>thumb.wikimedia.org</code>) hosts the dish photos. <a href="https://foundation.wikimedia.org/wiki/Policy:Privacy_policy" target="_blank" rel="noopener">Privacy policy</a></li>
@@ -88,14 +97,16 @@
       <p>We don't sell, rent or share anything, and there are no advertising partners.</p>
 
       <h3>Your data, your call</h3>
-      <p>To erase your progress, open <b>Options</b> in the game and press <b>Reset progress</b>, or clear the site data for mapetite.fun in your browser settings. A private window keeps nothing after you close it. We hold no copy of your games, so there is nothing to delete on our side.</p>
-      <p>If you live in the UK, the EU or the EEA, you can ask what personal data we hold about you, have it corrected or deleted, and object to how it's used. The only personal data involved is the request information (IP address and browser) that the services above need to deliver the site and keep it secure, which the law treats as a legitimate interest. You can also complain to your local data protection authority. If you live in the US: we don't sell or share personal information.</p>
+      <p>To erase your progress, open <b>Options</b> in the game and press <b>Reset progress</b>, or clear the site data for mapetite.fun in your browser settings. Either way your player id goes too, so any new votes and results start under a fresh one. A private window keeps nothing after you close it.</p>
+      <p>Resetting doesn't reach our server. Votes and results already sent stay there under the old id, which nothing links to you, until they are folded into totals after 12 months. To have them deleted sooner, open <b>Options</b>, copy <b>Your player id</b>, and email it to <a href="mailto:support@mapetite.fun">support@mapetite.fun</a>. We'll delete every row with that id. Do it before you reset, because without the id we can't tell which rows are yours.</p>
+      <p>If you live in the UK, the EU or the EEA, you can ask what personal data we hold about you, have it corrected or deleted, and object to how it's used. The personal data involved is the request information (IP address and browser) that the services above need to deliver the site and keep it secure, and the votes and results stored under your random player id. We rely on legitimate interest for both: running the site safely, and showing dish stats and tuning how hard each dish is. You can also complain to your local data protection authority. If you live in the US: we don't sell or share personal information.</p>
 
       <h3>Children</h3>
-      <p>Anyone can play. There's no sign-up, no chat and no way to send us anything through the game, so we don't collect personal information from anyone, including children under 13. If you think a child has emailed us personal information, write to us and we'll delete it.</p>
+      <p>Anyone can play. There's no sign-up and no chat. The only things the game sends are the votes and results described above, under a random id, so we don't ask for or collect names, emails or locations from anyone, including children under 13. If you think a child has emailed us personal information, write to us and we'll delete it.</p>
 
       <h3>Changes</h3>
-      <p>If this policy changes, the new version goes here with a new effective date. Before we start collecting anything new, such as dish ratings or game stats, this page will say exactly what and why, and the game will show a note about it.</p>
+      <p>If this policy changes, the new version goes here with a new effective date. Before we start collecting anything new, this page will say exactly what and why, and the game will show a note about it.</p>
+      <p><b>19 November 2026:</b> added Tasty or Bleh votes, dish results, the random player id and Cloudflare Web Analytics. The game shows a one-time note about it.</p>
 
       <h3>Contact</h3>
       <p>Questions about any of this: <a href="mailto:support@mapetite.fun">support@mapetite.fun</a>.</p>

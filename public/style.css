@@ -285,7 +285,8 @@ h1, h2, h3, .title, .btn, .tab, .big, .tile .v, .stamp, .card .nm, .origin .wher
 .hint h3 { font-family: var(--body); font-weight: 700 !important; }
 .feedback { font-size: 16px; }
 .feedback .hand { font-size: 17px; }
-.origin .disputed { font-size: 14px; line-height: 1.6; }
+.origin .disputed { font-family: var(--body); font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+.origin .disputed b { font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: .14em; color: var(--tomato); margin-right: 4px; }
 .log, .check, .card .sub, .bar { font-size: 14px; }
 .stamp { font-size: 17px; } .stamp small { font-size: 11px; }
 .card .no { font-size: 15px; } .card .nm { font-size: 21px; }
@@ -541,3 +542,28 @@ h1, h2, h3, .title, .btn, .tab, .big, .tile .v, .stamp, .card .nm, .origin .wher
 .mpin.h1 { --pin: #f0e3c4; --edge: #8a7058; } .mpin.h2 { --pin: #f2c194; --edge: #8a7058; }
 .mpin.h3 { --pin: #e88a62; } .mpin.h4 { --pin: #d24a32; } .mpin.h5 { --pin: #a01d14; }
 .mpin.win { --pin: #2f8a3a; --edge: #f3d06a; }
+
+/* Crowd numbers from the server: the Tasty/Bleh split, how everyone did, the player id. */
+.taste .tsplit { font-size: 14px; color: var(--ink-2); }
+.taste .tsplit b { color: var(--ink); }
+.crowd { font-size: 14px; line-height: 1.5; color: var(--ink-2); margin: -4px 0 12px; }
+.crowd b { color: var(--ink); }
+.crowd small { font-size: 13px; color: var(--ink-3); }
+.datanote { font-size: 13px; line-height: 1.5; color: var(--ink-2); margin: 10px 0 0; }
+.datanote a, .opt small a { color: var(--tomato); text-underline-offset: 3px; }
+.opt.pidopt { cursor: default; }
+.opt.pidopt .btn { flex: none; }
+.opt small.pid { font-family: var(--body); color: var(--ink); background: var(--paper-2); padding: 2px 6px; border-radius: 3px; align-self: flex-start; overflow-wrap: anywhere; }
+
+/* ---------- Disputed second hometown ---------- */
+/* The tag above the map for dishes with a rival hometown, in the same type as the hint headings. */
+.alttag { margin: -4px 0 10px; font-family: var(--body); font-size: 13px; line-height: 1.45; color: var(--ink-2); }
+.alttag b { display: inline-block; margin-right: 6px; padding: 1px 7px; border: 1.5px solid #a8761c; border-radius: 3px; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #8a5f12; background: rgba(214,164,63,.12); }
+.alttag[hidden] { display: none; }
+/* The rival hometown on the map: a hollow mustard star. */
+.home.alt { background: #c6922e; }
+/* The win banner when the rival hometown is pinned: a ribbon on top, the big line in mustard. */
+.winbanner.alt .wb-big { color: #9a6a12; }
+.winbanner.alt::before { content: "Disputed hometown"; order: -1; font-family: var(--body); font-weight: 700; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: #fff8ea; background: #a8761c; padding: 3px 12px; border-radius: 2px; }
+.winbanner.alt.show::before { animation: rise .5s .3s ease-out both; }
+.stamp.won.alt { color: #9a6a12; }
