@@ -88,9 +88,8 @@
     const v = tasteOf(d), s = crowd[d.id];
     const side = (k, label) => `<button class="tside ${k}${v === k ? " on" : ""}" data-action="taste" data-id="${d.id}" data-v="${k}" aria-pressed="${v === k}">${label}</button>`;
     const all = s && s.votes ? s.votes.tasty + s.votes.bleh : 0;
-    const split = !v || !s ? "" : all
-      ? `<span class="tsplit"><b>${pct(s.votes.tasty, all)}% tasty</b> · ${fmt(all)} votes</span>`
-      : `<span class="tsplit">Too few votes yet to call it</span>`;
+    // Under 10 votes the server sends none, and nothing shows at all (user's choice, 20 Nov 2026).
+    const split = v && all ? `<span class="tsplit"><b>${pct(s.votes.tasty, all)}% tasty</b> · ${fmt(all)} votes</span>` : "";
     return `<div class="taste${v ? " voted" : ""}"><span class="tq">Would you eat it?</span>
       <span class="meter" role="group" aria-label="Would you eat it?">${side("bleh", "Bleh")}${side("tasty", "Tasty")}</span>${split}</div>`;
   }
