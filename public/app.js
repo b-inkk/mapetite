@@ -99,8 +99,10 @@
     if (!r) return `<p class="crowd" hidden></p>`;
     return `<p class="crowd">Everyone so far: <b>${pct(r.solved, r.plays)}%</b> found the hometown, <b>${pct(r.wonIn[0], r.plays)}%</b> on the first pin <small>· ${fmt(r.plays)} cooks</small></p>`;
   }
-  // What sits under the result once a dish is finished.
+  // What sits under the hometown story once a dish is finished.
   const afterHTML = (d) => tasteHTML(d) + crowdHTML(d);
+  // Redraw just that part of today's recipe page, so an unfolded recipe stays open.
+  const setAfter = () => { const el = $("#recipe .after"); if (el) el.innerHTML = afterHTML(cur); };
 
   /* ---------- Shared numbers (server) ---------- */
   // Tasty/Bleh votes and finished results go to /api (src/worker.js) and the crowd's totals come
@@ -129,7 +131,7 @@
   }
   // Redraw whatever is showing this dish's crowd numbers.
   function refreshCrowd(id) {
-    if (cur && cur.id === id && resOf(cur).done) $("#tasteSlot").innerHTML = afterHTML(cur);
+    if (cur && cur.id === id && resOf(cur).done) setAfter();
     const reader = $("#sheetBody .reader");
     if (reader && DISHES[+reader.dataset.idx].id === id) {
       const d = DISHES[+reader.dataset.idx], t = reader.querySelector(".taste"), c = reader.querySelector(".crowd");
@@ -322,9 +324,9 @@
     // Rival claims stay folded away behind a small link, so the story reads cleanly.
     const claims = d.disputed ? `<details class="claims"><summary>Other claims</summary><p>${esc(d.disputed)}</p></details>` : "";
     h += `<div class="origin"><div class="where">${esc(o.place)}, ${esc(o.country)}</div><p>${esc(d.story)}</p>${claims}</div>`;
-    // In play the vote and the Favourite/Share/Play another buttons sit under the map, and the
-    // recipe starts folded so the finished page stays short. In the cookbook it's all here, open.
-    if (opts.read) h += afterHTML(d);
+    // Under the story: the Tasty/Bleh vote, then the buttons, then the recipe. On the Today page
+    // the recipe starts folded so the vote and buttons stay in view; in the cookbook it's open.
+    h += `<div class="after">${afterHTML(d)}</div><div class="actions">${opts.read ? favBtn(d) : doneActions(d)}</div>`;
     h += `<details class="recipe"${opts.read ? " open" : ""}><summary><span class="rs">The recipe</span><span class="meta">${esc(d.recipe.serves)} · ${esc(d.recipe.time)}</span></summary>
       <section class="hint"><h3>Ingredients</h3>${list(d.recipe.ingredients)}</section>
       <section class="hint"><h3>Method</h3><ol class="method">${d.recipe.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol></section></details>`;
@@ -336,12 +338,11 @@
     const played = res.date ? ` · played ${new Date(res.date + "T12:00").toLocaleDateString("en-GB", { day: "numeric", month: "short" })}` : "";
     h += `<section class="hint pinhistory"><h3>Your pins</h3><p class="meta">${how}${played}</p><ol class="log">${logHTML(d, res)}</ol>
       <button class="linkbtn" data-action="play" data-idx="${idx}">See them on the map</button></section>`;
-    h += `<div class="actions">${favBtn(d)}</div>`;
     return h + photoCredit(d);
   }
 
   const favBtn = (d, short) => `<button class="btn fav${isFav(d) ? " on" : ""}" data-action="fav" data-id="${d.id}">${isFav(d) ? "♥ Favourite" : short ? "♡ Favourite" : "♡ Add to favourites"}</button>`;
-  // Once today's dish is done, these take the Drop pin button's place under the map.
+  // The buttons under today's finished dish.
   const doneActions = (d) => `${favBtn(d, true)}<button class="btn" data-action="share">Share result</button><button class="btn" data-action="goto" data-view="cookbook">Play another</button>`;
 
   // A pin this close to the hometown wins: each dish's radius in data.js, made 25% roomier,
@@ -398,12 +399,9 @@
     freshHint = [];
     $("#pins").innerHTML = Array.from({ length: MAX_PINS }, (_, i) => `<span class="${res.guesses[i] ? heat(res.guesses[i]) : ""}"></span>`).join("");
     $("#feedback").innerHTML = `<span class="fb">${feedbackHTML(cur, res)}</span>`;
-    $("#tasteSlot").innerHTML = res.done ? afterHTML(cur) : "";
     if (res.done && !sendResult(cur)) needCrowd(cur);
     $("#log").innerHTML = logHTML(cur, res);
     $("#dropBtn").hidden = res.done;
-    $("#doneActions").hidden = !res.done;
-    $("#doneActions").innerHTML = res.done ? doneActions(cur) : "";
     $("#dropBtn").disabled = !draft;
     $("#mapTitle").textContent = res.done ? "The hometown" :res.guesses.some((g) => g.status === "country") ? "Now find the hometown" : "Where was this dish born?";
     map.getContainer().classList.toggle("done", res.done);
@@ -858,7 +856,7 @@
       sendVote(id);
       const reader = $("#sheetBody .reader");
       if (reader) { const d = DISHES[+reader.dataset.idx]; reader.querySelector(".taste").outerHTML = tasteHTML(d); renderCookbook(); }
-      if (cur.id === id) $("#tasteSlot").innerHTML = resOf(cur).done ? afterHTML(cur) : "";
+      if (cur.id === id && resOf(cur).done) setAfter();
     }
     else if (a === "copy-pid") {
       const id = playerId(false);
@@ -874,7 +872,7 @@
       const reader = $("#sheetBody .reader");
       if (reader) { const d = DISHES[+reader.dataset.idx]; reader.innerHTML = recipeHTML(d, resOf(d), { read: true }); renderCookbook(); }
       // Only the buttons change, so a recipe the player has unfolded stays open.
-      if (cur.id === id && resOf(cur).done) $("#doneActions").innerHTML = doneActions(cur);
+      if (cur.id === id && resOf(cur).done) { const a = $("#recipe .actions"); if (a) a.innerHTML = doneActions(cur); }
     }
     // Reset asks on the page itself (the browser's own confirm box is blocked in some browsers),
     // then puts everything back as a first visit, with the options back to on.

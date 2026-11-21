@@ -577,10 +577,11 @@ h1, h2, h3, .title, .btn, .tab, .big, .tile .v, .stamp, .card .nm, .origin .wher
 .recipe summary .meta { margin: 0; font-size: 14px; }
 .recipe summary:hover .rs { color: var(--tomato); }
 .recipe > .hint:last-child { padding-bottom: 12px; }
-/* Under the map once the dish is done, where Drop pin was. */
-.mapbar .actions { margin: 0; gap: 8px; }
-.mapbar .actions[hidden] { display: none; }
+/* The vote and the buttons, between the hometown story and the folded recipe. */
+#recipe .after .taste { margin: 0 0 8px; }
+#recipe .after .crowd { margin: 0 0 8px; }
+#recipe .actions { margin: 6px 0 14px; gap: 8px; }
 @media (max-width: 900px) {
-  .mapbar .actions { flex: 1; flex-wrap: nowrap; }
-  .mapbar .actions .btn { flex: 1 1 0; min-width: 0; font-size: 15px; padding: 6px 4px; white-space: nowrap; }
+  #recipe .actions { flex-wrap: nowrap; }
+  #recipe .actions .btn { flex: 1 1 0; min-width: 0; font-size: 15px; padding: 6px 4px; white-space: nowrap; }
 }
