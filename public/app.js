@@ -319,24 +319,30 @@
     }
 
     const o = d.origin;
-    h += `<div class="origin"><div class="where">${esc(o.place)}, ${esc(o.country)}</div><p>${esc(d.story)}</p>${d.disputed ? `<p class="disputed"><b>Disputed</b> ${esc(d.disputed)}</p>` : ""}</div>`;
-    // In play the vote sits under the result by the map; in the cookbook it sits here.
+    // Rival claims stay folded away behind a small link, so the story reads cleanly.
+    const claims = d.disputed ? `<details class="claims"><summary>Other claims</summary><p>${esc(d.disputed)}</p></details>` : "";
+    h += `<div class="origin"><div class="where">${esc(o.place)}, ${esc(o.country)}</div><p>${esc(d.story)}</p>${claims}</div>`;
+    // In play the vote and the Favourite/Share/Play another buttons sit under the map, and the
+    // recipe starts folded so the finished page stays short. In the cookbook it's all here, open.
     if (opts.read) h += afterHTML(d);
-    h += `<section class="hint"><h3>Ingredients</h3><p class="meta">${esc(d.recipe.serves)} · ${esc(d.recipe.time)}</p>${list(d.recipe.ingredients)}</section>`;
-    h += `<section class="hint"><h3>Method</h3><ol class="method">${d.recipe.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol></section>`;
-    // How this dish was played: every pin in order, as it was logged under the map.
+    h += `<details class="recipe"${opts.read ? " open" : ""}><summary><span class="rs">The recipe</span><span class="meta">${esc(d.recipe.serves)} · ${esc(d.recipe.time)}</span></summary>
+      <section class="hint"><h3>Ingredients</h3>${list(d.recipe.ingredients)}</section>
+      <section class="hint"><h3>Method</h3><ol class="method">${d.recipe.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol></section></details>`;
+    if (!opts.read) return h + photoCredit(d);
+    // How this dish was played: every pin in order (in play the same list is under the map).
     const n = res.guesses.length;
     const closest = Math.min(...res.guesses.map((g) => g.km));
     const how = res.won ? `Found on pin ${n} of ${MAX_PINS}` : `Not found in ${MAX_PINS} pins · closest pin ${aboutKm(closest)}`;
     const played = res.date ? ` · played ${new Date(res.date + "T12:00").toLocaleDateString("en-GB", { day: "numeric", month: "short" })}` : "";
     h += `<section class="hint pinhistory"><h3>Your pins</h3><p class="meta">${how}${played}</p><ol class="log">${logHTML(d, res)}</ol>
-      ${opts.read ? `<button class="linkbtn" data-action="play" data-idx="${idx}">See them on the map</button>` : ""}</section>`;
-    h += `<div class="actions">
-      <button class="btn fav${isFav(d) ? " on" : ""}" data-action="fav" data-id="${d.id}">${isFav(d) ? "♥ Favourite" : "♡ Add to favourites"}</button>
-      ${opts.read ? "" : `<button class="btn" data-action="share">Share result</button><button class="btn" data-action="goto" data-view="cookbook">Play another</button>`}
-    </div>`;
+      <button class="linkbtn" data-action="play" data-idx="${idx}">See them on the map</button></section>`;
+    h += `<div class="actions">${favBtn(d)}</div>`;
     return h + photoCredit(d);
   }
+
+  const favBtn = (d, short) => `<button class="btn fav${isFav(d) ? " on" : ""}" data-action="fav" data-id="${d.id}">${isFav(d) ? "♥ Favourite" : short ? "♡ Favourite" : "♡ Add to favourites"}</button>`;
+  // Once today's dish is done, these take the Drop pin button's place under the map.
+  const doneActions = (d) => `${favBtn(d, true)}<button class="btn" data-action="share">Share result</button><button class="btn" data-action="goto" data-view="cookbook">Play another</button>`;
 
   // A pin this close to the hometown wins: each dish's radius in data.js, made 25% roomier,
   // then another 15% (user, 19 Nov 2026): 1.25 × 1.15.
@@ -396,6 +402,8 @@
     if (res.done && !sendResult(cur)) needCrowd(cur);
     $("#log").innerHTML = logHTML(cur, res);
     $("#dropBtn").hidden = res.done;
+    $("#doneActions").hidden = !res.done;
+    $("#doneActions").innerHTML = res.done ? doneActions(cur) : "";
     $("#dropBtn").disabled = !draft;
     $("#mapTitle").textContent = res.done ? "The hometown" :res.guesses.some((g) => g.status === "country") ? "Now find the hometown" : "Where was this dish born?";
     map.getContainer().classList.toggle("done", res.done);
@@ -865,7 +873,8 @@
       save();
       const reader = $("#sheetBody .reader");
       if (reader) { const d = DISHES[+reader.dataset.idx]; reader.innerHTML = recipeHTML(d, resOf(d), { read: true }); renderCookbook(); }
-      if (cur.id === id) renderPlay();
+      // Only the buttons change, so a recipe the player has unfolded stays open.
+      if (cur.id === id && resOf(cur).done) $("#doneActions").innerHTML = doneActions(cur);
     }
     // Reset asks on the page itself (the browser's own confirm box is blocked in some browsers),
     // then puts everything back as a first visit, with the options back to on.
