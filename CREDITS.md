@@ -6,7 +6,7 @@ Mapetite draws its own map from open data. Nothing is loaded from a map company.
 | --- | --- | --- |
 | Country shapes, state borders, rivers, lakes, label positions | [Natural Earth](https://www.naturalearthdata.com/) | Public domain |
 | Country shape files (TopoJSON packaging) | [world-atlas](https://github.com/topojson/world-atlas) by Mike Bostock | ISC |
-| Towns and cities | [GeoNames](https://www.geonames.org/) `cities1000` | CC BY 4.0 (credit required; shown in the map's "i" corner) |
+| Towns and cities | [GeoNames](https://www.geonames.org/) `cities1000` | CC BY 4.0 (credit required; shown at the foot of the Options page) |
 | Map library | [Leaflet](https://leafletjs.com/) | BSD 2-Clause |
 | `public/vendor/geojson-vt.js` | [geojson-vt](https://github.com/mapbox/geojson-vt), Copyright (c) 2015, Mapbox | ISC |
 | `public/vendor/topojson-client.min.js` | [topojson-client](https://github.com/topojson/topojson-client), Copyright 2019 Mike Bostock | ISC |

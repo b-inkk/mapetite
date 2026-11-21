@@ -397,8 +397,6 @@
     $("#log").innerHTML = logHTML(cur, res);
     $("#dropBtn").hidden = res.done;
     $("#dropBtn").disabled = !draft;
-    // Dishes with a disputed second hometown say so from the start of the round.
-    $("#altTag").hidden = !cur.alt || res.done;
     $("#mapTitle").textContent = res.done ? "The hometown" :res.guesses.some((g) => g.status === "country") ? "Now find the hometown" : "Where was this dish born?";
     map.getContainer().classList.toggle("done", res.done);
   }

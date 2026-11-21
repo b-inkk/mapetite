@@ -42,8 +42,7 @@
           <h2 id="mapTitle">Where was this dish born?</h2>
           <div class="pins" id="pins" aria-label="Pins used"></div>
         </header>
-        <p class="alttag" id="altTag" hidden><b>Disputed origin</b> Two towns claim this dish. Either one wins.</p>
-        <div class="mapframe"><div id="map"></div><a class="mapcredit" href="https://www.geonames.org/" target="_blank" rel="noopener">Places © GeoNames, CC BY 4.0</a><div class="winbanner" id="winBanner" hidden><span class="wb-big">Mapetite fulfilled!</span><span class="wb-small" id="winBannerSub"></span></div></div>
+        <div class="mapframe"><div id="map"></div><div class="winbanner" id="winBanner" hidden><span class="wb-big">Mapetite fulfilled!</span><span class="wb-small" id="winBannerSub"></span></div></div>
         <div class="mapbar">
           <button class="btn primary" id="dropBtn" data-action="drop" disabled>Drop pin</button>
         </div>
@@ -83,7 +82,7 @@
         <div id="atlasSummary"></div>
       </article>
       <article class="page right">
-        <div class="mapframe tall"><div id="atlasMap"></div><a class="mapcredit" href="https://www.geonames.org/" target="_blank" rel="noopener">Places © GeoNames, CC BY 4.0</a></div>
+        <div class="mapframe tall"><div id="atlasMap"></div></div>
       </article>
     </section>
 
@@ -108,10 +107,10 @@
         <div class="opts">
           <label class="opt"><input type="checkbox" id="soundToggle"><span class="otext"><b>Sound</b><small>Sound effects as you drop pins and turn pages.</small></span></label>
           <label class="opt"><input type="checkbox" id="labelsToggle"><span class="otext"><b>Place names</b><small>Countries, regions, cities and towns on the map.</small></span></label>
-          <div class="opt pidopt"><span class="otext"><b>Your player id</b><small id="pidText"></small><small>Sent with your Tasty or Bleh votes and results, and linked to nothing else. To have those deleted from our server, email this id to <a href="mailto:support@mapetite.fun">support@mapetite.fun</a> before you reset.</small></span><button class="btn" data-action="copy-pid" id="pidCopy">Copy</button></div>
+          <div class="opt pidopt"><span class="otext"><b>Your player id</b><small id="pidText"></small></span><button class="btn" data-action="copy-pid" id="pidCopy">Copy</button></div>
           <div class="opt danger"><span class="otext"><b>Reset progress</b><small>Clears every recipe, pin and streak saved in this browser, and your player id. This can't be undone.</small></span><button class="btn" data-action="reset">Reset</button></div>
         </div>
-        <p class="optfoot"><a href="privacy.html">Privacy policy</a></p>
+        <p class="optfoot"><a href="privacy.html">Privacy policy</a> · Place names from <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener license">CC BY 4.0</a></p>
       </article>
     </section>
   </div>
