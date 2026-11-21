@@ -90,8 +90,8 @@
     const all = s && s.votes ? s.votes.tasty + s.votes.bleh : 0;
     // Under 10 votes the server sends none, and nothing shows at all (user's choice, 20 Nov 2026).
     const split = v && all ? `<span class="tsplit"><b>${pct(s.votes.tasty, all)}% tasty</b> · ${fmt(all)} votes</span>` : "";
-    return `<div class="taste${v ? " voted" : ""}"><span class="tq">Would you eat it?</span>
-      <span class="meter" role="group" aria-label="Would you eat it?">${side("bleh", "Bleh")}${side("tasty", "Tasty")}</span>${split}</div>`;
+    return `<div class="taste${v ? " voted" : ""}"><span class="tq">How does it look?</span>
+      <span class="meter" role="group" aria-label="How does it look?">${side("bleh", "Bleh")}${side("tasty", "Tasty")}</span>${split}</div>`;
   }
   // How everyone else did on a finished dish (only once 10+ people have finished it).
   function crowdHTML(d) {
