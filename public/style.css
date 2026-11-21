@@ -577,10 +577,10 @@ h1, h2, h3, .title, .btn, .tab, .big, .tile .v, .stamp, .card .nm, .origin .wher
 .recipe summary .meta { margin: 0; font-size: 14px; }
 .recipe summary:hover .rs { color: var(--tomato); }
 .recipe > .hint:last-child { padding-bottom: 12px; }
-/* The vote and the buttons, between the hometown story and the folded recipe. */
+/* The vote above the folded recipe, the buttons below it. */
 #recipe .after .taste { margin: 0 0 8px; }
 #recipe .after .crowd { margin: 0 0 8px; }
-#recipe .actions { margin: 6px 0 14px; gap: 8px; }
+#recipe .actions { margin: 4px 0 14px; gap: 8px; }
 @media (max-width: 900px) {
   #recipe .actions { flex-wrap: nowrap; }
   #recipe .actions .btn { flex: 1 1 0; min-width: 0; font-size: 15px; padding: 6px 4px; white-space: nowrap; }
