@@ -324,12 +324,13 @@
     // Rival claims stay folded away behind a small link, so the story reads cleanly.
     const claims = d.disputed ? `<details class="claims"><summary>Other claims</summary><p>${esc(d.disputed)}</p></details>` : "";
     h += `<div class="origin"><div class="where">${esc(o.place)}, ${esc(o.country)}</div><p>${esc(d.story)}</p>${claims}</div>`;
-    // Under the story: the Tasty/Bleh vote, then the buttons, then the recipe. On the Today page
-    // the recipe starts folded so the vote and buttons stay in view; in the cookbook it's open.
-    h += `<div class="after">${afterHTML(d)}</div><div class="actions">${opts.read ? favBtn(d) : doneActions(d)}</div>`;
+    // Under the story: the Tasty/Bleh vote, the recipe, then the buttons. On the Today page the
+    // recipe starts folded so the buttons stay in view; in the cookbook it's open.
+    h += `<div class="after">${afterHTML(d)}</div>`;
     h += `<details class="recipe"${opts.read ? " open" : ""}><summary><span class="rs">The recipe</span><span class="meta">${esc(d.recipe.serves)} · ${esc(d.recipe.time)}</span></summary>
       <section class="hint"><h3>Ingredients</h3>${list(d.recipe.ingredients)}</section>
       <section class="hint"><h3>Method</h3><ol class="method">${d.recipe.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol></section></details>`;
+    h += `<div class="actions">${opts.read ? favBtn(d) : doneActions(d)}</div>`;
     if (!opts.read) return h + photoCredit(d);
     // How this dish was played: every pin in order (in play the same list is under the map).
     const n = res.guesses.length;
