@@ -568,7 +568,7 @@ h1, h2, h3, .title, .btn, .tab, .big, .tile .v, .stamp, .card .nm, .origin .wher
 .claims[open] summary { margin-bottom: 2px; }
 .claims p { margin: 2px 0 0; }
 /* The recipe starts folded on the Today page: one ruled line to open it. */
-.recipe { border-top: 1px dashed var(--rule); border-bottom: 1px dashed var(--rule); margin: 4px 0 10px; }
+.recipe { border-top: 1px dashed var(--rule); border-bottom: 1px dashed var(--rule); margin: 4px 0 18px; }
 .recipe summary { display: flex; align-items: baseline; gap: 12px; padding: 10px 0; cursor: pointer; list-style: none; }
 .recipe summary::-webkit-details-marker { display: none; }
 .recipe summary .rs { font-family: var(--display); font-size: 21px; color: var(--ink); }
@@ -578,9 +578,9 @@ h1, h2, h3, .title, .btn, .tab, .big, .tile .v, .stamp, .card .nm, .origin .wher
 .recipe summary:hover .rs { color: var(--tomato); }
 .recipe > .hint:last-child { padding-bottom: 12px; }
 /* The vote above the folded recipe, the buttons below it. */
-#recipe .after .taste { margin: 0 0 8px; }
-#recipe .after .crowd { margin: 0 0 8px; }
-#recipe .actions { margin: 4px 0 14px; gap: 8px; }
+#recipe .after .taste { margin: 18px 0 14px; }
+#recipe .after .crowd { margin: -6px 0 14px; }
+#recipe .actions { margin: 0 0 14px; gap: 8px; }
 @media (max-width: 900px) {
   #recipe .actions { flex-wrap: nowrap; }
   #recipe .actions .btn { flex: 1 1 0; min-width: 0; font-size: 15px; padding: 6px 4px; white-space: nowrap; }
