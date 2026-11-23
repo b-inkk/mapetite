@@ -54,17 +54,21 @@
     </section>
 
     <!-- My Cookbook -->
-    <section class="view single" id="view-cookbook" hidden>
+    <section class="view single fold" id="view-cookbook" hidden>
       <article class="page">
         <header class="pagehead">
+          <div class="ph-l">
           <h2>My Cookbook</h2>
           <p>Every dish so far, one a day. Find a dish's hometown to unlock its recipe. Try to collect them all.</p>
+          </div>
+          <div class="ph-r">
           <p class="collect" id="collectCount"></p>
           <div class="filters">
             <button class="chip on" data-action="filter" data-filter="all">All</button>
             <button class="chip" data-action="filter" data-filter="todo">To cook</button>
             <button class="chip" data-action="filter" data-filter="found">Found</button>
             <button class="chip" data-action="filter" data-filter="fav">Favourites</button>
+          </div>
           </div>
         </header>
         <div class="cards" id="cookbookCards"></div>
@@ -86,19 +90,26 @@
     </section>
 
     <!-- Stats -->
-    <section class="view single" id="view-stats" hidden>
-      <article class="page">
+    <section class="view spread" id="view-stats" hidden>
+      <article class="page left">
         <header class="pagehead">
           <h2>Stats</h2>
           <p>Your record so far, stored in this browser.</p>
         </header>
         <div id="statsBody"></div>
       </article>
+      <article class="page right">
+        <header class="pagehead">
+          <h2>Pins needed</h2>
+          <p>How many pins each hometown took.</p>
+        </header>
+        <div id="statsDist"></div>
+      </article>
     </section>
 
     <!-- Options -->
-    <section class="view single" id="view-options" hidden>
-      <article class="page">
+    <section class="view spread" id="view-options" hidden>
+      <article class="page left">
         <header class="pagehead">
           <h2>Options</h2>
           <p>Kept in this browser.</p>
@@ -106,6 +117,14 @@
         <div class="opts">
           <label class="opt"><input type="checkbox" id="soundToggle"><span class="otext"><b>Sound</b><small>Sound effects as you drop pins and turn pages.</small></span></label>
           <label class="opt"><input type="checkbox" id="labelsToggle"><span class="otext"><b>Place names</b><small>Countries, regions, cities and towns on the map.</small></span></label>
+        </div>
+      </article>
+      <article class="page right">
+        <header class="pagehead">
+          <h2>Your data</h2>
+          <p>What this browser keeps, and how to clear it.</p>
+        </header>
+        <div class="opts">
           <div class="opt pidopt"><span class="otext"><b>Your player id</b><small id="pidText"></small></span><button class="btn" data-action="copy-pid" id="pidCopy">Copy</button></div>
           <div class="opt danger"><span class="otext"><b>Reset progress</b><small>Clears every recipe, pin and streak saved in this browser, and your player id. This can't be undone.</small></span><button class="btn" data-action="reset">Reset</button></div>
         </div>
