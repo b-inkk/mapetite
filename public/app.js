@@ -677,8 +677,9 @@
         ${tile(state.streak.best, "Best streak")}
         ${tile(avg, "Average pins")}
         ${tile(best, "Closest first pin")}
-      </div>
-      <div class="dist"><h3>Pins needed</h3><div class="drows">
+      </div>`;
+    // The facing page: how many pins each find took.
+    $("#statsDist").innerHTML = `<div class="dist"><div class="drows">
         ${[1, 2, 3, 4, 5].map((n, i) => row(n, i)).join("")}
         ${row("Missed", 5)}
       </div></div>`;
