@@ -46,12 +46,16 @@ async function start() {
   window.MAPETITE = {
     reddit: true,
     // The player's snoovatar is the figure they drag onto the map (app.js falls back to the pin).
-    avatar: (() => { try { return context.snoovatar || null; } catch { return null; } })() || new URLSearchParams(location.search).get("avatar"),
+    avatar: (() => { try { return context.snoovatar || null; } catch { return null; } })() || init.avatar || new URLSearchParams(location.search).get("avatar"),
     day: Number.isInteger(init.day) ? init.day : undefined,
     postDish: Number.isInteger(init.postDish) ? init.postDish : undefined,
     onSave: init.loggedIn ? (state) => { pending = state; clearTimeout(timer); timer = setTimeout(pushState, 800); } : null,
     onShare
   };
+  // Shows in the playtest terminal: which avatar (if any) the figure will use, and whether it loads.
+  const av = window.MAPETITE.avatar;
+  console.log("[mapetite] avatar", { fromContext: (() => { try { return context.snoovatar || null; } catch { return "error"; } })(), fromServer: init.avatar || null, using: av || "pin" });
+  if (av) { const probe = new Image(); probe.onload = () => console.log("[mapetite] avatar loaded"); probe.onerror = () => console.warn("[mapetite] avatar blocked or missing:", av); probe.src = av; }
   for (const src of ["geo.js", "data.js", "dishes-local.js", "ownmap.js", "app.js"]) await loadScript(src);
   // A player whose progress was only on this device gets it saved to their account.
   if (init.loggedIn && !init.state) { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) { pending = s; pushState(); } } catch {} }

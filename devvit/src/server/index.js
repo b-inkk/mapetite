@@ -113,7 +113,17 @@ async function getInit(res, user) {
   const day = dayNow();
   let state = null;
   if (user) { try { state = JSON.parse((await redis.get(`state:${user}`)) || "null"); } catch { state = null; } }
-  send(res, 200, { day, postDish: postDish(), loggedIn: !!user, state });
+  // The player's snoovatar, for the figure they drag onto the map. The client also gets it from
+  // its own context; this is the fallback. Players without a custom snoovatar have none.
+  let avatar = null;
+  if (user) {
+    try {
+      avatar = context.snoovatar || null;
+      if (!avatar && context.username) avatar = (await reddit.getSnoovatarUrl(context.username)) || null;
+    } catch (e) { console.warn("avatar", e && e.message); }
+  }
+  console.log("init", { user: !!user, avatar });
+  send(res, 200, { day, postDish: postDish(), loggedIn: !!user, state, avatar });
 }
 
 async function postState(req, res, user) {
