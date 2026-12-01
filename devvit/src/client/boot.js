@@ -1,7 +1,7 @@
 // Runs first in the full-size game view. Asks the server for today's dish number and the
 // player's saved progress, hands both to the game (window.MAPETITE, read by app.js), then
 // loads the website's own scripts in order.
-import { canRunAsUser, showShareSheet } from "@devvit/web/client";
+import { canRunAsUser, context, showShareSheet } from "@devvit/web/client";
 
 const KEY = "miseenmap.v2"; // the key app.js keeps progress under
 
@@ -45,6 +45,8 @@ async function start() {
   if (init.state) { try { localStorage.setItem(KEY, JSON.stringify(init.state)); } catch {} }
   window.MAPETITE = {
     reddit: true,
+    // The player's snoovatar is the figure they drag onto the map (app.js falls back to the pin).
+    avatar: (() => { try { return context.snoovatar || null; } catch { return null; } })() || new URLSearchParams(location.search).get("avatar"),
     day: Number.isInteger(init.day) ? init.day : undefined,
     postDish: Number.isInteger(init.postDish) ? init.postDish : undefined,
     onSave: init.loggedIn ? (state) => { pending = state; clearTimeout(timer); timer = setTimeout(pushState, 800); } : null,
