@@ -1,0 +1,6 @@
+/* Small changes to the website's look when it runs inside a Reddit post. */
+/* The player id and its copy button belong to the website; on Reddit progress follows the account. */
+.pidopt { display: none !important; }
+/* The full view is already framed by Reddit, so trim the outer margins a little. */
+.desk { padding-top: 12px; }
+@media (max-width: 900px) { .desk { padding: 8px 8px 16px; } }

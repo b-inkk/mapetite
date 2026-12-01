@@ -2,6 +2,11 @@
   "use strict";
 
   const DISHES = window.DISHES;
+  // Set by the Reddit app (devvit/src/client/boot.js) before this file runs; absent on the website.
+  //   day: today's dish number from the server (UTC), so every Reddit player shares one "today"
+  //   postDish: the dish this Reddit post is about; onSave(state): keeps progress on the server
+  //   onShare(text, dish): posts or shares a finished result; reddit: true swaps site-only copy
+  const HOST = window.MAPETITE || null;
   const N = DISHES.length;
   const MAX_PINS = 5;
   // ?profile=name keeps a separate save, handy for testing without touching your own progress.
@@ -29,8 +34,9 @@
   const dateKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   // How many dishes are out so far. Once the written dishes run out, the newest one stays as
   // today's dish until more are added to data.js.
-  const RELEASED = Math.max(1, Math.min(N, dayNum() + 1));
-  if (dayNum() + 1 > N) console.warn(`Mapetite has run out of new dishes: day ${dayNum() + 1}, but only ${N} written.`);
+  const DAY = HOST && Number.isInteger(HOST.day) ? HOST.day : dayNum();
+  const RELEASED = Math.max(1, Math.min(N, DAY + 1));
+  if (DAY + 1 > N) console.warn(`Mapetite has run out of new dishes: day ${dayNum() + 1}, but only ${N} written.`);
   const todayIdx = RELEASED - 1;
   const OUT = DISHES.slice(0, RELEASED); // dishes released so far
   const dishDate = (i) => { const d = new Date(EPOCH); d.setDate(d.getDate() + i); return d.toLocaleDateString("en-GB", { day: "numeric", month: "short" }); };
@@ -43,7 +49,10 @@
     const s = JSON.parse(localStorage.getItem(KEY));
     if (s) state = { ...state, ...s, prefs: { ...state.prefs, ...(s.prefs || {}) }, streak: { ...state.streak, ...(s.streak || {}) } };
   } catch (e) { /* storage unavailable: play without saving */ }
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+  const save = () => {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+    if (HOST && HOST.onSave) HOST.onSave(state);
+  };
   const sfx = (() => {
     let ctx = null;
     const ac = () => ctx || (ctx = new (window.AudioContext || window.webkitAudioContext)());
@@ -344,7 +353,7 @@
 
   const favBtn = (d, short) => `<button class="btn fav${isFav(d) ? " on" : ""}" data-action="fav" data-id="${d.id}">${isFav(d) ? "♥ Favourite" : short ? "♡ Favourite" : "♡ Add to favourites"}</button>`;
   // The buttons under today's finished dish.
-  const doneActions = (d) => `${favBtn(d, true)}<button class="btn" data-action="share">Share result</button><button class="btn" data-action="goto" data-view="cookbook">Play another</button>`;
+  const doneActions = (d) => `${favBtn(d, true)}<button class="btn" data-action="share">${HOST && HOST.reddit ? "Comment result" : "Share result"}</button><button class="btn" data-action="goto" data-view="cookbook">Play another</button>`;
 
   // A pin this close to the hometown wins: each dish's radius in data.js, made 25% roomier,
   // then another 15% (user, 19 Nov 2026): 1.25 × 1.15.
@@ -810,7 +819,9 @@
       <li>After every pin, a compass also shines a beam the rough way to the hometown: north, south-west and so on.</li>
       <li><span class="key win"></span>Pin the hometown itself to win. The full recipe and its origin story are saved to your cookbook.</li>
     </ol>
-    <p class="datanote">Your Tasty or Bleh votes and how each dish went are counted under a random id, never your name or location, so everyone can see how a dish is doing. <a href="privacy.html">Privacy</a></p>
+    ${HOST && HOST.reddit
+      ? `<p class="datanote">Your progress is saved to your Reddit account. Tasty or Bleh votes and how each dish went are added to everyone's totals, never shown by name.</p>`
+      : `<p class="datanote">Your Tasty or Bleh votes and how each dish went are counted under a random id, never your name or location, so everyone can see how a dish is doing. <a href="privacy.html">Privacy</a></p>`}
     <div class="actions"><button class="btn primary" data-action="close">Start cooking</button></div>`;
 
   // Shown once to players who were here before votes and results started reaching the server,
@@ -845,7 +856,7 @@
     else if (a === "how") openSheet(HOW);
     else if (a === "close") closeSheet();
     else if (a === "goto") show(el.dataset.view);
-    else if (a === "share") copy(shareText());
+    else if (a === "share") { if (HOST && HOST.onShare) HOST.onShare(shareText(), cur.id, toast, e); else copy(shareText()); }
     else if (a === "filter") { cookFilter = el.dataset.filter; renderCookbook(); }
     else if (a === "play") { if (!$("#overlay").hidden) closeSheet(); loadDish(+el.dataset.idx); show("play"); }
     else if (a === "read") { const d = DISHES[+el.dataset.idx]; openSheet(`<div class="reader" data-idx="${el.dataset.idx}">${recipeHTML(d, resOf(d), { read: true })}</div>`); if (resOf(d).done && !sendResult(d)) needCrowd(d); }
@@ -880,7 +891,7 @@
     // then puts everything back as a first visit, with the options back to on.
     else if (a === "reset") openSheet(`<h2>Reset progress?</h2>
       <p>This clears every recipe, pin and streak saved in this browser, and your player id. It can't be undone.</p>
-      ${playerId(false) ? `<p>Votes and results already sent stay on our server under the old id until they're folded into totals after 12 months. To have them deleted now, copy your player id from Options and email it to <a href="mailto:support@mapetite.fun">support@mapetite.fun</a> first.</p>` : ""}
+      ${playerId(false) && !(HOST && HOST.reddit) ? `<p>Votes and results already sent stay on our server under the old id until they're folded into totals after 12 months. To have them deleted now, copy your player id from Options and email it to <a href="mailto:support@mapetite.fun">support@mapetite.fun</a> first.</p>` : ""}
       <p class="sheetbtns"><button class="btn primary" data-action="reset-yes">Yes, reset</button><button class="btn" data-action="close">Keep my progress</button></p>`);
     else if (a === "reset-yes") {
       state = blank(); state.prefs.seenHow = true; state.prefs.seenData = true;
@@ -905,10 +916,12 @@
   lt.addEventListener("change", () => { state.prefs.labels = lt.checked; save(); setTiles(); });
 
   /* ---------- Start ---------- */
-  loadDish(todayIdx);
+  // A Reddit post opens on its own dish (an old daily post keeps its dish); otherwise today's.
+  const startIdx = HOST && Number.isInteger(HOST.postDish) && HOST.postDish >= 0 && HOST.postDish <= todayIdx ? HOST.postDish : todayIdx;
+  loadDish(startIdx);
   show("play");
   if (!state.prefs.seenHow) { openSheet(HOW); state.prefs.seenHow = true; state.prefs.seenData = true; save(); }
-  else if (!state.prefs.seenData) { openSheet(DATA_NOTE); state.prefs.seenData = true; save(); }
+  else if (!state.prefs.seenData && !(HOST && HOST.reddit)) { openSheet(DATA_NOTE); state.prefs.seenData = true; save(); }
   // Results finished while offline (or while the server was down) go out on the next visit.
   OUT.forEach((d) => { if (d !== cur) sendResult(d); });
 })();
