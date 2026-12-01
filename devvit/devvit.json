@@ -1,17 +1,30 @@
-﻿{
+{
   "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
-  "name": "mapetite",
+  "name": "dish-origins",
   "post": {
     "dir": "dist/client",
     "entrypoints": {
-      "default": { "entry": "splash.html", "height": "regular" },
-      "game": { "entry": "game.html" }
+      "default": {
+        "entry": "splash.html",
+        "height": "regular"
+      },
+      "game": {
+        "entry": "game.html"
+      }
     }
   },
-  "server": { "dir": "dist/server", "entry": "index.cjs" },
+  "server": {
+    "dir": "dist/server",
+    "entry": "index.cjs"
+  },
   "permissions": {
     "redis": true,
-    "reddit": { "enable": true, "asUser": ["SUBMIT_COMMENT"] }
+    "reddit": {
+      "enable": true,
+      "asUser": [
+        "SUBMIT_COMMENT"
+      ]
+    }
   },
   "menu": {
     "items": [
@@ -24,11 +37,21 @@
       }
     ]
   },
-  "triggers": { "onAppInstall": "/internal/on/app/install" },
+  "triggers": {
+    "onAppInstall": "/internal/on/app/install"
+  },
   "scheduler": {
     "tasks": {
-      "daily-post": { "endpoint": "/internal/scheduler/daily-post", "cron": "1 0 * * *" }
+      "daily-post": {
+        "endpoint": "/internal/scheduler/daily-post",
+        "cron": "1 0 * * *"
+      }
     }
   },
-  "scripts": { "build": "node tools/build.mjs", "dev": "node tools/build.mjs" }
+  "scripts": {
+    "build": "node tools/build.mjs"
+  },
+  "dev": {
+    "subreddit": "dish_origins_dev"
+  }
 }

@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "node tools/build.mjs",
-    "dev": "devvit playtest",
+    "dev": "node tools/build.mjs && devvit playtest",
     "login": "devvit login",
     "upload": "devvit upload"
   },

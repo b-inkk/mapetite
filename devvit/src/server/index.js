@@ -28,9 +28,15 @@ const dishOfDay = (day) => Math.max(0, Math.min(DISHES.length - 1, day));
 const dateOfDay = (day) => new Date(EPOCH + day * 864e5).toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" });
 
 /* ---------- Plumbing ---------- */
+// Devvit needs every reply to say its length up front (no chunked replies).
 function send(res, status, body) {
-  res.writeHead(status, { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" });
-  res.end(JSON.stringify(body));
+  // Header values as strings: Devvit's server is Node-like, not Node, and reads them as text.
+  const data = JSON.stringify(body);
+  res.statusCode = status;
+  res.setHeader("Content-Type", "application/json; charset=utf-8");
+  res.setHeader("Content-Length", String(Buffer.byteLength(data, "utf8")));
+  res.setHeader("Cache-Control", "no-store");
+  res.end(data);
 }
 const fail = (res, status, error) => send(res, status, { error });
 async function readBody(req) {
@@ -188,9 +194,10 @@ async function makeDailyPost(force) {
 }
 
 async function internal(req, res, path) {
-  await readBody(req); // drain
+  console.log("internal", path);
+  // On install, reply straight away; the first post comes from the mod menu or the next daily run.
+  if (path === "/internal/on/app/install") return send(res, 200, {});
   if (path === "/internal/scheduler/daily-post") { await makeDailyPost(false); return send(res, 200, { status: "ok" }); }
-  if (path === "/internal/on/app/install") { await makeDailyPost(false); return send(res, 200, {}); }
   if (path === "/internal/menu/new-post") {
     try {
       const id = await makeDailyPost(true);
