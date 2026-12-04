@@ -1035,7 +1035,7 @@
       name: "Pie floater",
       nameHint: "Pie floater",
       course: "Late-night snack · Baked and simmered",
-      blurb: "A hot meat pie turned upside down in a bowl of thick green pea soup and splashed with tomato sauce.",
+      blurb: "A hot meat pie sitting in a bowl of thick green pea soup and splashed with tomato sauce.",
       region: "Oceania",
       continent: "Oceania",
       common: ["Minced beef", "Pastry", "Onion", "Stock"],
@@ -1055,7 +1055,7 @@
           "Turn a pie upside down into each bowl and finish with a swirl of tomato sauce."
         ]
       },
-      image: { url: W + "5/5a/Pie_floater2.jpg/960px-Pie_floater2.jpg", author: "Heidibidey", license: "CC BY 3.0", page: C + "Pie_floater2.jpg" }
+      image: { url: "https://upload.wikimedia.org/wikipedia/commons/c/ce/Pie_floater.jpg", author: "Sj", license: "Copyrighted free use", page: C + "Pie_floater.jpg" }
     },
     {
       id: "cao-lau",
@@ -1133,7 +1133,7 @@
           "Scatter with nuts and eat straight away. (Modern versions use more oats and add yoghurt.)"
         ]
       },
-      image: { url: W + "e/e2/Birchermuesli_TLodico.jpg/960px-Birchermuesli_TLodico.jpg", author: "Bricetofly", license: "CC0", page: C + "Birchermuesli_TLodico.jpg" }
+      image: { url: W + "f/f2/Fresh-muesli.jpg/960px-Fresh-muesli.jpg", author: "Markus Kuhn", license: "Public domain", page: C + "Fresh-muesli.jpg" }
     },
     {
       id: "jerk-pork",
@@ -1239,7 +1239,7 @@
           "“Dress” it with lettuce, tomato and pickles, pile in the prawns and add more hot sauce."
         ]
       },
-      image: { url: "https://upload.wikimedia.org/wikipedia/commons/8/89/Shrimppoboy.jpg", author: "Jason Perlow", license: "Public domain", page: C + "Shrimppoboy.jpg" }
+      image: { url: W + "8/8f/Domilise%27s_fried_shrimp_po_boy.jpg/960px-Domilise%27s_fried_shrimp_po_boy.jpg", author: "Krista", license: "CC BY 2.0", page: C + "Domilise%27s_fried_shrimp_po_boy.jpg" }
     },
     {
       id: "dobos-torte",
@@ -1291,7 +1291,7 @@
           "Cut into squares and eat hot, dusted with cumin and harissa, or tucked into a baguette."
         ]
       },
-      image: { url: "https://upload.wikimedia.org/wikipedia/commons/6/6e/Karantika_Algerian.jpg", author: "Plwnt", license: "CC0", page: C + "Karantika_Algerian.jpg" }
+      image: { url: "https://upload.wikimedia.org/wikipedia/commons/7/7f/Krantika_alg%C3%A9rien.jpg", author: "Plwnt", license: "CC0", page: C + "Krantika_alg%C3%A9rien.jpg" }
     },
     {
       id: "saltena",
@@ -1343,34 +1343,33 @@
           "Add spring onion and perilla. When almost finished, fry the rice in the leftover sauce."
         ]
       },
-      image: { url: W + "3/32/Korean_cuisine-Dakgalbi-01.jpg/960px-Korean_cuisine-Dakgalbi-01.jpg", author: "shizu k", license: "CC BY-SA 2.0", page: C + "Korean_cuisine-Dakgalbi-01.jpg" }
+      image: { url: W + "2/29/Chuncheon_sizzling_chicken_%28Dakgalbi%29.jpg/960px-Chuncheon_sizzling_chicken_%28Dakgalbi%29.jpg", author: "Fumikas Sagisavas", license: "CC0", page: C + "Chuncheon_sizzling_chicken_%28Dakgalbi%29.jpg" }
     },
     {
-      id: "chiko-roll",
-      name: "Chiko Roll",
-      nameHint: "Chiko Roll",
-      course: "Takeaway · Deep-fried",
-      blurb: "A thick, chewy pastry tube filled with a mash of cabbage, barley and beef, deep-fried and handed over in its own paper bag.",
-      region: "Oceania",
-      continent: "Oceania",
-      common: ["Cabbage", "Beef", "Carrot", "Celery", "Onion"],
-      distinctive: ["Barley", "Green beans", "A thick egg-and-flour pastry tube"],
-      note: "Designed by a boilermaker-turned-caterer as a sturdier version of a flimsy roll he had seen sold at a football ground.",
-      origin: { place: "Wagga Wagga, New South Wales", country: "Australia", iso: "036", lat: -35.1082, lng: 147.3598, radiusKm: 40 },
-      disputed: "Bendigo claims it too: its creator came from there, and got the idea at a Melbourne football ground.",
-      alt: { place: "Bendigo, Victoria", country: "Australia", iso: "036", lat: -36.757, lng: 144.2794, radiusKm: 40 },
-      story: "Frank McEncroe, a boilermaker from Bendigo who had turned to catering at football matches and shows, saw Chinese chop suey rolls on sale outside the Richmond Cricket Ground in 1950. He wanted something larger and tougher that could be eaten on the go, and his roll made its debut at the Wagga Wagga Agricultural Show in 1951. By the 1970s 40 million were sold a year.",
+      id: "deep-dish-pizza",
+      name: "Deep-dish pizza",
+      nameHint: "Deep-dish pizza",
+      course: "Main · Baked in a pan",
+      blurb: "A pizza built like a pie: a tall, buttery crust pressed up the sides of a round pan, filled with cheese and topped with chunky tomato sauce.",
+      region: "North America",
+      continent: "North America",
+      common: ["Flour", "Yeast", "Mozzarella", "Tinned tomatoes", "Oregano"],
+      distinctive: ["Italian sausage", "Cornmeal", "Butter in the dough"],
+      note: "It bakes for so long that the cheese would burn on top, so it goes in first and the tomatoes go over it.",
+      origin: { place: "Chicago", country: "United States", iso: "840", lat: 41.8923, lng: -87.6269, radiusKm: 40 },
+      disputed: "The restaurant's founders usually get the credit, but its pizza chef Rudy Malnati is also named as the inventor.",
+      story: "Deep-dish pizza was invented at Pizzeria Uno in Chicago, founded by Ike Sewell and Richard Riccardo in 1943. Riccardo's recipe, for a pizza cooked in a pie pan or cake tin, was published in 1945. The restaurant's cook Alice Mae Redmond later reworked the dough so that it stretched better.",
       recipe: {
-        serves: "Makes 8", time: "1 hr 30 min",
-        ingredients: ["Filling: 250 g minced beef, ¼ cabbage, 1 carrot, 1 celery stick and 1 onion (all finely chopped), 50 g pearl barley (cooked), a handful of green beans (chopped), 1 tbsp soy sauce", "Pastry: 300 g plain flour, 1 egg, 125 ml water, pinch of salt", "Oil for deep-frying"],
+        serves: "Serves 4", time: "1 hr, plus rising",
+        ingredients: ["400 g plain flour, 50 g fine cornmeal, 7 g dried yeast, 1 tsp salt", "250 ml warm water, 60 g melted butter, 2 tbsp olive oil", "350 g mozzarella, sliced", "250 g Italian sausage meat", "400 g tin whole tomatoes, drained and crushed", "1 tsp dried oregano and 2 tbsp grated Parmesan"],
         steps: [
-          "Brown the beef, add the vegetables and cook until soft. Stir in the barley and soy, mash lightly and cool.",
-          "Knead the pastry ingredients into a stiff dough, rest for 30 minutes and roll thinly into 8 rectangles.",
-          "Spoon filling along each, fold in the ends and roll up tightly into a fat cylinder, sealing with water.",
-          "Deep-fry at 180°C for 5 minutes until blistered and golden. Serve in a paper bag."
+          "Knead the flour, cornmeal, yeast, salt, water, butter and oil into a soft dough. Leave to rise for 1½ hours.",
+          "Press the dough into a deep, oiled 28 cm round tin and up the sides.",
+          "Cover the base with the mozzarella, dot over the raw sausage in small, flat pieces, then spread the tomatoes on top. Sprinkle with oregano and Parmesan.",
+          "Bake at 220°C for 30 to 35 minutes, until the crust is deep golden and the sausage is cooked through. Rest for 10 minutes before cutting."
         ]
       },
-      image: { url: W + "b/b5/Chiko_roll_wrapped_in_bag_and_handheld.jpg/960px-Chiko_roll_wrapped_in_bag_and_handheld.jpg", author: "Mike Seyfang", license: "CC BY 2.0", page: C + "Chiko_roll_wrapped_in_bag_and_handheld.jpg" }
+      image: { url: W + "3/33/Ginoseastdeepdish.jpg/960px-Ginoseastdeepdish.jpg", author: "MysteriousMystery", license: "CC BY-SA 3.0", page: C + "Ginoseastdeepdish.jpg" }
     },
     {
       id: "bossche-bol",
@@ -1396,7 +1395,7 @@
           "Melt the chocolate with the oil and dip the tops, then spoon over until nearly covered. Chill briefly and eat the same day."
         ]
       },
-      image: { url: W + "c/c8/Bossche_bol_1.jpg/960px-Bossche_bol_1.jpg", author: "Franklin Heijnen", license: "CC BY-SA 2.0", page: C + "Bossche_bol_1.jpg" }
+      image: { url: W + "0/0e/%27s-Hertogenbosch-36-Bossche_Bol-2010-gje.jpg/960px-%27s-Hertogenbosch-36-Bossche_Bol-2010-gje.jpg", author: "Gerd Eichmann", license: "CC BY-SA 4.0", page: C + "%27s-Hertogenbosch-36-Bossche_Bol-2010-gje.jpg" }
     },
     {
       id: "torta-ahogada",
@@ -1422,7 +1421,7 @@
           "Add as much of the fierce chilli sauce as you dare, and top with onion and radish."
         ]
       },
-      image: { url: "https://upload.wikimedia.org/wikipedia/commons/d/db/Torta_ahogada_en_Guadalajara.jpg", author: "Stourb", license: "CC BY-SA 4.0", page: C + "Torta_ahogada_en_Guadalajara.jpg" }
+      image: { url: W + "f/f5/Torta_ahogada_1.jpg/960px-Torta_ahogada_1.jpg", author: "Wotancito", license: "CC BY-SA 4.0", page: C + "Torta_ahogada_1.jpg" }
     },
     {
       id: "mysore-pak",
@@ -1474,7 +1473,7 @@
           "Add the meat, eggs and seasoning and cook for 10 minutes more. Serve with the rice, on leaves if you have them."
         ]
       },
-      image: { url: W + "3/3e/Ofada_rice_and_sauce.jpg/960px-Ofada_rice_and_sauce.jpg", author: "Adewuyi Israel", license: "CC BY-SA 4.0", page: C + "Ofada_rice_and_sauce.jpg" }
+      image: { url: W + "0/05/Unpolished_local_rice_and_stew_%28_Nigerian_cuisine%29.jpg/960px-Unpolished_local_rice_and_stew_%28_Nigerian_cuisine%29.jpg", author: "Beendy234", license: "CC BY-SA 4.0", page: C + "Unpolished_local_rice_and_stew_%28_Nigerian_cuisine%29.jpg" }
     },
     {
       id: "milanesa-napolitana",
@@ -1526,7 +1525,7 @@
           "Brush with egg, scatter with seeds or salt, and bake at 220°C for 15 to 18 minutes until golden."
         ]
       },
-      image: { url: W + "6/61/Obwarzanek_mak.jpg/960px-Obwarzanek_mak.jpg", author: "Manuel", license: "CC BY-SA 2.5", page: C + "Obwarzanek_mak.jpg" }
+      image: { url: W + "9/97/Obwarzanki_krakowskie.jpg/960px-Obwarzanki_krakowskie.jpg", author: "Chris Brown", license: "CC BY 2.0", page: C + "Obwarzanki_krakowskie.jpg" }
     },
     {
       id: "cobb-salad",
@@ -1840,10 +1839,10 @@
       note: "Created in the 1960s by a pub owner who ran out of pork and used chicken instead. Soldiers and students loved it because it was cheap.",
       cityHint: "A lakeside provincial city north-east of the capital, where a hugely popular 2002 TV romance was filmed."
     },
-    "chiko-roll": {
-      eaten: "Grabbed from a fish-and-chip shop, footy ground or roadhouse and eaten one-handed straight from its bag.",
-      note: "Designed by a boilermaker-turned-caterer as a sturdier version of a flimsy roll he had seen sold at a football ground.",
-      cityHint: "A big inland country city on the Murrumbidgee River, with a name that repeats itself. The roll made its debut at its agricultural show."
+    "deep-dish-pizza": {
+      eaten: "Lifted out in heavy wedges trailing strings of cheese, and eaten with a knife and fork. One or two slices is a meal.",
+      note: "It bakes for so long that the cheese would burn on top, so it goes in first and the tomatoes go over it.",
+      cityHint: "The Windy City, on the shore of Lake Michigan, where the first skyscraper was built."
     },
     "bossche-bol": {
       eaten: "Eaten from a small paper case with your hands, leaning over the plate, at a bakery café or as a treat on a shopping trip.",
@@ -1936,7 +1935,7 @@
     "karantika": { name: "Karantika", local: "كرنطيطة · Garantita" },
     "saltena": { name: "Salteña" },
     "dak-galbi": { name: "Dak-galbi", local: "닭갈비" },
-    "chiko-roll": { name: "Chiko Roll" },
+    "deep-dish-pizza": { name: "Deep-dish pizza", local: "Chicago-style pizza" },
     "bossche-bol": { name: "Bossche bol", local: "Chocoladebol" },
     "torta-ahogada": { name: "Torta ahogada" },
     "mysore-pak": { name: "Mysore pak", local: "ಮೈಸೂರು ಪಾಕ್" },

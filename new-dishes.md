@@ -2,7 +2,7 @@
 
 48 dishes have been appended to `public/data.js` in two batches: Dish No. 13–45 (17 Nov 2026) and No. 46–60 (18 Nov 2026). With one dish a day from 10 Nov 2026, new dishes now run out after **8 Jan 2027**. The first 12 dishes are unchanged and in their original order.
 
-All 60 dishes per continent: Asia 15, Europe 14, North America 12 (two of them Caribbean), South America 8, Africa 7, Oceania 4.
+All 60 dishes per continent: Asia 15, Europe 14, North America 13 (two of them Caribbean), South America 8, Africa 7, Oceania 3.
 
 ## Batch 1: No. 13–45
 
@@ -39,40 +39,40 @@ Each origin story was checked against its Wikipedia article (English, or Spanish
 | 37 | Chilli crab | Kallang, Singapore (40) | [Wikipedia: Chilli crab](https://en.wikipedia.org/wiki/Chilli_crab); [CNA](https://www.channelnewsasia.com/cna-insider/singapore-malaysia-chilli-crab-bak-kut-teh-nasi-lemak-cendol-3436971) | megawatts86 (CC BY-SA 2.0) |
 | 38 | Chiles en nogada | Puebla, Mexico (40) | [Wikipedia: Chiles en nogada](https://en.wikipedia.org/wiki/Chiles_en_nogada); [New York Times](https://www.nytimes.com/2019/09/09/dining/chiles-en-nogada.html) | Jessica Toledo (CC BY-SA 4.0) |
 | 39 | Chicken tikka masala | Glasgow, UK (40) | [Wikipedia: Chicken tikka masala](https://en.wikipedia.org/wiki/Chicken_tikka_masala); [BBC News](https://news.bbc.co.uk/2/hi/uk_news/scotland/glasgow_and_west/8161812.stm) | Michael Hays (CC BY 2.0) |
-| 40 | Pie floater | Adelaide, Australia (40) | [Wikipedia: Pie floater](https://en.wikipedia.org/wiki/Pie_floater); [Australian Food Timeline](https://australianfoodtimeline.com.au/pie-floater-invented/) (Port Pirie claim) | Heidibidey (CC BY 3.0) |
+| 40 | Pie floater | Adelaide, Australia (40) | [Wikipedia: Pie floater](https://en.wikipedia.org/wiki/Pie_floater); [Australian Food Timeline](https://australianfoodtimeline.com.au/pie-floater-invented/) (Port Pirie claim) | Sj (copyrighted free use) |
 | 41 | Cao lau | Hội An, Vietnam (40) | [Wikipedia: Cao lầu](https://en.wikipedia.org/wiki/Cao_l%E1%BA%A7u); [Thanh Niên](https://thanhnien.vn/doi-song/am-thuc/cao-lau-hoi-an-dac-biet-the-nao-703553.html) | Chainwit. (CC BY 4.0) |
 | 42 | Ajiaco | Bogotá, Colombia (40) | [Wikipedia: Ajiaco](https://en.wikipedia.org/wiki/Ajiaco) | Mauricio Giraldo (CC BY-SA 2.0) |
-| 43 | Bircher muesli | Zürich, Switzerland (40) | [Wikipedia: Muesli](https://en.wikipedia.org/wiki/Muesli); [BBC Travel](http://www.bbc.com/travel/story/20170808-how-switzerland-transformed-breakfast); Swiss Culinary Heritage | Bricetofly (CC0) |
+| 43 | Bircher muesli | Zürich, Switzerland (40) | [Wikipedia: Muesli](https://en.wikipedia.org/wiki/Muesli); [BBC Travel](http://www.bbc.com/travel/story/20170808-how-switzerland-transformed-breakfast); Swiss Culinary Heritage | Markus Kuhn (public domain) |
 | 44 | Jerk pork | Boston Bay, Jamaica (40) | [Wikipedia: Jerk (cooking)](https://en.wikipedia.org/wiki/Jerk_(cooking)); [Caribbean Beat](https://www.caribbean-beat.com/issue-7/little-piggie-went-pork-pit); [Smithsonian](https://www.smithsonianmag.com/arts-culture/brief-history-jamaican-jerk-180976597/) | Xaymacan (CC BY-SA 4.0) |
 | 45 | İskender kebab | Bursa, Turkey (40) | [Wikipedia: İskender kebap](https://en.wikipedia.org/wiki/%C4%B0skender_kebap); Kebapçı İskender (family trademark) | Garrett Ziegler (CC BY-SA 4.0) |
 
 ## Batch 2: No. 46–60
 
-New dishes in this batch: Asia 4, Europe 3, North America 3, South America 2, Africa 2, Oceania 1. Checked the same way as batch 1. The second sources for karantika and Ofada rice come from web searches; the others are references cited by the Wikipedia article.
+New dishes in this batch: Asia 4, Europe 3, North America 4, South America 2, Africa 2. Checked the same way as batch 1. The second sources for karantika and Ofada rice come from web searches; the others are references cited by the Wikipedia article.
 
 | No. | Dish | Origin (pin radius) | Main source(s) | Photo (licence) |
 | --- | --- | --- | --- | --- |
 | 46 | Champon | Nagasaki, Japan (40) | [Wikipedia: Champon](https://en.wikipedia.org/wiki/Champon); Shikairō (restaurant history, archived) | 663highland (CC BY 2.5) |
-| 47 | Po' boy | New Orleans, USA (40) | [Wikipedia: Po' boy](https://en.wikipedia.org/wiki/Po%27_boy); [BBC Travel](http://www.bbc.com/travel/story/20170630-the-truth-behind-new-orleans-nebulous-sandwich) | Jason Perlow (public domain) |
+| 47 | Po' boy | New Orleans, USA (40) | [Wikipedia: Po' boy](https://en.wikipedia.org/wiki/Po%27_boy); [BBC Travel](http://www.bbc.com/travel/story/20170630-the-truth-behind-new-orleans-nebulous-sandwich) | Krista (CC BY 2.0) |
 | 48 | Dobos torte | Budapest, Hungary (40) | [Wikipedia: Dobos torte](https://en.wikipedia.org/wiki/Dobos_torte); *The Oxford Companion to Sugar and Sweets* | Savannah Grandfather (CC BY 2.0) |
 | 49 | Karantika | Oran, Algeria (40) | [Wikipedia: Karantika](https://en.wikipedia.org/wiki/Karantika); [El Independiente](https://www.elindependiente.com/internacional/2025/09/27/el-plato-tipico-de-oran-que-inventaron-hace-tres-siglos-los-espanoles/amp/) | Plwnt (CC0) |
 | 50 | Salteña | Potosí, Bolivia (40) | [Wikipedia: Salteña](https://en.wikipedia.org/wiki/Salte%C3%B1a) (Antonio Paredes Candia on the Gorriti name) | EEJCC (CC BY-SA 4.0) |
-| 51 | Dak-galbi | Chuncheon, South Korea (40) | [Wikipedia: Dak-galbi](https://en.wikipedia.org/wiki/Dak-galbi); Korean Food Foundation; Doopedia | shizu k (CC BY-SA 2.0) |
-| 52 | Chiko Roll | Wagga Wagga, Australia (40) | [Wikipedia: Chiko Roll](https://en.wikipedia.org/wiki/Chiko_Roll) | Mike Seyfang (CC BY 2.0) |
-| 53 | Bossche bol | 's-Hertogenbosch, Netherlands (40) | [Wikipedia: Bossche bol](https://en.wikipedia.org/wiki/Bossche_bol); [DutchNews.nl](https://www.dutchnews.nl/2020/02/heads-will-roll-hema-ditches-moorkop-for-chocoladebol/) | Franklin Heijnen (CC BY-SA 2.0) |
-| 54 | Torta ahogada | Guadalajara, Mexico (40) | [Wikipedia: Torta ahogada](https://en.wikipedia.org/wiki/Torta_ahogada); [Texas Monthly](https://www.texasmonthly.com/food/ro-ho-pork-bread-torta-ahogada-san-antonio) | Stourb (CC BY-SA 4.0) |
+| 51 | Dak-galbi | Chuncheon, South Korea (40) | [Wikipedia: Dak-galbi](https://en.wikipedia.org/wiki/Dak-galbi); Korean Food Foundation; Doopedia | Fumikas Sagisavas (CC0) |
+| 52 | Deep-dish pizza | Chicago, USA (40) | [Wikipedia: Deep-dish pizza](https://en.wikipedia.org/wiki/Chicago-style_pizza) | MysteriousMystery (CC BY-SA 3.0) |
+| 53 | Bossche bol | 's-Hertogenbosch, Netherlands (40) | [Wikipedia: Bossche bol](https://en.wikipedia.org/wiki/Bossche_bol); [DutchNews.nl](https://www.dutchnews.nl/2020/02/heads-will-roll-hema-ditches-moorkop-for-chocoladebol/) | Gerd Eichmann (CC BY-SA 4.0) |
+| 54 | Torta ahogada | Guadalajara, Mexico (40) | [Wikipedia: Torta ahogada](https://en.wikipedia.org/wiki/Torta_ahogada); [Texas Monthly](https://www.texasmonthly.com/food/ro-ho-pork-bread-torta-ahogada-san-antonio) | Wotancito (CC BY-SA 4.0) |
 | 55 | Mysore pak | Mysuru, India (40) | [Wikipedia: Mysore pak](https://en.wikipedia.org/wiki/Mysore_pak); [Karnataka.com](https://www.karnataka.com/recipe-and-food/guru-sweets-mysore-the-history-of-mysore-pak/) | Charles Haynes (CC BY-SA 2.0) |
-| 56 | Ofada rice and stew | Ofada, Nigeria (50: small town) | [Wikipedia: Ofada rice](https://en.wikipedia.org/wiki/Ofada_rice); [Daily Trust](https://dailytrust.com/ofada-rice-originated-from-my-domain-olu-of-igbein) (Abeokuta claim) | Adewuyi Israel (CC BY-SA 4.0) |
+| 56 | Ofada rice and stew | Ofada, Nigeria (50: small town) | [Wikipedia: Ofada rice](https://en.wikipedia.org/wiki/Ofada_rice); [Daily Trust](https://dailytrust.com/ofada-rice-originated-from-my-domain-olu-of-igbein) (Abeokuta claim) | Beendy234 (CC BY-SA 4.0) |
 | 57 | Milanesa napolitana | Buenos Aires, Argentina (40) | [Wikipedia: Milanesa](https://en.wikipedia.org/wiki/Milanesa) | kimberlykv (CC BY 2.0) |
-| 58 | Obwarzanek | Kraków, Poland (40) | [Wikipedia: Obwarzanek krakowski](https://en.wikipedia.org/wiki/Obwarzanek_krakowski) (1394 royal accounts; EU protected status) | Manuel (CC BY-SA 2.5) |
+| 58 | Obwarzanek | Kraków, Poland (40) | [Wikipedia: Obwarzanek krakowski](https://en.wikipedia.org/wiki/Obwarzanek_krakowski) (1394 royal accounts; EU protected status) | Chris Brown (CC BY 2.0) |
 | 59 | Cobb salad | Hollywood, Los Angeles, USA (40) | [Wikipedia: Cobb salad](https://en.wikipedia.org/wiki/Cobb_salad); [Wall Street Journal](https://www.wsj.com/articles/SB10001424052702303823104576391630324571472) | Jodimichelle (CC BY-SA 2.0) |
 | 60 | Adjarian khachapuri | Batumi, Adjara, Georgia (60: a region) | [Wikipedia: Khachapuri](https://en.wikipedia.org/wiki/Khachapuri) | Eugene Krasnaok (CC BY 4.0) |
 
 Batch 2 notes:
 
 - **Weakest origins:** milanesa napolitana ("popular belief" only, no named cook), torta ahogada (local lore) and karantika (the siege story is a legend). Adjarian khachapuri belongs to a region, not a town, so it gets a 60 km radius around Batumi.
-- **Considered and dropped:** Zanzibar pizza (no free photo on Commons), Ugandan rolex and Namibian kapana (no documented home town), beef Stroganoff and omurice (origin split between distant cities), and princess cake (credited to a cookbook rather than a place).
-- The photos for po' boy, karantika and torta ahogada link the original file because those originals are 960 px wide or less.
+- **Considered and dropped:** Chiko Roll (no clear photo on Commons), Zanzibar pizza (no free photo on Commons), Ugandan rolex and Namibian kapana (no documented home town), beef Stroganoff and omurice (origin split between distant cities), and princess cake (credited to a cookbook rather than a place).
+- The photo for karantika links the original file because that original is 960 px wide or less.
 
 ## Batch 1 notes
 
