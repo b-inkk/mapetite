@@ -830,8 +830,8 @@
   const howHTML = () => `<h2>How to play</h2>
     <ol class="how">
       <li>Tap the map where you think the dish was born, then press <strong>Drop pin</strong>. You get ${MAX_PINS} pins.</li>
-      <li><strong>Under the map:</strong> how far away you are, and which way to go. <span class="key h1"></span>Pale pins are far, <span class="key h5"></span>red pins are close.</li>
-      <li><strong>${phone() ? "Below that" : "Under the dish photo"}:</strong> a new recipe hint after every miss.</li>
+      <li><strong>${phone() ? "Under the map" : "Right page, under the map"}:</strong> how far away you are, and which way to go. <span class="key h1"></span>Pale pins are far, <span class="key h5"></span>red pins are close.</li>
+      <li><strong>${phone() ? "Below that" : "Left page"}:</strong> a new recipe hint after every miss.</li>
       <li>Find the hometown to win the recipe.</li>
     </ol>
     <p class="datanote">Votes and results are saved under a random id, never your name. <a href="privacy.html">Privacy</a></p>
