@@ -33,11 +33,12 @@
   if (dayNum() + 1 > N) console.warn(`Mapetite has run out of new dishes: day ${dayNum() + 1}, but only ${N} written.`);
   const todayIdx = RELEASED - 1;
   const OUT = DISHES.slice(0, RELEASED); // dishes released so far
-  const dishDate = (i) => { const d = new Date(EPOCH); d.setDate(d.getDate() + i); return d.toLocaleDateString("en-GB", { day: "numeric", month: "short" }); };
+  const dateOf = (i) => { const d = new Date(EPOCH); d.setDate(d.getDate() + i); return d; };
+  const dishDate = (i) => dateOf(i).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
   const todayLabel = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long" });
 
   /* ---------- Saved state ---------- */
-  const blank = () => ({ results: {}, favs: [], taste: {}, prefs: { labels: true, sound: true, seenHow: false, seenData: false }, streak: { count: 0, best: 0, last: null } });
+  const blank = () => ({ results: {}, favs: [], taste: {}, cooked: {}, prefs: { labels: true, sound: true, seenHow: false, seenData: false }, streak: { count: 0, best: 0, last: null } });
   let state = blank();
   try {
     const s = JSON.parse(localStorage.getItem(KEY));
@@ -80,6 +81,11 @@
   })();
   const resOf = (d) => state.results[d.id] || { guesses: [], done: false, won: false };
   const isFav = (d) => state.favs.includes(d.id);
+  // "I cooked this": dishes you made at home, with the day you ticked it (kept only in this
+  // browser, never sent). Saves from before this existed simply have none.
+  const cookedOn = (d) => (state.cooked || {})[d.id] || "";
+  const shortDay = (key) => new Date(key + "T12:00").toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+  const cookStampHTML = (d) => cookedOn(d) ? `<span class="cookstamp" aria-label="Cooked on ${shortDay(cookedOn(d))}">cooked<small>${shortDay(cookedOn(d))}</small></span>` : "";
   // Tasty or Bleh: once a dish is finished, would you eat it? One vote per dish, kept with your
   // progress; press the same side again to take the vote back.
   const tasteOf = (d) => (state.taste || {})[d.id] || "";
@@ -338,7 +344,8 @@
     h += `<div class="after">${afterHTML(d)}</div>`;
     h += `<details class="recipe"${opts.read ? " open" : ""}><summary><span class="rs">The recipe</span><span class="meta">${esc(d.recipe.serves)} · ${esc(d.recipe.time)}</span></summary>
       <section class="hint"><h3>Ingredients</h3>${list(d.recipe.ingredients)}</section>
-      <section class="hint"><h3>Method</h3><ol class="method">${d.recipe.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol></section></details>`;
+      <section class="hint methodsec"><h3>Method</h3>${cookStampHTML(d)}<ol class="method">${d.recipe.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>
+      ${opts.read ? `<button class="cookedbtn${cookedOn(d) ? " on" : ""}" data-action="cooked" data-id="${d.id}" aria-pressed="${!!cookedOn(d)}"><span class="box" aria-hidden="true"></span>I cooked this</button>` : ""}</section></details>`;
     h += `<div class="actions">${opts.read ? favBtn(d) : doneActions(d)}</div>`;
     if (!opts.read) return h + photoCredit(d);
     // How this dish was played: every pin in order (in play the same list is under the map).
@@ -633,7 +640,7 @@
     }
     const action = mode === "cook" ? "read" : "play";
     return `<button class="card" data-action="${action}" data-idx="${i}">
-      <img src="${esc(d.image.url)}" alt="" title="${esc(creditText(d))}" loading="lazy">${tag}${isFav(d) ? '<span class="heart">♥</span>' : ""}${res.done && tasteOf(d) ? `<span class="ttag ${tasteOf(d)}">${tasteOf(d) === "tasty" ? "Tasty" : "Bleh"}</span>` : ""}
+      <span class="pic"><img src="${esc(d.image.url)}" alt="" title="${esc(creditText(d))}" loading="lazy">${cookedOn(d) ? '<span class="cookmark">cooked</span>' : ""}</span>${tag}${isFav(d) ? '<span class="heart">♥</span>' : ""}${res.done && tasteOf(d) ? `<span class="ttag ${tasteOf(d)}">${tasteOf(d) === "tasty" ? "Tasty" : "Bleh"}</span>` : ""}
       <span class="no">Dish No. ${i + 1}<em>${dishDate(i)}</em></span><span class="nm">${name}</span><span class="sub">${sub}</span></button>`;
   }
 
@@ -644,22 +651,48 @@
       <span class="sub">${res.guesses.length ? `${res.guesses.length} of ${MAX_PINS} pins used · carry on` : `${dishDate(i)} · tap to play`}</span></button>`;
   }
 
-  // The cookbook is the whole album, newest first: a finished dish shows its photo and opens
-  // its recipe; an unfinished one is an empty slot (no photo) that opens it to play.
-  // Tomorrow's dish shows as a sealed card at the front.
+  // The cookbook is bound in monthly volumes (Vol. I is the launch month), newest first. In each,
+  // a finished dish shows its photo and opens its recipe; an unfinished one is an empty slot
+  // (no photo) that opens it to play. Tomorrow's dish shows as a sealed card at the front.
+  // A volume's heading counts its dishes; once the month is over and every one is finished,
+  // it is bound: a dark cloth cover with gilt lettering and a "Complete" stamp.
+  const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  const roman = (n) => [[50, "L"], [40, "XL"], [10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"]].reduce((s, [v, r]) => { while (n >= v) { s += r; n -= v; } return s; }, "");
+  const volOf = (i) => { const d = dateOf(i); return (d.getFullYear() - EPOCH.getFullYear()) * 12 + d.getMonth() - EPOCH.getMonth(); };
+  function volHead(v, all, sealedOnly) {
+    const first = new Date(EPOCH.getFullYear(), EPOCH.getMonth() + v, 1);
+    const lastIdx = dayNum(new Date(first.getFullYear(), first.getMonth() + 1, 0)); // the month's last dish
+    const got = all.filter(([d]) => resOf(d).done).length;
+    const bound = !sealedOnly && lastIdx <= todayIdx && got === all.length;
+    const prog = sealedOnly ? "Starts tomorrow"
+      : bound ? `All ${all.length} cooked`
+      : `${got} of ${all.length} cooked<span class="track"><span class="fill" style="width:${(got / all.length) * 100}%"></span></span>`;
+    return [bound, `<header class="volhead"><h3><span class="volno">Vol. ${roman(v + 1)}</span> · ${MONTHS[first.getMonth()]} ${first.getFullYear()}</h3>
+      <span class="volprog">${prog}</span>${bound ? `<span class="volseal" aria-hidden="true">Complete</span>` : ""}</header>`];
+  }
   function renderCookbook() {
     document.querySelectorAll("[data-filter]").forEach((b) => b.classList.toggle("on", b.dataset.filter === cookFilter));
     const got = OUT.filter((d) => resOf(d).done).length;
     $("#collectCount").innerHTML = `<b>${got}</b> of ${RELEASED} recipes collected<span class="track"><span class="fill" style="width:${(got / RELEASED) * 100}%"></span></span>`;
-    const items = OUT.map((d, i) => [d, i]).reverse().filter(([d]) => {
+    const keep = ([d]) => {
       const r = resOf(d);
       if (cookFilter === "all") return true;
       if (cookFilter === "todo") return !r.done;
       return r.done && ((cookFilter === "fav" && isFav(d)) || (cookFilter === "found" && r.won));
-    });
-    const next = cookFilter === "all" && RELEASED < N ? `<div class="card sealed"><span class="hole"><span>✉</span></span><span class="no">Dish No. ${RELEASED + 1}<em>${dishDate(RELEASED)}</em></span><span class="nm">Tomorrow's dish</span><span class="sub">Inks in at midnight</span></div>` : "";
-    $("#cookbookCards").innerHTML = items.length
-      ? next + items.map(([d, i]) => resOf(d).done ? cardHTML(d, i, "cook") : slotHTML(d, i)).join("")
+    };
+    const sealedVol = cookFilter === "all" && RELEASED < N ? volOf(RELEASED) : -1;
+    const next = `<div class="card sealed"><span class="hole"><span>✉</span></span><span class="no">Dish No. ${RELEASED + 1}<em>${dishDate(RELEASED)}</em></span><span class="nm">Tomorrow's dish</span><span class="sub">Inks in at midnight</span></div>`;
+    let html = "", any = false;
+    for (let v = Math.max(volOf(todayIdx), sealedVol); v >= 0; v--) {
+      const all = OUT.map((d, i) => [d, i]).filter(([, i]) => volOf(i) === v);
+      const items = all.filter(keep).reverse();
+      const sealed = v === sealedVol ? next : "";
+      if (!items.length && !sealed) continue;
+      any = any || items.length > 0;
+      const [bound, head] = volHead(v, all, !all.length);
+      html += `<section class="volume${bound ? " bound" : ""}">${head}<div class="cards">${sealed}${items.map(([d, i]) => resOf(d).done ? cardHTML(d, i, "cook") : slotHTML(d, i)).join("")}</div></section>`;
+    }
+    $("#cookbookCards").innerHTML = any ? html
       : `<p class="empty">${cookFilter === "todo" ? "Every dish so far is cooked. Come back tomorrow." : "Nothing under this filter yet."}</p>`;
   }
 
@@ -704,6 +737,7 @@
         ${tile(state.streak.best, "Best streak")}
         ${tile(avg, "Average pins")}
         ${tile(best, "Closest first pin")}
+        ${tile(DISHES.filter(cookedOn).length, "Dishes cooked").replace(`class="tile"`, `class="tile cooked"`)}
       </div>`;
     // The facing page: how many pins each find took.
     $("#statsDist").innerHTML = `<div class="dist"><div class="drows">
@@ -856,6 +890,119 @@
     else openSheet(`<h2>Your result</h2><pre>${esc(text)}</pre>`);
   }
 
+  /* ---------- Share card ---------- */
+  // "Share result" opens a picture of the result: a torn cookbook page with the score and one
+  // row per pin (heat colour, rough distance, compass way). Like the text, it gives nothing
+  // away: no dish name, photo or place. Phones share the PNG; elsewhere it is saved.
+  const CARD_W = 1080, CARD_H = 1350;
+  const CARD_HEAT = { h1: ["#f0e3c4", "#8a7058"], h2: ["#f2c194", "#8a7058"], h3: ["#e88a62", "#fff8ea"], h4: ["#d24a32", "#fff8ea"], h5: ["#a01d14", "#fff8ea"], win: ["#2f8a3a", "#f3d06a"] };
+  const PIN_PATH = "M31.3 61C25.5 52 11 41 11 26A20 20 0 0 1 23.41 7.5A13 13 0 0 0 41.24 11.1A13 13 0 0 0 50.99 26.45A20 20 0 0 1 51 26C51 41 36.5 52 31.3 61Z";
+  const fullDate = (i) => dateOf(i).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+  // A little seeded randomness, so each dish's page tears the same way every time.
+  const seeded = (n) => () => ((n = (n * 16807) % 2147483647) - 1) / 2147483646;
+  // The bitten pin, 64 units tall at scale 1, its tip at (31.3, 61).
+  function drawPin(c, x, y, s, fill, edge, crumbs) {
+    c.save(); c.translate(x, y); c.scale(s, s);
+    const body = new Path2D(PIN_PATH);
+    if (edge) { c.lineWidth = 5; c.lineJoin = "round"; c.strokeStyle = edge; c.stroke(body); }
+    c.fillStyle = fill; c.fill(body);
+    c.fillStyle = "#f8f1e2"; c.beginPath(); c.arc(30.6, 26.3, 6.4, 0, 7); c.fill();
+    if (crumbs) { c.fillStyle = fill; [[55.6, 11.8, 2.2], [58, 19.6, 1.5], [51.4, 5.6, 1.2]].forEach(([a, b, r]) => { c.beginPath(); c.arc(a, b, r, 0, 7); c.fill(); }); }
+    c.restore();
+  }
+  // A ragged horizontal edge from x0 to x1 around height y (for the torn top and bottom).
+  function tornEdge(c, rnd, x0, x1, y, dir) {
+    for (let x = x0; dir > 0 ? x <= x1 : x >= x1; x += dir * (6 + rnd() * 14)) c.lineTo(x, y + (rnd() - 0.5) * 11 + (rnd() < 0.15 ? (rnd() - 0.5) * 16 : 0));
+    c.lineTo(x1, y);
+  }
+  async function drawCard(d, idx, res) {
+    try { await Promise.all(['64px "IM Fell English"', 'italic 64px "IM Fell English"', '64px "IM Fell English SC"'].map((f) => document.fonts.load(f))); } catch (e) {}
+    const cv = document.createElement("canvas");
+    cv.width = CARD_W; cv.height = CARD_H;
+    const c = cv.getContext("2d"), rnd = seeded(idx * 7919 + 13);
+    const ink = "#3a2c22", ink2 = "#6f5d4e", ink3 = "#a3917d", rule = "#dccdb0", tomato = "#b4472f";
+    // The desk, then the page with torn top and bottom edges and a soft shadow.
+    c.fillStyle = "#2e231c"; c.fillRect(0, 0, CARD_W, CARD_H);
+    const L0 = 70, R0 = CARD_W - 70, T0 = 84, B0 = CARD_H - 84;
+    c.beginPath(); c.moveTo(L0, T0); tornEdge(c, rnd, L0, R0, T0, 1); c.lineTo(R0, B0); tornEdge(c, rnd, R0, L0, B0, -1); c.closePath();
+    c.save(); c.shadowColor = "rgba(0,0,0,.5)"; c.shadowBlur = 40; c.shadowOffsetY = 14; c.fillStyle = "#f8f1e2"; c.fill(); c.restore();
+    c.save(); c.clip();
+    // Aged paper: a warm wash towards the edges and a few faint foxing spots.
+    const g = c.createRadialGradient(CARD_W / 2, CARD_H * 0.42, 200, CARD_W / 2, CARD_H / 2, 820);
+    g.addColorStop(0, "rgba(255,255,255,.35)"); g.addColorStop(1, "rgba(196,160,108,.28)");
+    c.fillStyle = g; c.fillRect(0, 0, CARD_W, CARD_H);
+    for (let i = 0; i < 26; i++) { c.fillStyle = `rgba(150,110,60,${0.03 + rnd() * 0.05})`; c.beginPath(); c.arc(L0 + rnd() * (R0 - L0), T0 + rnd() * (B0 - T0), 2 + rnd() * 9, 0, 7); c.fill(); }
+    c.restore();
+    const cx = CARD_W / 2, M = 150;
+    c.textAlign = "center"; c.textBaseline = "alphabetic";
+    // Masthead: the mark and the name, over a double rule.
+    drawPin(c, cx - 150, 150, 1.1, tomato, null, true);
+    c.fillStyle = ink; c.font = '64px "IM Fell English"'; c.textAlign = "left"; c.fillText("Mapetite", cx - 72, 210); c.textAlign = "center";
+    c.strokeStyle = ink; c.lineWidth = 2; c.beginPath(); c.moveTo(M, 258); c.lineTo(CARD_W - M, 258); c.stroke();
+    c.lineWidth = 1; c.beginPath(); c.moveTo(M, 266); c.lineTo(CARD_W - M, 266); c.stroke();
+    // Which dish, and when.
+    c.fillStyle = tomato; c.font = 'italic 44px "IM Fell English"'; c.fillText(`Dish No. ${idx + 1}`, cx, 340);
+    c.fillStyle = ink2; c.font = '30px "IM Fell English SC"'; c.fillText(fullDate(idx).toLowerCase(), cx, 386);
+    // The score, large, with a word under it.
+    c.fillStyle = res.won ? "#2f6b33" : tomato; c.font = '168px "IM Fell English"';
+    c.fillText(`${res.won ? res.guesses.length : "X"}/${MAX_PINS}`, cx, 545);
+    c.fillStyle = ink2; c.font = 'italic 36px "IM Fell English"';
+    c.fillText(res.won ? (res.guesses.length === 1 ? "Found on the first pin" : "Hometown found") : "Still hungry", cx, 640);
+    // One row per pin, on ruled lines like a recipe card.
+    const n = res.guesses.length, rowH = 92, top = 742 + (MAX_PINS - n) * rowH * 0.4;
+    res.guesses.forEach((p, i) => {
+      const y = top + i * rowH, [fill, edge] = CARD_HEAT[heat(p)];
+      c.strokeStyle = rule; c.lineWidth = 2; c.setLineDash([3, 7]); c.beginPath(); c.moveTo(M, y + 34); c.lineTo(CARD_W - M, y + 34); c.stroke(); c.setLineDash([]);
+      drawPin(c, M + 4, y - 40, 0.95, fill, edge, false);
+      c.textAlign = "left"; c.fillStyle = ink3; c.font = '30px "IM Fell English SC"'; c.fillText(`pin ${i + 1}`, M + 76, y + 8);
+      c.fillStyle = ink; c.font = '42px "IM Fell English"';
+      if (p.status === "win") { c.fillStyle = "#2f6b33"; c.font = 'italic 42px "IM Fell English"'; c.fillText(p.alt ? "the disputed hometown" : "the hometown", M + 210, y + 10); }
+      else {
+        c.fillText(aboutKm(p.km).replace(" away", ""), M + 210, y + 10);
+        c.textAlign = "right"; c.fillStyle = ink2; c.font = 'italic 38px "IM Fell English"';
+        c.fillText(guided(res, i) ? dirOf(p, d.origin) : "", CARD_W - M, y + 10);
+      }
+    });
+    // Footer: the address, small, between two short rules.
+    c.textAlign = "center"; c.fillStyle = ink2; c.font = '40px "IM Fell English"'; c.fillText("mapetite.fun", cx, B0 - 60);
+    c.strokeStyle = ink3; c.lineWidth = 1.5;
+    [[cx - 260, cx - 140], [cx + 140, cx + 260]].forEach(([a, b]) => { c.beginPath(); c.moveTo(a, B0 - 72); c.lineTo(b, B0 - 72); c.stroke(); });
+    return new Promise((ok) => cv.toBlob((b) => ok(b), "image/png"));
+  }
+  // The share sheet: the card itself, then one way to pass it on and the plain text as before.
+  let shareFile = null, shareUrl = null;
+  async function openShare() {
+    const d = cur, idx = curIdx, res = resOf(d);
+    if (!res.done) return;
+    openSheet(`<div class="sharecard"><h2>Share your result</h2><div class="cardimg"><span>Inking the card…</span></div>
+      <p class="sheetbtns"><button class="btn primary" data-action="share-img" disabled>Share image</button><button class="btn" data-action="share-text">Copy text</button></p></div>`);
+    const blob = await drawCard(d, idx, res);
+    const box = $("#sheetBody .sharecard");
+    if (!box || !blob) return; // closed while drawing, or the canvas failed: the text still works
+    shareFile = new File([blob], `mapetite-dish-${idx + 1}.png`, { type: "image/png" });
+    const canFile = !!(navigator.canShare && navigator.canShare({ files: [shareFile] }));
+    if (shareUrl) URL.revokeObjectURL(shareUrl);
+    const url = shareUrl = URL.createObjectURL(blob);
+    box.querySelector(".cardimg").innerHTML = `<img src="${url}" alt="Result card for Dish No. ${idx + 1}: ${res.won ? res.guesses.length : "X"} of ${MAX_PINS}">`;
+    const b = box.querySelector("[data-action=share-img]");
+    b.disabled = false;
+    b.textContent = canFile ? "Share image" : "Save image";
+    b.dataset.mode = canFile ? "share" : "save";
+  }
+  function shareImage(mode) {
+    const f = shareFile;
+    if (!f) return;
+    if (mode === "share") {
+      navigator.share({ files: [f], text: `Mapetite · Dish No. ${curIdx + 1} · https://mapetite.fun` }).catch((e) => { if (e && e.name !== "AbortError") saveImage(f); });
+    } else saveImage(f);
+  }
+  function saveImage(f) {
+    const a = document.createElement("a"), url = URL.createObjectURL(f);
+    a.href = url; a.download = f.name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    toast("Image saved");
+  }
+
   /* ---------- Events ---------- */
   document.addEventListener("click", (e) => {
     const tab = e.target.closest(".tab");
@@ -869,7 +1016,9 @@
     else if (a === "hinttab") { hintTab = +el.dataset.n; $("#hintbox").innerHTML = hintboxHTML(cur, resOf(cur)); }
     else if (a === "close") closeSheet();
     else if (a === "goto") show(el.dataset.view);
-    else if (a === "share") copy(shareText());
+    else if (a === "share") openShare();
+    else if (a === "share-img") shareImage(el.dataset.mode);
+    else if (a === "share-text") copy(shareText());
     else if (a === "filter") { cookFilter = el.dataset.filter; renderCookbook(); }
     else if (a === "play") { if (!$("#overlay").hidden) closeSheet(); loadDish(+el.dataset.idx); show("play"); }
     else if (a === "read") { const d = DISHES[+el.dataset.idx]; openSheet(`<div class="reader" data-idx="${el.dataset.idx}">${recipeHTML(d, resOf(d), { read: true })}</div>`); if (resOf(d).done && !sendResult(d)) needCrowd(d); }
@@ -883,6 +1032,21 @@
       const reader = $("#sheetBody .reader");
       if (reader) { const d = DISHES[+reader.dataset.idx]; reader.querySelector(".taste").outerHTML = tasteHTML(d); renderCookbook(); }
       if (cur.id === id && resOf(cur).done) setAfter();
+    }
+    else if (a === "cooked") {
+      const id = el.dataset.id, d = DISHES.find((x) => x.id === id);
+      state.cooked = { ...(state.cooked || {}) };
+      if (state.cooked[id]) delete state.cooked[id]; else state.cooked[id] = dateKey();
+      save();
+      const on = !!state.cooked[id];
+      if (on) sfx.ink();
+      // Update the open recipe in place, so only the new stamp lands (not the result stamp again).
+      el.classList.toggle("on", on); el.setAttribute("aria-pressed", on);
+      const sec = el.closest(".methodsec"), old = sec && sec.querySelector(".cookstamp");
+      if (old) old.remove();
+      if (on && sec) sec.querySelector("h3").insertAdjacentHTML("afterend", cookStampHTML(d));
+      renderCookbook();
+      if (cur.id === id) renderPlay();
     }
     else if (a === "copy-pid") {
       const id = playerId(false);
