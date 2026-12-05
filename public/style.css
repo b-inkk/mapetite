@@ -629,3 +629,75 @@ h1, h2, h3, .title, .btn, .tab, .big, .tile .v, .stamp, .card .nm, .origin .wher
   .fold .cards > .empty { grid-column: 1 / 4; }
   #view-stats .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+/* ---------- Phones: the hints sit under the map ----------
+   The recipe page is above the map on a phone, so a hint that opened there went unseen.
+   Under the map the same four hints are tabs, and the newest one opens by itself. */
+.hintbox { display: none; }
+@media (max-width: 900px) {
+  #recipe > .hint { display: none; }
+  .hintbox { display: block; margin: 4px 0 12px; scroll-margin-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .htabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+  .htab { font: 700 11px/1.2 var(--body); letter-spacing: -.03em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 9px 1px 8px; border: 1px solid var(--rule); border-bottom: 0; border-radius: 5px 5px 0 0; background: rgba(220,205,176,.4); color: var(--ink-2); cursor: pointer; }
+  .htab.locked { font-weight: 400; color: var(--ink-3); }
+  .htab.on { background: var(--paper); color: var(--tomato); border-color: var(--tomato); position: relative; top: 1px; }
+  .hintbox .hpanel { border: 1px solid var(--tomato); border-radius: 0 0 5px 5px; padding: 10px 12px; min-height: 52px; }
+  .mapframe { height: 52vh; }
+  .hpanel .when { margin: 0; font-size: 14px; color: var(--ink-3); }
+}
+
+/* ==========================================================================
+   Share card, cookbook volumes, "I cooked this" (added 20 Nov 2026)
+   ========================================================================== */
+/* Share sheet: the card picture, then "Share image" (or "Save image") and "Copy text". */
+.sharecard h2 { margin-bottom: 14px; }
+.sharecard .cardimg { display: flex; align-items: center; justify-content: center; width: min(100%, 50vh); aspect-ratio: 4 / 5; margin: 0 auto; background: #2e231c; border-radius: 3px; box-shadow: 0 3px 12px rgba(60,40,20,.25); }
+.sharecard .cardimg img { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: 3px; }
+.sharecard .cardimg span { font-family: var(--display); font-style: italic; color: #cdb99a; }
+.sharecard .sheetbtns { justify-content: center; margin-top: 18px; }
+
+/* Cookbook volumes: one per month. The heading is a pencilled spine while the month is open;
+   once every dish of a finished month is cooked it is bound in dark cloth with gilt lettering
+   and a red "Complete" stamp. */
+.volume + .volume { margin-top: 34px; }
+.volhead { position: relative; display: flex; align-items: center; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 16px; padding: 9px 16px 9px 20px; border: 1.5px dashed var(--rule); border-left: 6px solid var(--olive); border-radius: 2px; }
+.volhead h3 { flex: 1 1 auto; font-family: var(--display); font-size: 22px; line-height: 1.2; color: var(--ink); }
+.volhead .volno { font-family: "IM Fell English SC", var(--display); letter-spacing: .04em; }
+.volprog { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--ink-2); }
+.volprog .track { width: 110px; height: 6px; background: var(--paper-2); border-radius: 3px; overflow: hidden; }
+.volprog .fill { display: block; height: 100%; background: var(--olive); }
+.volume.bound .volhead { border: 0; padding: 12px 168px 12px 22px; color: #e8d3a2; background: linear-gradient(90deg, rgba(0,0,0,.28), transparent 18px), repeating-linear-gradient(90deg, rgba(255,255,255,.025) 0 2px, transparent 2px 5px), var(--ink); box-shadow: inset 0 0 0 4px var(--ink), inset 0 0 0 5px rgba(207,154,43,.55); }
+.volume.bound .volhead h3 { color: #ecd9a8; }
+.volume.bound .volprog { color: #c9b58a; font-style: italic; }
+.volseal { position: absolute; right: 18px; top: 50%; padding: 3px 10px; border: 2.5px double #d9573c; border-radius: 4px; font-family: var(--display); font-size: 15px; letter-spacing: .14em; text-transform: uppercase; color: #e0654a; transform: translateY(-50%) rotate(-7deg); }
+@media (max-width: 900px) {
+  .volhead { padding: 8px 12px 8px 14px; }
+  .volhead h3 { font-size: 19px; }
+  .volume.bound .volhead { padding: 10px 14px 10px 16px; }
+  .volume.bound .volhead h3 { flex-basis: 100%; }
+  .volseal { top: auto; bottom: 10px; right: 12px; transform: rotate(-7deg); font-size: 13px; }
+}
+
+/* "I cooked this": a quiet tick box under the method in the cookbook's recipe reader, and a
+   round teal ink stamp on the recipe and on its cookbook card once ticked. */
+.methodsec { position: relative; }
+.cookedbtn { display: inline-flex; align-items: center; gap: 9px; margin: 10px 0 2px; padding: 2px 0; border: 0; background: none; font: 14px var(--body); color: var(--ink-2); }
+.cookedbtn .box { position: relative; width: 16px; height: 16px; border: 1.5px solid var(--ink-3); border-radius: 2px; background: #fffdf7; }
+.cookedbtn:hover { color: var(--ink); }
+.cookedbtn:hover .box { border-color: var(--ink-2); }
+.cookedbtn.on { color: var(--teal); }
+.cookedbtn.on .box { border-color: var(--teal); }
+.cookedbtn.on .box::after { content: ""; position: absolute; left: 4px; top: 0; width: 5px; height: 10px; border: solid var(--teal); border-width: 0 2px 2px 0; transform: rotate(40deg); }
+.cookstamp { position: absolute; top: -12px; right: -4px; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 80px; height: 80px; border-radius: 50%; border: 3px double var(--teal); color: var(--teal); font: 19px/1 "IM Fell English SC", var(--display); letter-spacing: .02em; transform: rotate(-12deg); opacity: .82; mix-blend-mode: multiply; pointer-events: none; animation: cookslam .45s cubic-bezier(.2, 1.4, .4, 1) both; }
+.methodsec:has(.cookstamp) .method li:nth-child(-n+2) { padding-right: 80px; }
+.cookstamp small { margin-top: 5px; font: 11px var(--body); letter-spacing: .08em; }
+@keyframes cookslam { 0% { transform: rotate(-12deg) scale(2.2); opacity: 0; } 100% { transform: rotate(-12deg) scale(1); opacity: .82; } }
+.card .pic { position: relative; display: block; }
+.cookmark { position: absolute; right: 8px; bottom: 8px; display: flex; align-items: center; justify-content: center; width: 58px; height: 58px; border-radius: 50%; border: 2.5px double #fffaf0; color: #fffaf0; background: rgba(63,116,115,.85); font: 14px/1 "IM Fell English SC", var(--display); letter-spacing: .02em; transform: rotate(-12deg); box-shadow: 0 1px 4px rgba(0,0,0,.3); }
+@media (max-width: 900px) {
+  .cookstamp { width: 70px; height: 70px; font-size: 16px; top: -10px; right: -4px; }
+  .methodsec:has(.cookstamp) .method li:nth-child(-n+2) { padding-right: 68px; }
+  .cookmark { width: 50px; height: 50px; font-size: 12.5px; right: 6px; bottom: 6px; }
+}
+/* Seven Stats tiles: "Dishes cooked" runs across the bottom, so it never sits alone. */
+.tile.cooked { grid-column: 1 / -1; }
