@@ -1,0 +1,62 @@
+# Uploads the Reddit version of Mapetite (devvit/) to the dish-origins app and installs it on the
+# test subreddit, whenever the game or the Reddit app changes on the devvit-port branch.
+#
+# Needs one repository secret, DEVVIT_AUTH_TOKEN: the contents of ~/.devvit/token from a computer
+# signed in (`npx devvit login`) as the account that owns the dish-origins app. That token can act
+# as that whole Reddit account, so remove the secret (and revoke "Devvit" under Reddit's
+# Settings > Safety & Privacy > Apps) when it is no longer needed.
+name: Upload to Reddit
+
+on:
+  push:
+    branches: [devvit-port]
+    paths:
+      - "devvit/**"
+      - "public/**"
+      - ".github/workflows/devvit-upload.yml"
+  workflow_dispatch:
+
+# One upload at a time; a newer push waits for the running one instead of racing it.
+concurrency:
+  group: devvit-upload
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: devvit
+    env:
+      DEVVIT_AUTH_TOKEN: ${{ secrets.DEVVIT_AUTH_TOKEN }}
+      SUBREDDIT: dish_origins_dev
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: devvit/package-lock.json
+
+      - name: Install
+        run: npm ci
+
+      - name: Build
+        run: node tools/build.mjs
+
+      - name: Check the Devvit login
+        run: |
+          if [ -z "$DEVVIT_AUTH_TOKEN" ]; then echo "::error::The DEVVIT_AUTH_TOKEN secret is not set."; exit 1; fi
+          npx devvit whoami
+
+      # Version numbers come from Reddit (the next patch version), so nothing is written back here.
+      - name: Upload a new version
+        run: npx devvit upload --just-do-it
+
+      - name: Install it on the test subreddit
+        run: npx devvit install "$SUBREDDIT" dish-origins@latest
