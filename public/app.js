@@ -382,7 +382,7 @@
   function feedbackHTML(d, res) {
     const o = d.origin, g = res.guesses[res.guesses.length - 1];
     if (!g) return HOST && HOST.reddit
-      ? `Drag your figure onto the map where you think this dish was born, nudge it into place, then press <strong>Drop pin</strong>. You have ${MAX_PINS} pins.`
+      ? `Tap the map to put ${HOST.avatar ? "your avatar" : "your pin"} where you think this dish was born, drag it to adjust, then press <strong>Drop pin</strong>. You have ${MAX_PINS} pins.`
       : `Tap the map to place a pin, drag it to adjust, then press <strong>Drop pin</strong>. You have ${MAX_PINS} pins.`;
     if (res.done && res.won && res.alt && d.alt) return `<span class="hand">Mapetite fulfilled!</span> You found <strong>${esc(d.alt.place)}, ${esc(d.alt.country)}</strong>, the disputed hometown. Most accounts credit <strong>${esc(o.place)}, ${esc(o.country)}</strong>.`;
     if (res.done && res.won) return `<span class="hand">Mapetite fulfilled!</span> This dish was born in <strong>${esc(o.place)}, ${esc(o.country)}</strong>.`;
@@ -414,7 +414,6 @@
     if (res.done && !sendResult(cur)) needCrowd(cur);
     $("#log").innerHTML = logHTML(cur, res);
     $("#dropBtn").hidden = res.done;
-    if ($("#figureTray")) $("#figureTray").hidden = res.done;
     $("#dropBtn").disabled = !draft;
     $("#mapTitle").textContent = res.done ? "The hometown" :res.guesses.some((g) => g.status === "country") ? "Now find the hometown" : "Where was this dish born?";
     map.getContainer().classList.toggle("done", res.done);
@@ -447,65 +446,45 @@
   window.__map = map; // exposed for debugging in the browser console
   if (window.ResizeObserver) new ResizeObserver(() => map.invalidateSize()).observe(map.getContainer());
 
-  // On Reddit the guess is a figure (the player's snoovatar, or the Mapetite pin if they have
-  // none) dragged from a tray beside the Drop pin button onto the map. Tapping the map still
-  // places it too, for keyboards, screen readers and anyone who finds dragging hard.
+  // On Reddit the guess is the player's snoovatar (or the Mapetite pin if they have none): tap
+  // the map to put it there, drag it to adjust, then Drop pin. Between guesses the avatar waits
+  // beside the latest pin, and it stays there once the game is over, so it never leaves the map.
   const FIGURE = !!(HOST && HOST.reddit);
+  const hasAvatar = () => FIGURE && !!HOST.avatar;
   const figureHTML = () => HOST && HOST.avatar
     ? `<img class="snoo" src="${esc(HOST.avatar)}" alt="" draggable="false">`
     : PIN_SVG;
+  let resting = null; // the avatar standing beside the latest pin
+  const REST_GAP = 26; // how far left of the pin's point the avatar's feet stand, in pixels
   // If the avatar image can't be loaded, every figure falls back to the Mapetite pin.
   document.addEventListener("error", (e) => {
     if (!e.target.matches || !e.target.matches("img.snoo") || !HOST.avatar) return;
     HOST.avatar = null;
     document.querySelectorAll("img.snoo").forEach((img) => { img.outerHTML = PIN_SVG; });
     if (draft) draft.setIcon(figureIcon());
+    if (resting) { resting.remove(); resting = null; }
   }, true);
-  const figureIcon = () => L.divIcon({ className: "", html: `<span class="figure onmap">${figureHTML()}</span>`, iconSize: [52, 72], iconAnchor: [26, 70] });
+  const figureIcon = () => L.divIcon({ className: "", html: `<span class="figure onmap">${figureHTML()}</span>`, iconSize: [40, 56], iconAnchor: [20, 55] });
+  const restIcon = () => L.divIcon({ className: "", html: `<span class="figure onmap rest">${figureHTML()}</span>`, iconSize: [40, 56], iconAnchor: [20 + REST_GAP, 55] });
   function placeDraft(latlng) {
     if (resOf(cur).done) return;
+    if (resting) { resting.remove(); resting = null; }
     if (draft) draft.setLatLng(latlng);
     else draft = L.marker(latlng, { icon: FIGURE ? figureIcon() : pinIcon("draft", "?"), draggable: true, zIndexOffset: 1000 }).addTo(map);
     $("#dropBtn").disabled = false;
-    if (FIGURE) $("#figureTray").classList.add("used");
     sfx.place();
   }
   map.on("click", (e) => placeDraft(e.latlng));
-
-  // Drag from the tray: a copy of the figure follows the finger or mouse, and lands where it
-  // is let go if that is over the map. Its feet mark the spot, like the pins' points.
-  if (FIGURE) {
-    const tray = document.createElement("button");
-    tray.className = "figure tray"; tray.id = "figureTray"; tray.type = "button";
-    tray.setAttribute("aria-label", "Your figure: drag it onto the map, or tap the map to place it");
-    tray.innerHTML = figureHTML();
-    $(".mapbar").prepend(tray);
-    let ghost = null;
-    const follow = (e) => { ghost.style.transform = `translate(${e.clientX - 26}px, ${e.clientY - 70}px)`; };
-    // Move and release are watched on the whole page (not pointer capture, which some touch
-    // browsers refuse), so the drag keeps going wherever the finger travels.
-    const move = (e) => { if (ghost) { e.preventDefault(); follow(e); } };
-    const end = (e) => {
-      removeEventListener("pointermove", move); removeEventListener("pointerup", end); removeEventListener("pointercancel", end);
-      if (!ghost) return;
-      ghost.remove(); ghost = null; tray.classList.remove("lifted");
-      if (e.type === "pointercancel") return;
-      const box = map.getContainer().getBoundingClientRect();
-      if (e.clientX >= box.left && e.clientX <= box.right && e.clientY >= box.top && e.clientY <= box.bottom) {
-        placeDraft(map.containerPointToLatLng([e.clientX - box.left, e.clientY - box.top]));
-      }
-    };
-    tray.addEventListener("pointerdown", (e) => {
-      if (resOf(cur).done || ghost) return;
-      e.preventDefault();
-      ghost = document.createElement("span");
-      ghost.className = "figure ghost"; ghost.innerHTML = figureHTML();
-      document.body.appendChild(ghost); follow(e);
-      tray.classList.add("lifted");
-      addEventListener("pointermove", move, { passive: false }); addEventListener("pointerup", end); addEventListener("pointercancel", end);
+  // Draws the avatar beside the latest pin; dragging it from there starts the next guess.
+  function restAvatar(res) {
+    if (resting) { resting.remove(); resting = null; }
+    const g = res.guesses[res.guesses.length - 1];
+    if (!hasAvatar() || !g || draft) return;
+    resting = L.marker([g.lat, g.lng], { icon: restIcon(), draggable: !res.done, interactive: !res.done, keyboard: false, zIndexOffset: 900 }).addTo(map);
+    resting.on("dragend", (e) => {
+      const p = map.latLngToContainerPoint(e.target.getLatLng()).subtract([REST_GAP, 0]);
+      placeDraft(map.containerPointToLatLng(p));
     });
-    // Enter or Space on the tray puts the figure in the middle of the map, ready to nudge.
-    tray.addEventListener("click", (e) => { if (e.detail === 0) placeDraft(map.getCenter()); });
   }
 
   // The journey so far: a dotted trail from each pin to the next, like a route on an old map.
@@ -523,7 +502,6 @@
 
   function clearDraft() {
     if (draft) { map.removeLayer(draft); draft = null; }
-    const tray = $("#figureTray"); if (tray) tray.classList.remove("used");
   }
 
   function drawGame(fit) {
@@ -553,6 +531,7 @@
       L.marker([g.lat, g.lng], { interactive: false, zIndexOffset: -200, icon: L.divIcon({ className: "", iconSize: [0, 0], html:
         `<span class="compass${spin}" style="--deg:${deg}deg">${ROSE_SVG}</span>` }) }).addTo(gl);
     }
+    if (FIGURE) restAvatar(res);
     if (res.done) {
       L.circle([o.lat, o.lng], { radius: winKm(o) * 1000, color: "#6d7b3c", weight: 1.5, fillOpacity: 0.12, interactive: false }).addTo(gl);
       L.marker([o.lat, o.lng], { icon: homeIcon, zIndexOffset: 500 }).addTo(gl).bindPopup(`<b>${esc(cur.name)}</b><br>${esc(o.place)}, ${esc(o.country)}`);
@@ -869,7 +848,7 @@
   const HOW = `<h2>How to play</h2>
     <ol class="how">
       <li>Each day the cookbook shows one mystery dish: a photo and a short description. The name is blanked out.</li>
-      <li>${HOST && HOST.reddit ? "Drag your figure onto the map" : "Tap the map to place a pin"} where you think the dish was born, then press <strong>Drop pin</strong>. You get ${MAX_PINS} pins.</li>
+      <li>${HOST && HOST.avatar ? "Tap the map to put your avatar" : "Tap the map to place a pin"} where you think the dish was born, then press <strong>Drop pin</strong>. You get ${MAX_PINS} pins.</li>
       <li>Every pin tells you roughly how far away the hometown is, and changes colour from cold to hot:
         <span class="key h1"></span>pale is far, <span class="key h3"></span>pink is closer, <span class="key h5"></span>deep red is very close. Each miss also inks in another part of the recipe.</li>
       <li>Pin the right country and its border is outlined, and a hint about the town itself inks in.</li>
