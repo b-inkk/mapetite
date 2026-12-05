@@ -834,7 +834,6 @@
       <li><strong>${phone() ? "Below that" : "Left page"}:</strong> a new recipe hint after every miss.</li>
       <li>Find the hometown to win the recipe.</li>
     </ol>
-    <p class="datanote">Votes and results are saved under a random id, never your name. <a href="privacy.html">Privacy</a></p>
     <div class="actions"><button class="btn primary" data-action="close">Start cooking</button></div>`;
 
   // Shown once to players who were here before votes and results started reaching the server,
