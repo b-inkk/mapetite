@@ -12,3 +12,28 @@
 /* The full view is already framed by Reddit, so trim the outer margins a little. */
 .desk { padding-top: 12px; }
 @media (max-width: 900px) { .desk { padding: 8px 8px 16px; } }
+
+/* The post window is short, so on narrow screens the play page is packed to fit in one view:
+   a small masthead, the dish photo as a thumbnail beside its description, Drop pin on the map
+   itself, and the distance line and recipe hints straight under the map. */
+@media (max-width: 900px) {
+  .desk { padding-top: 6px; }
+  .masthead { padding: 0 4px 6px; }
+  .masthead h1 { font-size: 21px; }
+  .masthead p { display: none; }
+  #view-play .page { padding: 10px 12px 12px; }
+  #view-play .kicker { font-size: 13px; }
+  #view-play .top { grid-template-columns: 116px minmax(0, 1fr); gap: 12px; margin: 8px 0 4px; }
+  #view-play .top .photo { padding: 4px 4px 5px; }
+  #view-play .top .photo::before, #view-play .top .photo::after { width: 34px; height: 11px; top: -5px; }
+  #view-play .top .title { font-size: 21px; }
+  #view-play .top .blurb { font-size: 13px; line-height: 1.35; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+  #view-play #recipe > .pcredit { position: static; margin: 6px 0 0; padding: 0; }
+  #view-play .maphead { margin-bottom: 6px; }
+  #view-play .maphead h2 { font-size: 18px; }
+  #view-play .mapframe { height: max(240px, min(100vh - 330px, 48vh)); min-height: 0; }
+  #view-play .mapbar { position: relative; z-index: 500; height: 58px; margin: -58px 0 0; padding: 0 10px; justify-content: flex-end; pointer-events: none; }
+  #view-play .mapbar .btn { pointer-events: auto; box-shadow: 0 2px 8px rgba(0,0,0,.3); }
+  #view-play .mapbar .btn:disabled { opacity: .8; }
+  #view-play .feedback { margin: 8px 0 6px; font-size: 15px; }
+}
