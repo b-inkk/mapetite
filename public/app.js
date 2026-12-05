@@ -287,19 +287,31 @@
     return `<p class="pcredit">Photo by ${esc(d.image.author)}${licHTML}</p>`;
   }
 
-  function recipeHTML(d, res, opts = {}) {
-    const idx = DISHES.indexOf(d);
+  const bullets = (arr) => `<ul>${arr.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+  // The four hints, in the order they open. The recipe page shows them under the photo; on
+  // phones the same four sit in tabs under the map instead (hintboxHTML).
+  function hintsOf(d, res) {
     const misses = res.guesses.filter((g) => g.status !== "win").length;
     const unlocked = res.done ? 4 : Math.min(misses, 4);
     const inCountry = res.guesses.some((g) => g.status === "country");
+    return [
+      { n: 1, head: "Ingredients", tab: "Ingredients", body: bullets([...d.common, ...d.distinctive]) },
+      { n: 2, head: "How it's eaten", tab: "Eaten", body: `<p>${esc(d.eaten)}</p>` },
+      { n: 3, head: "Cook's note", tab: "Cook's note", body: `<p>${esc(d.note)}</p>` },
+      { n: 4, head: "The hometown", tab: "Hometown", body: `<p>${esc(d.cityHint)}</p>`, when: "after miss 4, or the right country", open: unlocked >= 4 || inCountry },
+    ].map((h) => ({ when: `after miss ${h.n}`, open: unlocked >= h.n, ...h }));
+  }
+
+  function recipeHTML(d, res, opts = {}) {
+    const idx = DISHES.indexOf(d);
     const fresh = opts.fresh || [];
     const title = res.done ? d.name : mask(d.name);
     const kickRight = opts.read ? "" : idx === todayIdx ? `Today's dish · ${todayLabel}` : `Dish No. ${idx + 1} · ${dishDate(idx)}`;
-    const hint = (n, head, body, open = unlocked >= n, when = `after miss ${n}`) => {
+    const hint = ({ n, head, body, open, when }) => {
       if (open) return `<section class="hint${fresh.includes(n) ? " fresh" : ""}"><h3>${head}</h3>${body}</section>`;
       return `<section class="hint locked"><h3>${head}</h3><p class="when">${when}</p><div class="lines"></div></section>`;
     };
-    const list = (arr) => `<ul>${arr.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+    const list = bullets;
 
     let h = `<div class="kicker"><span>Dish No. ${idx + 1}</span><span>${kickRight}</span></div>`;
     let stamp = "";
@@ -313,10 +325,7 @@
       ${res.done && d.local ? `<p class="local">${esc(d.local)}</p>` : ""}<p class="course">${esc(d.course)}</p><p class="blurb">${esc(d.blurb)}</p></div></div>`;
 
     if (!res.done) {
-      h += hint(1, "Ingredients", list([...d.common, ...d.distinctive]));
-      h += hint(2, "How it's eaten", `<p>${esc(d.eaten)}</p>`);
-      h += hint(3, "Cook's note", `<p>${esc(d.note)}</p>`);
-      h += hint(4, "The hometown", `<p>${esc(d.cityHint)}</p>`, unlocked >= 4 || inCountry, "after miss 4, or the right country");
+      h += hintsOf(d, res).map(hint).join("");
       return h + photoCredit(d);
     }
 
@@ -384,6 +393,20 @@
     return `${where}. ${TIER_TEXT[g.tier]}, <strong>${dist}</strong>.${tail}`;
   }
 
+  // Phones: the hints as four tabs under the map, so a new one opens where the player is looking.
+  // The newest open hint shows unless the player has picked another tab since the last pin.
+  const phone = () => window.matchMedia && matchMedia("(max-width: 900px)").matches;
+  let hintTab = 0;
+  function hintboxHTML(d, res, fresh = []) {
+    if (res.done) return "";
+    const hs = hintsOf(d, res);
+    const newest = hs.filter((h) => h.open).map((h) => h.n).pop() || 1;
+    const sel = hs[(hintTab || newest) - 1];
+    const tabs = hs.map((h) => `<button class="htab${h === sel ? " on" : ""}${h.open ? "" : " locked"}" data-action="hinttab" data-n="${h.n}" aria-pressed="${h === sel}">${h.tab}</button>`).join("");
+    const body = sel.open ? sel.body : `<p class="when">Opens ${sel.when}.</p>`;
+    return `<div class="htabs" role="group" aria-label="Recipe hints">${tabs}</div><section class="hint hpanel${fresh.includes(sel.n) ? " fresh" : ""}">${body}</section>`;
+  }
+
   function logHTML(d, res) {
     return res.guesses.map((g, i) => {
       const txt = g.status === "win" ? (g.alt ? "found the disputed hometown" : "found the hometown")
@@ -397,6 +420,8 @@
   function renderPlay() {
     const res = resOf(cur);
     $("#recipe").innerHTML = recipeHTML(cur, res, { fresh: freshHint });
+    if (freshHint.length) hintTab = 0;
+    $("#hintbox").innerHTML = hintboxHTML(cur, res, freshHint);
     freshHint = [];
     $("#pins").innerHTML = Array.from({ length: MAX_PINS }, (_, i) => `<span class="${res.guesses[i] ? heat(res.guesses[i]) : ""}"></span>`).join("");
     $("#feedback").innerHTML = `<span class="fb">${feedbackHTML(cur, res)}</span>`;
@@ -538,6 +563,8 @@
     drawGame(true);
     justDropped = -1;
     renderPlay();
+    // On a phone, bring the distance and the new hint into view if they're below the screen.
+    if (!res.done && phone()) $("#hintbox").scrollIntoView({ block: "nearest", behavior: calm() ? "auto" : "smooth" });
   }
 
   // The big "Mapetite fulfilled!" moment, shown once over the map when the hometown is found.
@@ -568,7 +595,7 @@
   }
 
   function loadDish(idx) {
-    curIdx = idx; cur = DISHES[idx]; freshHint = [];
+    curIdx = idx; cur = DISHES[idx]; freshHint = []; hintTab = 0;
     clearDraft();
     const res = resOf(cur);
     if (res.done) { drawGame(false); map.setView([cur.origin.lat, cur.origin.lng], 6); }
@@ -800,17 +827,14 @@
     clearTimeout(toastTimer); toastTimer = setTimeout(() => (t.hidden = true), 2200);
   }
 
-  const HOW = `<h2>How to play</h2>
+  const howHTML = () => `<h2>How to play</h2>
     <ol class="how">
-      <li>Each day the cookbook shows one mystery dish: a photo and a short description. The name is blanked out.</li>
-      <li>Tap the map to place a pin where you think the dish was born, then press <strong>Drop pin</strong>. You get ${MAX_PINS} pins.</li>
-      <li>Every pin tells you roughly how far away the hometown is, and changes colour from cold to hot:
-        <span class="key h1"></span>pale is far, <span class="key h3"></span>pink is closer, <span class="key h5"></span>deep red is very close. Each miss also inks in another part of the recipe.</li>
-      <li>Pin the right country and its border is outlined, and a hint about the town itself inks in.</li>
-      <li>After every pin, a compass also shines a beam the rough way to the hometown: north, south-west and so on.</li>
-      <li><span class="key win"></span>Pin the hometown itself to win. The full recipe and its origin story are saved to your cookbook.</li>
+      <li>Tap the map where you think the dish was born, then press <strong>Drop pin</strong>. You get ${MAX_PINS} pins.</li>
+      <li><strong>Under the map:</strong> how far away you are, and which way to go. <span class="key h1"></span>Pale pins are far, <span class="key h5"></span>red pins are close.</li>
+      <li><strong>${phone() ? "Below that" : "Under the dish photo"}:</strong> a new recipe hint after every miss.</li>
+      <li>Find the hometown to win the recipe.</li>
     </ol>
-    <p class="datanote">Your Tasty or Bleh votes and how each dish went are counted under a random id, never your name or location, so everyone can see how a dish is doing. <a href="privacy.html">Privacy</a></p>
+    <p class="datanote">Votes and results are saved under a random id, never your name. <a href="privacy.html">Privacy</a></p>
     <div class="actions"><button class="btn primary" data-action="close">Start cooking</button></div>`;
 
   // Shown once to players who were here before votes and results started reaching the server,
@@ -842,7 +866,8 @@
     if (!el) return;
     const a = el.dataset.action;
     if (a === "drop") dropPin();
-    else if (a === "how") openSheet(HOW);
+    else if (a === "how") openSheet(howHTML());
+    else if (a === "hinttab") { hintTab = +el.dataset.n; $("#hintbox").innerHTML = hintboxHTML(cur, resOf(cur)); }
     else if (a === "close") closeSheet();
     else if (a === "goto") show(el.dataset.view);
     else if (a === "share") copy(shareText());
@@ -907,7 +932,7 @@
   /* ---------- Start ---------- */
   loadDish(todayIdx);
   show("play");
-  if (!state.prefs.seenHow) { openSheet(HOW); state.prefs.seenHow = true; state.prefs.seenData = true; save(); }
+  if (!state.prefs.seenHow) { openSheet(howHTML()); state.prefs.seenHow = true; state.prefs.seenData = true; save(); }
   else if (!state.prefs.seenData) { openSheet(DATA_NOTE); state.prefs.seenData = true; save(); }
   // Results finished while offline (or while the server was down) go out on the next visit.
   OUT.forEach((d) => { if (d !== cur) sendResult(d); });

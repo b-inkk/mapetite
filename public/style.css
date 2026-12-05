@@ -629,3 +629,19 @@ h1, h2, h3, .title, .btn, .tab, .big, .tile .v, .stamp, .card .nm, .origin .wher
   .fold .cards > .empty { grid-column: 1 / 4; }
   #view-stats .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+/* ---------- Phones: the hints sit under the map ----------
+   The recipe page is above the map on a phone, so a hint that opened there went unseen.
+   Under the map the same four hints are tabs, and the newest one opens by itself. */
+.hintbox { display: none; }
+@media (max-width: 900px) {
+  #recipe > .hint { display: none; }
+  .hintbox { display: block; margin: 4px 0 12px; scroll-margin-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .htabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+  .htab { font: 700 11px/1.2 var(--body); letter-spacing: -.03em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 9px 1px 8px; border: 1px solid var(--rule); border-bottom: 0; border-radius: 5px 5px 0 0; background: rgba(220,205,176,.4); color: var(--ink-2); cursor: pointer; }
+  .htab.locked { font-weight: 400; color: var(--ink-3); }
+  .htab.on { background: var(--paper); color: var(--tomato); border-color: var(--tomato); position: relative; top: 1px; }
+  .hintbox .hpanel { border: 1px solid var(--tomato); border-radius: 0 0 5px 5px; padding: 10px 12px; min-height: 52px; }
+  .mapframe { height: 52vh; }
+  .hpanel .when { margin: 0; font-size: 14px; color: var(--ink-3); }
+}
