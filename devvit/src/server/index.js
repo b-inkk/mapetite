@@ -115,15 +115,34 @@ async function getInit(res, user) {
   if (user) { try { state = JSON.parse((await redis.get(`state:${user}`)) || "null"); } catch { state = null; } }
   // The player's snoovatar, for the figure they drag onto the map. The client also gets it from
   // its own context; this is the fallback. Players without a custom snoovatar have none.
-  let avatar = null;
-  if (user) {
-    try {
-      avatar = context.snoovatar || null;
-      if (!avatar && context.username) avatar = (await reddit.getSnoovatarUrl(context.username)) || null;
-    } catch (e) { console.warn("avatar", e && e.message); }
-  }
-  console.log("init", { user: !!user, avatar });
+  const avatar = user ? await avatarOf(user) : null;
   send(res, 200, { day, postDish: postDish(), loggedIn: !!user, state, avatar });
+}
+
+// The player's snoovatar. Reddit doesn't always include it with a request, so try each way in
+// turn and remember the last one found (avatar:<userId>) for the times every way comes up empty.
+async function avatarOf(user) {
+  let url = null, from = "none";
+  const tries = [
+    ["context", async () => context.snoovatar],
+    ["user", async () => { const u = await reddit.getCurrentUser(); return u && u.getSnoovatarUrl(); }],
+    ["username", async () => { const name = context.username || (await reddit.getCurrentUsername()); return name && reddit.getSnoovatarUrl(name); }]
+  ];
+  for (const [name, get] of tries) {
+    try { url = (await get()) || null; } catch (e) { console.warn("avatar", name, e && e.message); }
+    if (url) { from = name; break; }
+  }
+  if (url) await redis.set(`avatar:${user}`, url);
+  else { url = (await redis.get(`avatar:${user}`)) || null; if (url) from = "saved"; }
+  console.log("avatar lookup", { from, found: !!url });
+  return url;
+}
+
+// The game reports here whether the avatar image could be shown, so it can be read in the logs.
+async function postLog(req, res) {
+  const b = await readBody(req);
+  if (b && b.event === "avatar") console.log("avatar in game", { source: String(b.source).slice(0, 20), loaded: b.loaded === true });
+  send(res, 200, { ok: true });
 }
 
 async function postState(req, res, user) {
@@ -228,6 +247,7 @@ async function onReq(req, res) {
     if (path.startsWith("/internal/")) return await internal(req, res, path);
     if (path === "/api/init" && req.method === "GET") return await getInit(res, user);
     if (path === "/api/splash" && req.method === "GET") return await getSplash(res, user);
+    if (path === "/api/log" && req.method === "POST") return await postLog(req, res);
     const stats = path.match(/^\/api\/dish\/([^/]+)\/stats$/);
     if (stats && req.method === "GET") return IDS.has(stats[1]) ? send(res, 200, await dishStats(stats[1])) : fail(res, 404, "unknown dish");
     const route = { "/api/state": postState, "/api/vote": postVote, "/api/result": postResult, "/api/comment": postComment }[path];

@@ -55,7 +55,10 @@ async function start() {
   // Shows in the playtest terminal: which avatar (if any) the figure will use, and whether it loads.
   const av = window.MAPETITE.avatar;
   console.log("[mapetite] avatar", { fromContext: (() => { try { return context.snoovatar || null; } catch { return "error"; } })(), fromServer: init.avatar || null, using: av || "pin" });
-  if (av) { const probe = new Image(); probe.onload = () => console.log("[mapetite] avatar loaded"); probe.onerror = () => console.warn("[mapetite] avatar blocked or missing:", av); probe.src = av; }
+  // Tell the server (it logs it) whether the image could be shown, to tell a missing avatar from a blocked one.
+  const report = (loaded) => fetch("/api/log", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ event: "avatar", source: av ? (av === init.avatar ? "server" : "context") : "none", loaded }) }).catch(() => {});
+  if (av) { const probe = new Image(); probe.onload = () => report(true); probe.onerror = () => report(false); probe.src = av; }
+  else report(false);
   for (const src of ["geo.js", "data.js", "dishes-local.js", "ownmap.js", "app.js"]) await loadScript(src);
   // A player whose progress was only on this device gets it saved to their account.
   if (init.loggedIn && !init.state) { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) { pending = s; pushState(); } } catch {} }
