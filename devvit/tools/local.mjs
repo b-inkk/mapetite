@@ -14,7 +14,7 @@ createServer(async (req, res) => {
   const path = new URL(req.url, "http://x").pathname;
   const json = (b) => { res.writeHead(200, { "content-type": "application/json" }); res.end(JSON.stringify(b)); };
   if (path === "/api/init") return json({ day, postDish: null, loggedIn: false, state: null });
-  if (path === "/api/splash") return json({ no: day + 1, today: true, date: "today", id: "x", course: "Pastry · Baked", photo: "dishes/pastel-de-nata.jpg", credit: "Photo by someone", plays: 12, mine: null });
+  if (path === "/api/splash") return json({ no: day + 1, today: true, date: "today", id: "x", course: "Pastry · Baked", photo: "dishes/pastel-de-nata.jpg", credit: "Photo by someone", plays: 12, solved: 9, faces: [], mine: null });
   if (path.startsWith("/api/")) { res.writeHead(401); return res.end("{}"); }
   try {
     const file = normalize(join(root, path === "/" ? "game.html" : path));

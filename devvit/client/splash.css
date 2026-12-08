@@ -28,6 +28,12 @@ body {
 h1 { margin: 6px 0 0; font-family: var(--display); font-size: 28px; line-height: 1.1; }
 .course { margin: 0; color: var(--ink-2); font-size: 14px; }
 .status { margin: auto 0 0; font-size: 14px; min-height: 1.4em; }
+/* Who found it: the last few solvers' snoovatars, overlapping, and how many found it. */
+.solvers { display: flex; align-items: center; gap: 10px; margin: 14px 0 0; font-size: 14px; color: var(--ink-2); }
+.solvers[hidden] { display: none; }
+.faces { display: flex; flex: none; padding-left: 8px; }
+.faces:empty { display: none; }
+.faces img { width: 34px; height: 34px; margin-left: -10px; border-radius: 50%; border: 2px solid var(--paper); background: #e9dcc0; object-fit: cover; object-position: 50% 12%; }
 .btn {
   margin-top: 6px; align-self: flex-start; font-family: var(--display); font-weight: 600; font-size: 19px;
   padding: 9px 28px; border-radius: 999px; border: 0; background: var(--tomato); color: #fff8ea; cursor: pointer;
@@ -43,4 +49,6 @@ h1 { margin: 6px 0 0; font-family: var(--display); font-size: 28px; line-height:
   h1 { font-size: 23px; }
   .kicker { font-size: 14px; }
   .how { display: none; }
+  .solvers { margin-top: 6px; font-size: 13px; }
+  .faces img { width: 28px; height: 28px; }
 }

@@ -13,8 +13,17 @@ fetch("/api/splash").then((r) => (r.ok ? r.json() : null)).then((s) => {
   $("#credit").textContent = s.credit || "";
   $("#kicker").textContent = `Dish No. ${s.no} · ${s.date}`;
   $("#course").textContent = s.course;
+  // How many found the hometown, with the snoovatars of the last few who did.
+  const solved = s.solved || 0, faces = (s.faces || []).slice(0, 5);
+  if (solved || s.plays) {
+    $("#faces").innerHTML = faces.map((a) => `<img src="${encodeURI(a)}" alt="" onerror="this.remove()">`).join("");
+    $("#solvedLine").textContent = solved
+      ? `${fmt(solved)} ${solved === 1 ? "cook has" : "cooks have"} found its hometown`
+      : `${fmt(s.plays)} ${s.plays === 1 ? "cook has" : "cooks have"} tried, nobody's found it yet`;
+    $("#solvers").hidden = false;
+  }
   const m = s.mine;
-  let line = s.plays ? `${fmt(s.plays)} cook${s.plays === 1 ? "" : "s"} have played this dish` : "Be the first to find its hometown";
+  let line = "";
   if (m && m.done) line = m.won ? `You found it in ${m.pins} pin${m.pins === 1 ? "" : "s"}` : "Still hungry: you were out of pins";
   else if (m && m.pins) line = `${m.pins} of 5 pins used · carry on`;
   if (m && m.streak > 1) line += ` · 🔥 ${m.streak}-day streak`;

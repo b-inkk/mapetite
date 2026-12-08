@@ -101,10 +101,23 @@ async function postResult(req, res, user) {
     if (solved) {
       await redis.hIncrBy(`dish:${dish}`, "solved", 1);
       await redis.hIncrBy(`dish:${dish}`, "won" + pins.length, 1);
+      await addSolver(dish, user).catch((e) => console.warn("solver", e && e.message));
     }
     for (let i = 0; i < pins.length; i++) await redis.hIncrBy(`pins:${dish}`, `${i + 1}|${pins[i].cc}|${Math.floor(pins[i].km / 100) * 100}`, 1);
   }
   send(res, 200, await dishStats(dish));
+}
+
+// solvers:<dish>  the snoovatars of the last few players who found the hometown, newest first,
+// for the row of faces on the feed card. Only the picture is kept, never the name.
+const SOLVER_FACES = 6;
+async function addSolver(dish, user) {
+  const url = await avatarOf(user);
+  if (!url) return;
+  let list = [];
+  try { list = JSON.parse((await redis.get(`solvers:${dish}`)) || "[]"); } catch { list = []; }
+  list = [{ u: user, a: url }, ...list.filter((x) => x.u !== user)].slice(0, SOLVER_FACES);
+  await redis.set(`solvers:${dish}`, JSON.stringify(list));
 }
 
 /* ---------- The player's own progress ---------- */
@@ -183,7 +196,10 @@ async function getSplash(res, user) {
     } catch { /* show the card without the player's line */ }
   }
   const plays = +((await redis.hGet(`dish:${d.id}`, "plays")) || 0);
-  send(res, 200, { no: idx + 1, today: idx === today, date: dateOfDay(idx), id: d.id, course: d.course, photo: `dishes/${d.id}.jpg`, credit: d.credit, plays, mine });
+  const solved = +((await redis.hGet(`dish:${d.id}`, "solved")) || 0);
+  let faces = [];
+  try { faces = JSON.parse((await redis.get(`solvers:${d.id}`)) || "[]").map((x) => x.a); } catch { faces = []; }
+  send(res, 200, { no: idx + 1, today: idx === today, date: dateOfDay(idx), id: d.id, course: d.course, photo: `dishes/${d.id}.jpg`, credit: d.credit, plays, solved, faces, mine });
 }
 
 /* ---------- Comment your result ---------- */
