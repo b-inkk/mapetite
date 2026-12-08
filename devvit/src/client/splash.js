@@ -10,7 +10,6 @@ $("#play").addEventListener("click", (e) => requestExpandedMode(e, "game"));
 fetch("/api/splash").then((r) => (r.ok ? r.json() : null)).then((s) => {
   if (!s) return;
   $("#photo").src = s.photo;
-  $("#credit").textContent = s.credit || "";
   $("#kicker").textContent = `Dish No. ${s.no} · ${s.date}`;
   $("#course").textContent = s.course;
   // How many found the hometown, with the snoovatars of the last few who did.

@@ -199,7 +199,7 @@ async function getSplash(res, user) {
   const solved = +((await redis.hGet(`dish:${d.id}`, "solved")) || 0);
   let faces = [];
   try { faces = JSON.parse((await redis.get(`solvers:${d.id}`)) || "[]").map((x) => x.a); } catch { faces = []; }
-  send(res, 200, { no: idx + 1, today: idx === today, date: dateOfDay(idx), id: d.id, course: d.course, photo: `dishes/${d.id}.jpg`, credit: d.credit, plays, solved, faces, mine });
+  send(res, 200, { no: idx + 1, today: idx === today, date: dateOfDay(idx), id: d.id, course: d.course, photo: `dishes/${d.id}.jpg`, plays, solved, faces, mine });
 }
 
 /* ---------- Comment your result ---------- */
