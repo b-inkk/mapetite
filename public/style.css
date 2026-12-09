@@ -701,3 +701,42 @@ h1, h2, h3, .title, .btn, .tab, .big, .tile .v, .stamp, .card .nm, .origin .wher
 }
 /* Seven Stats tiles: "Dishes cooked" runs across the bottom, so it never sits alone. */
 .tile.cooked { grid-column: 1 / -1; }
+
+/* ==========================================================================
+   Phones: the play page fits on one screen (from the Reddit version, 8 Dec 2026)
+   ========================================================================== */
+/* The dish photo as a thumbnail beside its description, Drop pin on the map itself, and the
+   distance line, the buttons and the recipe hints straight under the map. */
+@media (max-width: 900px) {
+  #view-play .page { padding: 10px 12px 12px; }
+  #view-play .kicker { font-size: 13px; }
+  #view-play .top { grid-template-columns: clamp(150px, 27%, 230px) minmax(0, 1fr); gap: 14px; margin: 8px 0 4px; }
+  #view-play .top .photo { padding: 4px 4px 5px; }
+  #view-play .top .photo::before, #view-play .top .photo::after { width: 34px; height: 11px; top: -5px; }
+  #view-play .top .title { font-size: 21px; }
+  #view-play .top .blurb { font-size: 13px; line-height: 1.35; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+  #view-play #recipe > .pcredit { position: static; margin: 6px 0 0; padding: 0; }
+  #view-play .maphead { margin-bottom: 6px; }
+  #view-play .maphead h2 { font-size: 18px; }
+  #view-play .mapframe { height: max(220px, min(100vh - 360px, 48vh)); min-height: 0; }
+  #view-play .mapbar { position: relative; z-index: 500; height: 58px; margin: -58px 0 0; padding: 0 10px; justify-content: flex-end; pointer-events: none; }
+  #view-play .mapbar .btn { pointer-events: auto; box-shadow: 0 2px 8px rgba(0,0,0,.3); }
+  #view-play .mapbar .btn:disabled { opacity: .8; }
+  #view-play .feedback { margin: 8px 0 6px; font-size: 15px; }
+  /* Finished: Favourite, Share result and Play another sit under the result, not up top. */
+  #view-play #recipe .actions { display: none; }
+  #view-play .mapactions:not([hidden]) { display: flex; flex-wrap: nowrap; gap: 8px; margin: 10px 0 12px; }
+  #view-play .mapactions .btn { flex: 1 1 0; min-width: 0; font-size: 15px; padding: 6px 4px; white-space: nowrap; }
+}
+.mapactions { display: none; }
+
+/* The dish photo opens large when tapped. */
+#recipe .photo { cursor: zoom-in; }
+.photo .zoom {
+  position: absolute; left: 12px; bottom: 13px; width: 26px; height: 26px; border-radius: 50%;
+  background: rgba(46,35,28,.72) center / 15px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff8ea' stroke-width='2.6' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='6.5'/%3E%3Cpath d='M15 15l5.5 5.5M10 7v6M7 10h6'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+@media (max-width: 900px) { #view-play .photo .zoom { left: 8px; bottom: 9px; width: 22px; height: 22px; background-size: 13px; } }
+.bigphoto { margin: 26px 0 10px; } /* starts below the close button */
+.bigphoto img { display: block; width: 100%; max-height: calc(100vh - 150px); object-fit: contain; background: #2e231c; border-radius: 3px; }

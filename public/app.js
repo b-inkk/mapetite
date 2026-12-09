@@ -404,10 +404,10 @@
   // The newest open hint shows unless the player has picked another tab since the last pin.
   const phone = () => window.matchMedia && matchMedia("(max-width: 900px)").matches;
   let hintTab = 0;
+  // Once the dish is found the hints stay under the map, all four open, starting on Ingredients.
   function hintboxHTML(d, res, fresh = []) {
-    if (res.done) return "";
     const hs = hintsOf(d, res);
-    const newest = hs.filter((h) => h.open).map((h) => h.n).pop() || 1;
+    const newest = res.done ? 1 : hs.filter((h) => h.open).map((h) => h.n).pop() || 1;
     const sel = hs[(hintTab || newest) - 1];
     const tabs = hs.map((h) => `<button class="htab${h === sel ? " on" : ""}${h.open ? "" : " locked"}" data-action="hinttab" data-n="${h.n}" aria-pressed="${h === sel}">${h.tab}</button>`).join("");
     const body = sel.open ? sel.body : `<p class="when">Opens ${sel.when}.</p>`;
@@ -429,16 +429,40 @@
     $("#recipe").innerHTML = recipeHTML(cur, res, { fresh: freshHint });
     if (freshHint.length) hintTab = 0;
     $("#hintbox").innerHTML = hintboxHTML(cur, res, freshHint);
+    $("#hintbox").classList.toggle("done", res.done);
     freshHint = [];
     $("#pins").innerHTML = Array.from({ length: MAX_PINS }, (_, i) => `<span class="${res.guesses[i] ? heat(res.guesses[i]) : ""}"></span>`).join("");
     $("#feedback").innerHTML = `<span class="fb">${feedbackHTML(cur, res)}</span>`;
     if (res.done && !sendResult(cur)) needCrowd(cur);
     $("#log").innerHTML = logHTML(cur, res);
+    mapActions(res);
+    zoomBadge();
     $("#dropBtn").hidden = res.done;
     $("#dropBtn").disabled = !draft;
     $("#mapTitle").textContent = res.done ? "The hometown" :res.guesses.some((g) => g.status === "country") ? "Now find the hometown" : "Where was this dish born?";
     map.getContainer().classList.toggle("done", res.done);
   }
+
+  // The finished game's buttons are repeated under the map, so on a phone they sit right under
+  // the result (style.css shows them only on narrow screens).
+  function mapActions(res) {
+    let box = $("#mapActions");
+    if (!box) { box = document.createElement("div"); box.id = "mapActions"; box.className = "actions mapactions"; $("#feedback").after(box); }
+    box.hidden = !res.done;
+    box.innerHTML = res.done ? doneActions(cur) : "";
+  }
+
+  // Tapping the dish photo opens it large; a small magnifier on the photo says it can be tapped.
+  function zoomBadge() {
+    const ph = $("#recipe .photo");
+    if (ph && !ph.querySelector(".zoom")) ph.insertAdjacentHTML("beforeend", '<span class="zoom" aria-hidden="true"></span>');
+  }
+  document.addEventListener("click", (e) => {
+    const ph = e.target.closest("#recipe .photo");
+    if (!ph) return;
+    const img = ph.querySelector("img");
+    openSheet(`<div class="bigphoto"><img src="${esc(img.getAttribute("src"))}" alt="${esc(img.alt)}"></div>${photoCredit(cur)}`);
+  });
 
   /* ---------- Map ---------- */
   // The map is drawn by ownmap.js from open data (Natural Earth shapes, GeoNames towns):
@@ -1062,7 +1086,7 @@
       const reader = $("#sheetBody .reader");
       if (reader) { const d = DISHES[+reader.dataset.idx]; reader.innerHTML = recipeHTML(d, resOf(d), { read: true }); renderCookbook(); }
       // Only the buttons change, so a recipe the player has unfolded stays open.
-      if (cur.id === id && resOf(cur).done) { const a = $("#recipe .actions"); if (a) a.innerHTML = doneActions(cur); }
+      if (cur.id === id && resOf(cur).done) { const a = $("#recipe .actions"); if (a) a.innerHTML = doneActions(cur); mapActions(resOf(cur)); }
     }
     // Reset asks on the page itself (the browser's own confirm box is blocked in some browsers),
     // then puts everything back as a first visit, with the options back to on.
