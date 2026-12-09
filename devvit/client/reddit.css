@@ -1,6 +1,9 @@
 /* Small changes to the website's look when it runs inside a Reddit post. */
 /* The player id and its copy button belong to the website; on Reddit progress follows the account. */
 .pidopt { display: none !important; }
+/* Progress lives in the player's Reddit account, and a reset would clear their streak and
+   flair too, so the Reddit version has no Reset progress. */
+.opt.danger { display: none !important; }
 /* The player's figure on the map: their snoovatar, or the Mapetite pin. */
 .figure { display: inline-block; width: 40px; height: 56px; }
 .figure img, .figure svg { width: 100%; height: 100%; object-fit: contain; object-position: bottom; display: block; pointer-events: none; }
@@ -11,7 +14,8 @@
 
 /* The full view is already framed by Reddit, so trim the outer margins a little. */
 .desk { padding-top: 12px; }
-@media (max-width: 900px) { .desk { padding: 8px 8px 16px; } }
+/* On narrow screens the tabs are a bar along the bottom: leave room for it under the page. */
+@media (max-width: 900px) { .desk { padding: 8px 8px calc(80px + env(safe-area-inset-bottom)); } }
 
 /* The post window is short, so on narrow screens the play page is packed to fit in one view:
    a small masthead, the dish photo as a thumbnail beside its description, Drop pin on the map
@@ -36,4 +40,9 @@
   #view-play .mapbar .btn { pointer-events: auto; box-shadow: 0 2px 8px rgba(0,0,0,.3); }
   #view-play .mapbar .btn:disabled { opacity: .8; }
   #view-play .feedback { margin: 8px 0 6px; font-size: 15px; }
+  /* Finished: Favourite, Comment result and Play another sit under the result, not up top. */
+  #view-play #recipe .actions { display: none; }
+  #view-play .mapactions:not([hidden]) { display: flex; flex-wrap: nowrap; gap: 8px; margin: 10px 0 12px; }
+  #view-play .mapactions .btn { flex: 1 1 0; min-width: 0; font-size: 15px; padding: 6px 4px; white-space: nowrap; }
 }
+.mapactions { display: none; }

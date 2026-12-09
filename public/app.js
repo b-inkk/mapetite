@@ -445,10 +445,20 @@
     $("#feedback").innerHTML = `<span class="fb">${feedbackHTML(cur, res)}</span>`;
     if (res.done && !sendResult(cur)) needCrowd(cur);
     $("#log").innerHTML = logHTML(cur, res);
+    if (HOST && HOST.reddit) mapActions(res);
     $("#dropBtn").hidden = res.done;
     $("#dropBtn").disabled = !draft;
     $("#mapTitle").textContent = res.done ? "The hometown" :res.guesses.some((g) => g.status === "country") ? "Now find the hometown" : "Where was this dish born?";
     map.getContainer().classList.toggle("done", res.done);
+  }
+
+  // On Reddit the finished game's buttons are repeated under the map, so on a phone or in the
+  // small post window they sit right under the result (reddit.css shows them only there).
+  function mapActions(res) {
+    let box = $("#mapActions");
+    if (!box) { box = document.createElement("div"); box.id = "mapActions"; box.className = "actions mapactions"; $("#feedback").after(box); }
+    box.hidden = !res.done;
+    box.innerHTML = res.done ? doneActions(cur) : "";
   }
 
   /* ---------- Map ---------- */
@@ -1107,7 +1117,7 @@
       const reader = $("#sheetBody .reader");
       if (reader) { const d = DISHES[+reader.dataset.idx]; reader.innerHTML = recipeHTML(d, resOf(d), { read: true }); renderCookbook(); }
       // Only the buttons change, so a recipe the player has unfolded stays open.
-      if (cur.id === id && resOf(cur).done) { const a = $("#recipe .actions"); if (a) a.innerHTML = doneActions(cur); }
+      if (cur.id === id && resOf(cur).done) { const a = $("#recipe .actions"); if (a) a.innerHTML = doneActions(cur); if (HOST && HOST.reddit) mapActions(resOf(cur)); }
     }
     // Reset asks on the page itself (the browser's own confirm box is blocked in some browsers),
     // then puts everything back as a first visit, with the options back to on.
