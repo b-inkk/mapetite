@@ -447,7 +447,7 @@
     $("#feedback").innerHTML = `<span class="fb">${feedbackHTML(cur, res)}</span>`;
     if (res.done && !sendResult(cur)) needCrowd(cur);
     $("#log").innerHTML = logHTML(cur, res);
-    if (HOST && HOST.reddit) mapActions(res);
+    if (HOST && HOST.reddit) { mapActions(res); zoomBadge(); }
     $("#dropBtn").hidden = res.done;
     $("#dropBtn").disabled = !draft;
     $("#mapTitle").textContent = res.done ? "The hometown" :res.guesses.some((g) => g.status === "country") ? "Now find the hometown" : "Where was this dish born?";
@@ -462,6 +462,19 @@
     box.hidden = !res.done;
     box.innerHTML = res.done ? doneActions(cur) : "";
   }
+
+  // On Reddit the photo can be small (the post window, phones), so tapping it opens it large.
+  // A small magnifier on the photo says it can be tapped.
+  function zoomBadge() {
+    const ph = $("#recipe .photo");
+    if (ph && !ph.querySelector(".zoom")) ph.insertAdjacentHTML("beforeend", '<span class="zoom" aria-hidden="true"></span>');
+  }
+  if (HOST && HOST.reddit) document.addEventListener("click", (e) => {
+    const ph = e.target.closest("#recipe .photo");
+    if (!ph) return;
+    const img = ph.querySelector("img");
+    openSheet(`<div class="bigphoto"><img src="${esc(img.getAttribute("src"))}" alt="${esc(img.alt)}"></div>${photoCredit(cur)}`);
+  });
 
   /* ---------- Map ---------- */
   // The map is drawn by ownmap.js from open data (Natural Earth shapes, GeoNames towns):

@@ -27,7 +27,7 @@
   .masthead p { display: none; }
   #view-play .page { padding: 10px 12px 12px; }
   #view-play .kicker { font-size: 13px; }
-  #view-play .top { grid-template-columns: 116px minmax(0, 1fr); gap: 12px; margin: 8px 0 4px; }
+  #view-play .top { grid-template-columns: clamp(150px, 27%, 230px) minmax(0, 1fr); gap: 14px; margin: 8px 0 4px; }
   #view-play .top .photo { padding: 4px 4px 5px; }
   #view-play .top .photo::before, #view-play .top .photo::after { width: 34px; height: 11px; top: -5px; }
   #view-play .top .title { font-size: 21px; }
@@ -35,7 +35,7 @@
   #view-play #recipe > .pcredit { position: static; margin: 6px 0 0; padding: 0; }
   #view-play .maphead { margin-bottom: 6px; }
   #view-play .maphead h2 { font-size: 18px; }
-  #view-play .mapframe { height: max(240px, min(100vh - 330px, 48vh)); min-height: 0; }
+  #view-play .mapframe { height: max(220px, min(100vh - 360px, 48vh)); min-height: 0; }
   #view-play .mapbar { position: relative; z-index: 500; height: 58px; margin: -58px 0 0; padding: 0 10px; justify-content: flex-end; pointer-events: none; }
   #view-play .mapbar .btn { pointer-events: auto; box-shadow: 0 2px 8px rgba(0,0,0,.3); }
   #view-play .mapbar .btn:disabled { opacity: .8; }
@@ -56,3 +56,14 @@
   .hintbox.done .htab.on { background: var(--paper); color: var(--tomato); border-color: var(--tomato); position: relative; top: 1px; }
   .hintbox.done .hpanel { margin: 0; border: 1px solid var(--tomato); border-radius: 0 0 5px 5px; padding: 10px 12px; font-size: 14px; }
 }
+
+/* The dish photo opens large when tapped (on every screen size). */
+#recipe .photo { cursor: zoom-in; }
+.photo .zoom {
+  position: absolute; left: 12px; bottom: 13px; width: 26px; height: 26px; border-radius: 50%;
+  background: rgba(46,35,28,.72) center / 15px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff8ea' stroke-width='2.6' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='6.5'/%3E%3Cpath d='M15 15l5.5 5.5M10 7v6M7 10h6'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+@media (max-width: 900px) { #view-play .photo .zoom { left: 8px; bottom: 9px; width: 22px; height: 22px; background-size: 13px; } }
+.bigphoto { margin: 4px 0 10px; }
+.bigphoto img { display: block; width: 100%; max-height: calc(100vh - 150px); object-fit: contain; background: #2e231c; border-radius: 3px; }
