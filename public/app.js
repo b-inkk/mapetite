@@ -1035,7 +1035,15 @@
     const el = e.target.closest("[data-action]");
     if (!el) return;
     const a = el.dataset.action;
-    if (a === "drop") dropPin();
+    if (a === "home") {
+      // The logo and name go back to today's dish, from any tab or an older dish.
+      e.preventDefault();
+      if (!$("#overlay").hidden) closeSheet();
+      if (curIdx !== todayIdx) loadDish(todayIdx);
+      show("play");
+      window.scrollTo(0, 0);
+    }
+    else if (a === "drop") dropPin();
     else if (a === "how") openSheet(howHTML());
     else if (a === "hinttab") { hintTab = +el.dataset.n; $("#hintbox").innerHTML = hintboxHTML(cur, resOf(cur)); }
     else if (a === "close") closeSheet();
