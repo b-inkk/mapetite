@@ -416,9 +416,10 @@
   const phone = () => window.matchMedia && matchMedia("(max-width: 900px)").matches;
   let hintTab = 0;
   function hintboxHTML(d, res, fresh = []) {
-    if (res.done) return "";
+    // On Reddit the hints stay under the map once the dish is found, all four open.
+    if (res.done && !(HOST && HOST.reddit)) return "";
     const hs = hintsOf(d, res);
-    const newest = hs.filter((h) => h.open).map((h) => h.n).pop() || 1;
+    const newest = res.done ? 1 : hs.filter((h) => h.open).map((h) => h.n).pop() || 1;
     const sel = hs[(hintTab || newest) - 1];
     const tabs = hs.map((h) => `<button class="htab${h === sel ? " on" : ""}${h.open ? "" : " locked"}" data-action="hinttab" data-n="${h.n}" aria-pressed="${h === sel}">${h.tab}</button>`).join("");
     const body = sel.open ? sel.body : `<p class="when">Opens ${sel.when}.</p>`;
@@ -440,6 +441,7 @@
     $("#recipe").innerHTML = recipeHTML(cur, res, { fresh: freshHint });
     if (freshHint.length) hintTab = 0;
     $("#hintbox").innerHTML = hintboxHTML(cur, res, freshHint);
+    $("#hintbox").classList.toggle("done", res.done);
     freshHint = [];
     $("#pins").innerHTML = Array.from({ length: MAX_PINS }, (_, i) => `<span class="${res.guesses[i] ? heat(res.guesses[i]) : ""}"></span>`).join("");
     $("#feedback").innerHTML = `<span class="fb">${feedbackHTML(cur, res)}</span>`;

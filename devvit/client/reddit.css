@@ -46,3 +46,13 @@
   #view-play .mapactions .btn { flex: 1 1 0; min-width: 0; font-size: 15px; padding: 6px 4px; white-space: nowrap; }
 }
 .mapactions { display: none; }
+
+/* Once the dish is found the hint tabs stay under the map. Narrow screens already style them
+   (public/style.css); on wide screens they show only then, under the result. */
+@media (min-width: 901px) {
+  .hintbox.done { display: block; flex: none; margin: 4px 0 12px; }
+  .hintbox.done .htabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+  .hintbox.done .htab { font: 700 12px/1.2 var(--body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 8px 2px 7px; border: 1px solid var(--rule); border-bottom: 0; border-radius: 5px 5px 0 0; background: rgba(220,205,176,.4); color: var(--ink-2); cursor: pointer; }
+  .hintbox.done .htab.on { background: var(--paper); color: var(--tomato); border-color: var(--tomato); position: relative; top: 1px; }
+  .hintbox.done .hpanel { margin: 0; border: 1px solid var(--tomato); border-radius: 0 0 5px 5px; padding: 10px 12px; font-size: 14px; }
+}
