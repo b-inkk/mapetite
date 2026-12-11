@@ -1052,6 +1052,14 @@
     else if (a === "share-img") shareImage(el.dataset.mode);
     else if (a === "share-text") copy(shareText());
     else if (a === "filter") { cookFilter = el.dataset.filter; renderCookbook(); }
+    else if (a === "random") {
+      // Any dish so far that isn't finished, today's included, so there's no scrolling the book.
+      const left = OUT.map((d, i) => i).filter((i) => !resOf(DISHES[i]).done && i !== curIdx);
+      if (!left.length) { toast(resOf(cur).done ? "Every dish so far is cooked. Come back tomorrow." : "This is the only dish left to cook."); return; }
+      loadDish(left[Math.floor(Math.random() * left.length)]);
+      show("play");
+      window.scrollTo(0, 0);
+    }
     else if (a === "play") { if (!$("#overlay").hidden) closeSheet(); loadDish(+el.dataset.idx); show("play"); }
     else if (a === "read") { const d = DISHES[+el.dataset.idx]; openSheet(`<div class="reader" data-idx="${el.dataset.idx}">${recipeHTML(d, resOf(d), { read: true })}</div>`); if (resOf(d).done && !sendResult(d)) needCrowd(d); }
     else if (a === "taste") {
