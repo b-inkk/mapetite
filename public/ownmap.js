@@ -108,6 +108,9 @@
   function loadNames() {
     return loading || (loading = Promise.all([json("map/labels.json"), json("map/places-core.json")]).then(([l, c]) => {
       l.cellSet = new Set(l.cells); LABELS = l; CORE = c;
+      // Each town's rank within its own country (CORE is sorted biggest first).
+      const seen = {};
+      for (const p of CORE) p[6] = seen[p[5]] = (seen[p[5]] || 0) + 1;
     }));
   }
   // Every name on the map is lettered in the one typeface; countries, regions and water are
@@ -120,6 +123,9 @@
   // Small towns wait until you are zoomed well in.
   const MINPOP = [Infinity, Infinity, Infinity, 3e6, 1e6, 4e5, 15e4, 6e4, 2.5e4, 1e4, 3000, 0];
   const CAPITAL = 3;
+  // Every country also gets its own biggest towns named, however small they are worldwide, so a
+  // country isn't just its capital: this many at the zoom where its towns first appear, then more.
+  const COUNTRY_TOP = [5, 8, 12];
   const ROOM = 4; // clear space kept around every town name, so they don't crowd together
   const DISTRICT_ZOOM = 10; // districts of a city are named once you are this far in
   const HALO = "rgba(252,247,236,.9)";
@@ -228,9 +234,15 @@
 
       // 2. Towns and cities, largest first. A country's towns stay hidden on the zoomed-out map
       // until you zoom in far enough that the country roughly fills the view.
-      const min = MINPOP[Math.min(z, MINPOP.length - 1)], towns = [], focus = LABELS.focus || {};
+      const min = MINPOP[Math.min(z, MINPOP.length - 1)], towns = [], focus = LABELS.focus || {}, top = new Set();
       const eff = (p) => p[3] * (p[4] === 1 ? CAPITAL : 1);
-      for (const p of CORE) { if (p[3] * CAPITAL < min) break; if (eff(p) >= min && z >= (focus[p[5]] || 5)) towns.push(p); }
+      for (const p of CORE) {
+        const f = focus[p[5]] || 5;
+        if (z < f) continue;
+        const own = p[6] <= COUNTRY_TOP[Math.min(z - f, COUNTRY_TOP.length - 1)];
+        if (own) top.add(p);
+        if (own || eff(p) >= min) towns.push(p);
+      }
       const districts = [];
       if (z >= 8) {
         const west = ((ox - 40) / world) * 360 - 180, east = ((ox + W + 40) / world) * 360 - 180;
@@ -271,7 +283,9 @@
           return;
         }
       };
-      const thr = Math.max(min, 2500), major = towns.filter((p) => eff(p) >= thr * 5), minor = towns.filter((p) => eff(p) < thr * 5);
+      const thr = Math.max(min, 2500), isMajor = (p) => eff(p) >= thr * 5 || top.has(p);
+      // A country's own biggest towns are placed before region names, which often share their name.
+      const major = towns.filter(isMajor), minor = towns.filter((p) => !isMajor(p));
       const bigDots = [];
       for (const p of major) each(p[2], p[1], (x, y) => bigDots.push([x, y]));
       for (const p of major) each(p[2], p[1], (x, y) => placeTown(p, x, y));
