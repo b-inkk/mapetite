@@ -1,8 +1,8 @@
 # New dishes
 
-58 dishes have been appended to `public/data.js` in three batches: Dish No. 13–45 (17 Nov 2026), No. 46–60 (18 Nov 2026) and No. 61–70 (22 Dec 2026). One dish comes out per day, counting from `EPOCH` in `public/app.js` (26 Oct 2026 = Dish No. 1), so No. 60 comes out on 24 Dec 2026 and the last dish, No. 70, on **3 Jan 2027**. The first 12 dishes are unchanged and in their original order.
+78 dishes have been appended to `public/data.js` in three batches: Dish No. 13–45 (17 Nov 2026), No. 46–60 (18 Nov 2026) and No. 61–90 (22 Dec 2026). One dish comes out per day, counting from `EPOCH` in `public/app.js` (26 Oct 2026 = Dish No. 1), so No. 60 comes out on 24 Dec 2026 and the last dish, No. 90, on **23 Jan 2027**. The first 12 dishes are unchanged and in their original order.
 
-All 70 dishes per continent: Asia 17, Europe 16, North America 15 (two of them Caribbean), South America 10, Africa 8, Oceania 4.
+All 90 dishes per continent: Asia 21, Europe 20, North America 19 (two of them Caribbean), South America 14, Africa 11, Oceania 5.
 
 ## Batch 1: No. 13–45
 
@@ -74,11 +74,11 @@ Batch 2 notes:
 - **Considered and dropped:** Chiko Roll (no clear photo on Commons), Zanzibar pizza (no free photo on Commons), Ugandan rolex and Namibian kapana (no documented home town), beef Stroganoff and omurice (origin split between distant cities), and princess cake (credited to a cookbook rather than a place).
 - The photo for karantika links the original file because that original is 960 px wide or less.
 
-## Batch 3: No. 61–70
+## Batch 3: No. 61–90
 
-New dishes in this batch: Asia 2, Europe 2, North America 2, South America 2, Africa 1, Oceania 1. No. 61 is a Christmas dish because it comes out on 25 Dec.
+New dishes in this batch: Asia 6, Europe 6, North America 6, South America 6, Africa 4, Oceania 2. No. 61 is a Christmas dish because it comes out on 25 Dec, and No. 89 falls in the weeks when Runeberg tortes are sold.
 
-Each origin was checked against its Wikipedia article (English, or Spanish for pan de jamón and pique macho) and the second source in the row, which was opened and read. Every photo is a freely licensed Wikimedia Commons file, viewed at full page size. The author and licence come from the file page, and each image URL and file page was checked to load on 22 Dec 2026.
+Each origin was checked against its Wikipedia article (English, or Spanish for pan de jamón, pique macho, chifrijo, tequeño and cholado, and French for garba) and the second source in the row, which was opened and read unless the notes say otherwise. Every photo is a freely licensed Wikimedia Commons file, viewed at full page size. The author and licence come from the file page, and each image URL and file page was checked to load on 22 Dec 2026.
 
 | No. | Dish | Origin (pin radius) | Main source(s) | Photo (licence) |
 | --- | --- | --- | --- | --- |
@@ -92,11 +92,40 @@ Each origin was checked against its Wikipedia article (English, or Spanish for p
 | 68 | Frog cake | Adelaide, Australia (40) | [Wikipedia: Frog cake](https://en.wikipedia.org/wiki/Frog_cake); [Australian Food Timeline](https://australianfoodtimeline.com.au/frog-cake/) | Bilby (CC BY-SA 3.0) |
 | 69 | Vigorón | Granada, Nicaragua (40) | [Wikipedia: Vigorón](https://en.wikipedia.org/wiki/Vigor%C3%B3n); [La Prensa](https://www.laprensani.com/2006/06/11/departamentales/1466587-vigoron-granadino) (retelling Barberena Pérez, 1971) | Nicaraguan food (public domain) |
 | 70 | Kouign-amann | Douarnenez, France (50: small town) | [Wikipedia: Kouign-amann](https://en.wikipedia.org/wiki/Kouign-amann); [Tourisme Bretagne](https://www.tourismebretagne.com/selon-mes-envies/gastronomie/les-specialites-bretonnes/le-kouign-amann/); [Guichet du Savoir](https://www.guichetdusavoir.org/question/voir/42177) | Haltopub (public domain) |
+| 71 | Kathi roll | Kolkata, India (40) | [Wikipedia: Kathi roll](https://en.wikipedia.org/wiki/Kathi_roll); [Atlas Obscura](https://www.atlasobscura.com/articles/the-kati-roll-can-be-traced-back-to-one-kolkata-restaurant) | Satyajit Dhawale (CC BY-SA 4.0) |
+| 72 | Chifrijo | Tibás, San José, Costa Rica (40) | [Wikipedia (es): Chifrijo](https://es.wikipedia.org/wiki/Chifrijo); [Perfil / DPA](http://turismo.perfil.com/13069-el-chifrijo-el-rey-de-los-restaurantes-de-costa-rica/); [La Nación](http://www.nacion.com/economia/empresarial/chifrijo-Cordero-s-restaurantes-Arias_-_Munoz-Cartago_0_1463653724.html) | Roberto Rodríguez (CC BY-SA 2.0) |
+| 73 | Cullen skink | Cullen, UK (50: small town) | [Wikipedia: Cullen skink](https://en.wikipedia.org/wiki/Cullen_skink); [The Herald](https://www.heraldscotland.com/news/25907035.cullen-skink-make-name-mean/) | Metukkalihis (CC BY-SA 3.0) |
+| 74 | Garba | Abidjan, Côte d'Ivoire (40) | [Wikipedia (fr): Garba](https://fr.wikipedia.org/wiki/Garba_(plat_ivoirien)); [Le360 Afrique](https://afrique.le360.ma/cote-divoire/societe/2016/08/29/5218-cote-divoire-le-garba-le-plat-dattieke-qui-fait-fureur-abidjan-5218/); [Afrique-sur7](https://www.afrique-sur7.fr/comment-le-garba-est-devenu-le-plat-ivoirien-qui-conquiert-le-monde) | Cyriac Gbogou (CC BY-SA 3.0) |
+| 75 | Helado de paila | Ibarra, Ecuador (40) | [Wikipedia: Helado de paila](https://en.wikipedia.org/wiki/Helado_de_paila); [El Telégrafo](https://www.eltelegrafo.com.ec/noticias/sociedad/220/helados-paila-ecuador-ibarra); [RT](https://actualidad.rt.com/actualidad/295193-ecuador-helados-paila-tradicion-tiempo) | David Adam Kess (CC BY-SA 4.0) |
+| 76 | Chả cá | Hanoi, Vietnam (40) | [Wikipedia: Chả cá Lã Vọng](https://en.wikipedia.org/wiki/Ch%E1%BA%A3_c%C3%A1_L%C3%A3_V%E1%BB%8Dng); [VnExpress](https://e.vnexpress.net/interactive/2016/hanoi-bang-bang/part5.html); [CNN](https://www.cnn.com/travel/article/cha-ca-street-hanoi-vietnam/index.html) | Phương Huy (public domain) |
+| 77 | Hot Brown | Louisville, Kentucky, USA (40) | [Wikipedia: Hot Brown](https://en.wikipedia.org/wiki/Hot_Brown); [USA Today 10Best](https://10best.usatoday.com/interests/food-culture/hot-brown-what-it-is-best-places-to-eat/) | IluvatarEru (CC BY-SA 4.0) |
+| 78 | Pastilla | Fez, Morocco (40) | [Wikipedia: Pastilla](https://en.wikipedia.org/wiki/Pastilla); [Atlas Obscura](https://assets.atlasobscura.com/foods/pigeon-pastilla); [Cooking with Gaul](https://cookingwithgaul.com/2018/02/25/seven-centuries-of-bstila/) | drea (CC BY-SA 2.0) |
+| 79 | Tequeño | Los Teques, Venezuela (40) | [Wikipedia (es): Tequeño](https://es.wikipedia.org/wiki/Teque%C3%B1o); [El Carabobeño](https://www.el-carabobeno.com/el-tequeno-es-patrimonio-cultural-de-venezuela/) | Rodolfo pimentel (CC BY-SA 4.0) |
+| 80 | Kapsalon | Delfshaven, Rotterdam, Netherlands (40) | [Wikipedia: Kapsalon](https://en.wikipedia.org/wiki/Kapsalon); [NL Times](https://nltimes.nl/2023/07/22/hundreds-hold-honor-guard-rotterdam-deceased-nathaniel-gomes-inventor-popular-kapsalon) | Amin (CC BY-SA 4.0) |
+| 81 | Nanaimo bar | Nanaimo, Canada (40) | [Wikipedia: Nanaimo bar](https://en.wikipedia.org/wiki/Nanaimo_bar); [City of Nanaimo](https://www.nanaimo.ca/about-nanaimo/nanaimo-bars) | Stephanie Spencer (CC BY-SA 3.0) |
+| 82 | Batchoy | La Paz, Iloilo City, Philippines (40) | [Wikipedia: Batchoy](https://en.wikipedia.org/wiki/Batchoy); [Philippine Daily Inquirer](https://newsinfo.inquirer.net/2035028/iloilos-batchoy-tradition-vs-innovation) | Mhlayson (CC BY-SA 4.0) |
+| 83 | Continental roll | Northbridge, Perth, Australia (40) | [Wikipedia: Conti roll](https://en.wikipedia.org/wiki/Conti_roll); [Australian Food Timeline](https://australianfoodtimeline.com.au/continental-roll/); [ABC News](https://www.abc.net.au/news/2021-03-13/how-italian-migrants-changed-perth-menus-after-second-world-war/13208994) | Bahnfrend (CC BY-SA 4.0) |
+| 84 | Basque cheesecake | San Sebastián, Spain (40) | [Wikipedia: Basque cheesecake](https://en.wikipedia.org/wiki/Basque_cheesecake); [Condé Nast Traveller](https://www.cntraveller.com/article/true-story-behind-the-burnt-basque-cheesecake) (interview with Santiago Rivera) | Stolbovsky (CC BY-SA 3.0) |
+| 85 | Rocoto relleno | Arequipa, Peru (40) | [Wikipedia: Rocoto relleno](https://en.wikipedia.org/wiki/Rocoto_relleno); [Peru.info](https://peru.info/en-us/gastronomy/blogperu/2/13/learn-about-the-history-of-the-exquisite-rocoto-relleno); [RPP](https://rpp.pe/peru/actualidad/el-rocoto-relleno-celebra-su-dia-en-arequipa-noticia-638637) | HugoMon (CC BY-SA 3.0) |
+| 86 | Makroudh | Kairouan, Tunisia (40) | [Wikipedia (fr): Makroud](https://fr.wikipedia.org/wiki/Makroud); [La Presse](https://www.lapresse.tn/2026/03/15/le-makroudh-tunisien-le-mariage-parfait-entre-culture-arabe-et-amazighe/); [Carthage Magazine](https://carthagemagazine.com/tunisian-makroudh/) | Mourad Ben Abdallah (public domain) |
+| 87 | Chicken 65 | Chennai, India (40) | [Wikipedia: Chicken 65](https://en.wikipedia.org/wiki/Chicken_65); [The Hindu](https://www.thehindu.com/news/cities/chennai/the-hows-whys-of-our-chicken-65/article5042658.ece); [National Herald](https://www.nationalheraldindia.com/food/whats-common-between-chicken65-and-gobhi65) | Charles Haynes (CC BY-SA 2.0) |
+| 88 | Baleada | La Ceiba, Honduras (40) | [Wikipedia: Baleada](https://en.wikipedia.org/wiki/Baleada); [El Heraldo](https://www.elheraldo.hn/cocina/1115655-466/conozca-las-dos-versiones-del-origen-de-la-baleada) | Ser Amantio di Nicolao (CC BY-SA 3.0) |
+| 89 | Runeberg torte | Porvoo, Finland (40) | [Wikipedia: Runeberg torte](https://en.wikipedia.org/wiki/Runeberg_torte); [Uppslagsverket Finland](https://www.uppslagsverket.fi/sv/sok/view-170045-Runebergstaarta) | Ville Koistinen (CC BY-SA 3.0) |
+| 90 | Cholado | Jamundí, Colombia (40) | [Wikipedia (es): Cholado](https://es.wikipedia.org/wiki/Cholado); [El País (Cali)](https://www.elpais.com.co/turismo/cuanto-se-demora-de-cali-a-jamundi-la-tierra-del-cholao-1454.html) | C arango (public domain) |
 
 Batch 3 notes:
 
-- **Weakest origins:** kouign-amann (the town is not contested, but the baker's story is family tradition), hot dry noodles (two rival stories, both set in Wuhan) and luwombo. Sources credit the royal court of Buganda in 1887 without naming the palace; Mengo is where the kingdom's main palace stands.
-- **Disputed details** are in `disputed` for hot dry noodles, loco moco, knafeh, frog cake and kouign-amann. All the rival claims for these are about the person or date, or an older related dish, so none uses `alt`.
+- **Weakest origins in No. 61–70:** kouign-amann (the town is not contested, but the baker's story is family tradition), hot dry noodles (two rival stories, both set in Wuhan) and luwombo. Sources credit the royal court of Buganda in 1887 without naming the palace; Mengo is where the kingdom's main palace stands.
+- **Weakest origins in No. 71–90:**
+  - Makroudh: Tunisian writers call Kairouan the birthplace, but [Tuniscope](https://www.tuniscope.com/article/2036/harrer-el-wakt/jaw/makroud-052010) says it came from the south, and Algeria claims it too.
+  - Pastilla: Fez is the city most sources name, but historians disagree on how the dish reached Morocco.
+  - Baleada: several towns on the north coast claim it.
+  - Nanaimo bar: the city is only certain for the name. Similar squares were printed elsewhere.
+  - Rocoto relleno and cholado: sources agree on the town but name no reliable inventor or date.
+- **Garba:** the story of the minister was read on French Wikipedia, which cites Le Monde for it. Afrique-sur7 tells it too, but its page blocks automated visits, so only a search summary of it was read. The rival story was read in full on Le360.
+- **Disputed details** are in `disputed` for hot dry noodles, loco moco, knafeh, frog cake, kouign-amann, chifrijo, garba, helado de paila, pastilla, tequeño, Nanaimo bar, batchoy, continental roll, makroudh, baleada and Runeberg torte. Only two name a clear rival town far enough away to need `alt`: pastilla (Tétouan) and baleada (La Lima). Caracas is a rival for the tequeño, but it is already inside the pin radius.
+- **Batchoy** is shown under its short name, because "La Paz batchoy" would send people to Bolivia. The full name appears once the dish is finished.
+- **Looked at and left out:** Southland cheese roll, lolly cake, halal snack pack and neenish tart (no agreed town), pavlova (the claims are refuted or unproven), umm ali (no evidence for the legend), chakhchoukha (a whole region, not a town) and bak kut teh (Klang, Singapore and Fujian all claim it).
 - **Pan de jamón:** sources agree on the bakery and the year but give two different street corners in Caracas, so the entry names neither.
 - **Loco moco** uses `continent: "North America"`, because the map and `geo.js` count Hawaii as part of the United States.
 
@@ -108,4 +137,4 @@ Batch 3 notes:
 - **Dish names containing a place** (Hawaiian pizza, Philly cheesesteak, Bauru sandwich, Bircher muesli) work like Buffalo wings did. The hints never name the place. The Bauru entry warns that the town of Bauru is not where the sandwich was born.
 - **`local` in NAMES** is left out where the home-country name matches the English one (as with Tarte Tatin and Poutine), so the reveal doesn't show the same name twice.
 - **Caribbean dishes** (doubles, jerk pork) use `continent: "North America"`, which matches `geo.js`.
-- The photos for chilli crab, chiles en nogada and ajiaco link the original file rather than a 960 px thumbnail, because those originals are narrower than 960 px (the same approach the chivito entry uses).
+- The photos for chilli crab, chiles en nogada, ajiaco and rocoto relleno link the original file rather than a 960 px thumbnail, because those originals are narrower than 960 px (the same approach the chivito entry uses).
