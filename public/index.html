@@ -140,7 +140,14 @@
           <p>What this browser keeps, and how to clear it.</p>
         </header>
         <div class="opts">
-          <div class="opt pidopt"><span class="otext"><b>Your player id</b><small id="pidText"></small></span><button class="btn" data-action="copy-pid" id="pidCopy">Copy</button></div>
+          <div class="opt pidopt"><span class="otext"><b>Your player id</b><small id="pidText"></small><small id="pidKeep" hidden>Keep it private. Anyone who has it can restore your finished dishes and votes in their browser and play on as you.</small></span><button class="btn" data-action="copy-pid" id="pidCopy">Copy</button></div>
+          <div class="opt restoreopt"><span class="otext"><b><label for="restoreInput">Restore from a player id</label></b>
+            <small id="restoreHelp">Played in another browser or on another device? Paste its player id to bring back the dishes you finished there, your votes and your streak. Favourites, "I cooked this" ticks, exact pin positions and options never leave a browser, so they stay behind, as do dishes finished before 19 November 2026 or more than 12 months ago.</small>
+            <form class="restoreform" id="restoreForm" novalidate>
+              <input type="text" id="restoreInput" placeholder="Paste a player id" maxlength="80" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="restoreHelp restoreMsg">
+              <button class="btn" type="submit" id="restoreBtn">Restore</button>
+            </form>
+            <small class="restoremsg" id="restoreMsg" role="status"></small></span></div>
           <div class="opt danger"><span class="otext"><b>Reset progress</b><small>Clears every recipe, pin and streak saved in this browser, and your player id. This can't be undone.</small></span><button class="btn" data-action="reset">Reset</button></div>
         </div>
         <p class="optfoot"><a href="privacy.html">Privacy policy</a> · Place names from <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener license">CC BY 4.0</a></p>

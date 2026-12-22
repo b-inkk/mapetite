@@ -9,6 +9,7 @@
   const KEY = "miseenmap.v2" + PROFILE;
   // The random player id sent with Tasty/Bleh votes and finished results (see privacy.html).
   // Made the first time it's needed, linked to nothing else, and deleted by Reset progress.
+  // It is also the key that Restore from a player id (Options) uses to fetch that player's rows.
   const PID_KEY = "miseenmap.pid" + PROFILE;
   // Launch day: Dish No. 1 is released on this date and one new dish follows every day after.
   // Past dishes stay free to play from the cookbook; future ones stay hidden until their day.
@@ -164,11 +165,13 @@
     if (posting.has(d.id)) return true;
     if (!res.done || res.synced || !res.guesses.length || !res.guesses.every((g) => "cc" in g)) return false;
     posting.add(d.id);
-    api("/api/result", { pid: playerId(true), dish: d.id, daily: !!res.daily, solved: !!res.won, guesses: res.guesses.map((g) => ({ cc: g.cc, km: g.km })) })
+    const pid = playerId(true);
+    api("/api/result", { pid, dish: d.id, daily: !!res.daily, solved: !!res.won, guesses: res.guesses.map((g) => ({ cc: g.cc, km: g.km })) })
       .then((s) => {
         posting.delete(d.id);
         if (!s) return;
-        if (state.results[d.id] === res) { res.synced = true; save(); }
+        // (If a restore swapped the player id meanwhile, it still has to go out under the new one.)
+        if (state.results[d.id] === res && pid === pidMem) { res.synced = true; save(); }
         refreshCrowd(d.id);
       });
     return true;
@@ -357,7 +360,7 @@
     const how = res.won ? `Found on pin ${n} of ${MAX_PINS}` : `Not found in ${MAX_PINS} pins · closest pin ${aboutKm(closest)}`;
     const played = res.date ? ` · played ${new Date(res.date + "T12:00").toLocaleDateString("en-GB", { day: "numeric", month: "short" })}` : "";
     h += `<section class="hint pinhistory"><h3>Your pins</h3><p class="meta">${how}${played}</p><ol class="log">${logHTML(d, res)}</ol>
-      <button class="linkbtn" data-action="play" data-idx="${idx}">See them on the map</button></section>`;
+      <button class="linkbtn" data-action="play" data-idx="${idx}">${res.restored ? "See the hometown on the map" : "See them on the map"}</button></section>`;
     return h + photoCredit(d);
   }
 
@@ -386,8 +389,11 @@
   // The compass only gives one of eight directions, like a torch beam, never the exact line.
   const octant = (g, o) => Math.round(bearingTo(g, o) / 45) % 8;
   const dirOf = (g, o) => DIRS[octant(g, o)];
+  // A pin restored from a player id has its distance and country but no place on the map
+  // (the server never had one), so it is not drawn and gets no direction.
+  const hasSpot = (g) => Number.isFinite(g.lat) && Number.isFinite(g.lng);
   // Pins that get a direction (the winning pin needs none).
-  const guided = (res, i) => res.guesses[i].status !== "win" && i + 1 >= COMPASS_FROM;
+  const guided = (res, i) => res.guesses[i].status !== "win" && i + 1 >= COMPASS_FROM && hasSpot(res.guesses[i]);
 
   function feedbackHTML(d, res) {
     const o = d.origin, g = res.guesses[res.guesses.length - 1];
@@ -417,11 +423,15 @@
     return `<div class="htabs" role="group" aria-label="Recipe hints">${tabs}</div><section class="hint hpanel${fresh.includes(sel.n) ? " fresh" : ""}">${body}</section>`;
   }
 
+  // The country a pin landed in, by name. Restored pins carry only its code, so the name is
+  // looked up on the map's borders ("" until those have loaded).
+  const landOf = (g) => g.country || (g.cc == null ? "open water" : ((countries || []).find((c) => String(c.id) === g.cc) || {}).name || "");
   function logHTML(d, res) {
-    return res.guesses.map((g, i) => {
+    // (The note comes first, so it shows even when the list under the map has to scroll.)
+    const note = res.restored ? `<li class="lognote"><span>Restored from your player id. The pins' places on the map were never sent, so only the hometown is shown.</span></li>` : "";
+    return note + res.guesses.map((g, i) => {
       const txt = g.status === "win" ? (g.alt ? "found the disputed hometown" : "found the hometown")
-        : g.status === "country" ? `${esc(g.country || "")} · right country · ${bandOf(g.km)}`
-        : `${esc(g.country || "open water")} · ${aboutKm(g.km)}`;
+        : [esc(landOf(g)), g.status === "country" ? "right country" : "", aboutKm(g.km)].filter(Boolean).join(" · ");
       const way = guided(res, i) ? ` · ${dirOf(g, d.origin)}` : "";
       return `<li><span class="dot ${heat(g)}"></span><span>Pin ${i + 1}: ${txt}${way}</span></li>`;
     }).join("");
@@ -527,12 +537,13 @@
       const c = countries.find((x) => x.id === o.iso);
       if (c) L.geoJSON(c.feature, { interactive: false, style: { color: "#55632b", weight: 2.5, dashArray: "6 5", fillColor: "#6d7b3c", fillOpacity: 0.1 } }).addTo(gl);
     }
-    const pts = res.guesses.map((g) => [g.lat, g.lng]);
+    // Restored pins have no place on the map: for those dishes only the hometown is drawn.
+    const pts = res.guesses.filter(hasSpot).map((g) => [g.lat, g.lng]);
     const growLast = justDropped > 0 && justDropped === pts.length - 1;
     const settled = growLast ? pts.slice(0, -1) : pts;
     if (settled.length > 1) L.polyline(settled, TRAIL).addTo(gl);
     if (growLast) growTrail(pts[pts.length - 2], pts[pts.length - 1]);
-    res.guesses.forEach((g, i) => L.marker([g.lat, g.lng], { icon: pinIcon(heat(g) + (i === justDropped ? " new" : ""), i + 1), interactive: false }).addTo(gl));
+    res.guesses.forEach((g, i) => hasSpot(g) && L.marker([g.lat, g.lng], { icon: pinIcon(heat(g) + (i === justDropped ? " new" : ""), i + 1), interactive: false }).addTo(gl));
     if (justDropped >= 0) {
       const g = res.guesses[justDropped];
       L.marker([g.lat, g.lng], { interactive: false, icon: L.divIcon({ className: "", html: `<span class="ripple ${heat(g)}"></span>`, iconSize: [0, 0] }) }).addTo(gl);
@@ -554,7 +565,7 @@
         L.circle([a.lat, a.lng], { radius: winKm(a) * 1000, color: "#a8761c", weight: 1.5, dashArray: "5 5", fillOpacity: 0.1, interactive: false }).addTo(gl);
         L.marker([a.lat, a.lng], { icon: altHomeIcon, zIndexOffset: 450 }).addTo(gl).bindPopup(`<b>${esc(cur.name)}</b><br>Disputed hometown: ${esc(a.place)}, ${esc(a.country)}`);
       }
-      const last = res.guesses[res.guesses.length - 1];
+      const last = res.guesses.filter(hasSpot).pop();
       if (!res.won && last) L.polyline([[last.lat, last.lng], [o.lat, o.lng]], { color: "#b4472f", weight: 2, dashArray: "4 6", interactive: false }).addTo(gl);
       if (fit) {
         if (res.alt && a) map.flyTo([a.lat, a.lng], 7, { duration: 1 });
@@ -647,6 +658,7 @@
       .filter((f) => f.geometry)
       .map((f) => { const wrapped = unwrap(f.geometry); return { id: f.id, name: f.properties.name, geom: f.geometry, bbox: bboxOf(f.geometry), wrapped, feature: f }; });
     drawGame(false);
+    if (resOf(cur).restored) $("#log").innerHTML = logHTML(cur, resOf(cur)); // its countries can be named now
   }).catch(() => { $("#geoWarn").hidden = false; });
 
   /* ---------- Other views ---------- */
@@ -968,6 +980,7 @@
   // as privacy.html's Changes section promises.
   const DATA_NOTE = `<h2>A note from the kitchen</h2>
     <p>Mapetite now counts Tasty and Bleh votes, and how each dish was played: how many pins it took, which country each pin landed in and how far it was from the hometown. It's all kept under a random id that isn't linked to you, and it's what lets you see things like "82% tasty". No names, emails, map coordinates or IP addresses are stored.</p>
+    <p>That id is shown in Options. Pasted into another browser, it brings your finished dishes and votes along, so keep it to yourself.</p>
     <p>We also count visits with Cloudflare Web Analytics, which uses no cookies.</p>
     <p>The <a href="privacy.html">privacy page</a> has the details, including how to have your data deleted.</p>
     <div class="actions"><button class="btn primary" data-action="close">Got it</button></div>`;
@@ -975,7 +988,7 @@
 
   function shareText() {
     const res = resOf(cur);
-    const lines = res.guesses.map((g, i) => g.status === "win" ? (g.alt ? "📍✅ Mapetite fulfilled! (disputed hometown)" : "📍✅ Mapetite fulfilled!") : g.status === "country" ? `📍${{ h1: "⬜", h2: "🟨", h3: "🟧", h4: "🟥", h5: "🟥" }[heat(g)]} right country · ${aboutKm(g.km)}${guided(res, i) ? " " + dirOf(g, cur.origin) : ""}` : `📍${{ h1: "⬜", h2: "🟨", h3: "🟧", h4: "🟥", h5: "🟥" }[heat(g)]} ${TIER_TEXT[g.tier].toLowerCase()} · ${aboutKm(g.km)}${guided(res, i) ? " " + dirOf(g, cur.origin) : ""}`);
+    const lines = res.guesses.map((g, i) => g.status === "win" ? (g.alt ? "📍✅ Mapetite fulfilled! (disputed hometown)" : "📍✅ Mapetite fulfilled!") : g.status === "country" ? `📍${{ h1: "⬜", h2: "🟨", h3: "🟧", h4: "🟥", h5: "🟥" }[heat(g)]} right country · ${aboutKm(g.km)}${guided(res, i) ? " " + dirOf(g, cur.origin) : ""}` : `📍${{ h1: "⬜", h2: "🟨", h3: "🟧", h4: "🟥", h5: "🟥" }[heat(g)]} ${TIER_TEXT[g.tier] ? TIER_TEXT[g.tier].toLowerCase() + " · " : ""}${aboutKm(g.km)}${guided(res, i) ? " " + dirOf(g, cur.origin) : ""}`);
     return `Mapetite · Dish No. ${curIdx + 1} · ${res.won ? res.guesses.length : "X"}/${MAX_PINS}\n${lines.join("\n")}`;
   }
   function copy(text) {
@@ -1162,6 +1175,7 @@
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(id).then(() => toast("Player id copied"), fallback);
       else fallback();
     }
+    else if (a === "restored-book") go("cookbook");
     else if (a === "fav") {
       const id = el.dataset.id;
       state.favs = state.favs.includes(id) ? state.favs.filter((x) => x !== id) : [...state.favs, id];
@@ -1175,7 +1189,7 @@
     // then puts everything back as a first visit, with the options back to on.
     else if (a === "reset") openSheet(`<h2>Reset progress?</h2>
       <p>This clears every recipe, pin and streak saved in this browser, and your player id. It can't be undone.</p>
-      ${playerId(false) ? `<p>Votes and results already sent stay on our server under the old id until they're folded into totals after 12 months. To have them deleted now, copy your player id from Options and email it to <a href="mailto:support@mapetite.fun">support@mapetite.fun</a> first.</p>` : ""}
+      ${playerId(false) ? `<p>Votes and results already sent stay on our server under the old id until they're folded into totals after 12 months. If you copy your player id from Options first, you can bring them back later with Restore from a player id, or email it to <a href="mailto:support@mapetite.fun">support@mapetite.fun</a> to have them deleted now.</p>` : ""}
       <p class="sheetbtns"><button class="btn primary" data-action="reset-yes">Yes, reset</button><button class="btn" data-action="close">Keep my progress</button></p>`);
     else if (a === "reset-yes") {
       state = blank(); state.prefs.seenHow = true; state.prefs.seenData = true;
@@ -1194,10 +1208,167 @@
     $("#pidText").textContent = id || "None yet. One is made the first time you vote or finish a dish.";
     $("#pidText").classList.toggle("pid", !!id);
     $("#pidCopy").hidden = !id;
+    $("#pidKeep").hidden = !id;
   }
   syncOptions();
   st.addEventListener("change", () => { state.prefs.sound = st.checked; save(); if (st.checked) sfx.place(); });
   lt.addEventListener("change", () => { state.prefs.labels = lt.checked; save(); setTiles(); });
+
+  /* ---------- Restore from a player id ---------- */
+  // Progress lives in one browser, so opening the game somewhere else starts from nothing. Pasting
+  // the other browser's player id here fetches what the server holds under it (finished dishes with
+  // each pin's country and distance, and Tasty/Bleh votes), and this browser then carries on under
+  // that id. Favourites, "I cooked this" ticks, pin positions and options never leave a browser,
+  // and the server has no results from before 19 Nov 2026 (when they were first sent) or older
+  // than 12 months, so none of those come back.
+  const PID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
+  const nOf = (n, one, many) => `${n} ${plural(n, one, many)}`; // "1 dish", "3 dishes"
+
+  // A server result as a saved one. It has no coordinates and none are made up, so the map shows
+  // only the hometown for it. What each pin was is worked out from what is known: the last pin
+  // of a solved dish found the hometown (the disputed one, if it was outside the main town's
+  // circle), and a pin with the hometown's country code was in the right country.
+  function restoredResult(d, i, r) {
+    const o = d.origin, pins = Array.isArray(r.guesses) ? r.guesses : [], won = r.solved === true;
+    if (!pins.length || pins.length > MAX_PINS || (!won && pins.length < MAX_PINS)) return null;
+    if (!pins.every((g) => g && Number.isFinite(g.km) && g.km >= 0)) return null;
+    const alt = won && !!d.alt && pins[pins.length - 1].km > winKm(o) + 0.5;
+    const guesses = pins.map((g, n) => {
+      const cc = g.cc == null ? null : String(g.cc);
+      const status = won && n === pins.length - 1 ? "win" : cc === o.iso ? "country" : "miss";
+      // A pin in open water was judged by the nearest land, which can't be known without its place.
+      const tier = status === "miss" && cc !== null ? tierOf({ id: cc }, o.iso) : null;
+      return { km: Math.round(g.km), cc, status, tier, ...(alt && status === "win" ? { alt: true } : {}) };
+    });
+    // A dish played on its own day is dated by that day; the server's date is UTC and can be a day off.
+    const date = r.daily ? dateKey(dateOf(i)) : /^\d{4}-\d\d-\d\d$/.test(r.day) ? r.day : "";
+    return { guesses, done: true, won, daily: !!r.daily, ...(date ? { date } : {}), ...(alt ? { alt: true } : {}), synced: true, restored: true };
+  }
+
+  // The streak is rebuilt from the dishes rather than left at 0, by updateStreak's own rules.
+  // A dish won as that day's dish counts for its own release day, whatever date the server
+  // filed it under, so a streak is a run of consecutive dishes each won on its day. A daily
+  // loss, a day with nothing played, or a dish caught up on later from the cookbook ends the run.
+  // Only a run that reaches yesterday or today is still alive; an older one shows as 0 and
+  // counts towards Best only. This browser's own streak, if still alive, stands in for the
+  // days before today when it is the longer one (saves from before dishes were marked "daily"
+  // are judged by their saved date, and may hold less than the streak remembers). Best never drops.
+  function rebuildStreak() {
+    const s = state.streak, T = dayNum(), today = dateKey(), y = new Date();
+    y.setDate(y.getDate() - 1);
+    const yKey = dateKey(y);
+    const daily = (i) => {
+      const r = i >= 0 && i < N ? state.results[DISHES[i].id] : null;
+      return r && r.done && (r.daily != null ? r.daily : r.date === dateKey(dateOf(i))) ? r : null;
+    };
+    const won = (i) => !!(daily(i) || {}).won;
+    let best = s.best || 0, before = 0;
+    for (let i = 0, run = 0; i < N; i++) { run = won(i) ? run + 1 : 0; best = Math.max(best, run); }
+    while (won(T - 1 - before)) before++;
+    before = Math.max(before, s.last === yKey ? s.count : s.last === today ? s.count - 1 : 0);
+    const t = daily(T), count = t ? (t.won ? before + 1 : 0) : before;
+    state.streak = { count, best: Math.max(best, count), last: t ? today : before ? yKey : s.last };
+  }
+
+  // Sends owed after a restore go out one at a time, spaced to stay under the server's
+  // writes-per-minute limit. A result that doesn't get out is sent on the next visit anyway.
+  // (A job answers false when it had nothing to send, and the next one goes straight away.)
+  function trickle(jobs) {
+    while (jobs.length && jobs.shift()() === false);
+    if (jobs.length) setTimeout(() => trickle(jobs), 2500);
+  }
+
+  // Merge the server's rows into this browser, then make their id this browser's own. Rows for
+  // dishes that aren't out yet by this browser's clock (played somewhere a day ahead) are left out.
+  function mergeRestored(pid, data) {
+    const had = playerId(false), theirs = new Set(), theirVote = {}, owed = [];
+    let added = 0, found = 0, votes = 0;
+    for (const r of data.results) {
+      const i = r ? OUT.findIndex((d) => d.id === r.dish) : -1, d = OUT[i];
+      if (!d) continue;
+      theirs.add(d.id);
+      const mine = state.results[d.id];
+      // Finished here too: this browser's copy stays, since it also knows where each pin went.
+      if (mine && mine.done) { mine.synced = true; continue; }
+      const res = restoredResult(d, i, r);
+      if (!res) continue;
+      state.results[d.id] = res;
+      added++; if (res.won) found++;
+    }
+    state.taste = { ...(state.taste || {}) };
+    for (const v of data.votes) {
+      if (!v || !OUT.some((d) => d.id === v.dish) || (v.vote !== "tasty" && v.vote !== "bleh")) continue;
+      theirVote[v.dish] = v.vote;
+      if (!state.taste[v.dish]) { state.taste[v.dish] = v.vote; votes++; }
+    }
+    try { localStorage.setItem(PID_KEY, pid); } catch (e) {}
+    pidMem = pid;
+    // Dishes finished only in this browser, and its votes on dishes the id has no vote for, are
+    // sent again under the adopted id, so that one id holds everything for the next restore.
+    // (They stay on the server under the old id as well, until those rows are folded into
+    // totals.) Rows the id already has are never changed by a restore.
+    DISHES.forEach((d) => {
+      const r = state.results[d.id];
+      if (!r || !r.done || theirs.has(d.id)) return;
+      if (pid !== had) delete r.synced;
+      if (!r.synced && r.guesses.length && r.guesses.every((g) => "cc" in g)) owed.push(() => pidMem === pid && sendResult(d));
+    });
+    Object.keys(state.taste).forEach((id) => { if (!theirVote[id]) owed.push(() => pidMem === pid && sendVote(id)); });
+    const resent = owed.length;
+    rebuildStreak();
+    save();
+    trickle(owed);
+    return { had, added, found, votes, resent };
+  }
+
+  const rIn = $("#restoreInput"), rBtn = $("#restoreBtn"), rMsg = $("#restoreMsg");
+  // What went wrong is written under the box, where it stays put and screen readers announce it.
+  function restoreSay(msg, bad) {
+    rMsg.textContent = msg;
+    if (bad) rIn.setAttribute("aria-invalid", "true"); else rIn.removeAttribute("aria-invalid");
+  }
+  async function restore() {
+    if (rBtn.disabled) return;
+    const pid = rIn.value.trim().toLowerCase();
+    const invalid = "That isn't a player id. It is 36 letters, digits and dashes, as shown under Your player id in the other browser.";
+    if (!PID_RE.test(pid)) { restoreSay(invalid, true); rIn.focus(); return; }
+    restoreSay("");
+    rBtn.disabled = true; rBtn.textContent = "Restoring…"; rIn.readOnly = true;
+    let data = null, status = 0;
+    try {
+      const r = await fetch("/api/restore", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ pid }) });
+      status = r.status;
+      if (r.ok) data = await r.json();
+    } catch (e) { /* offline, or no server: handled below */ }
+    rBtn.disabled = false; rBtn.textContent = "Restore"; rIn.readOnly = false;
+    if (!data || !Array.isArray(data.results) || !Array.isArray(data.votes)) {
+      restoreSay(status === 400 ? invalid : status === 429 ? "Too many tries just now. Wait a minute, then try again."
+        : "Couldn't reach the server, so nothing was changed. Check your connection and try again.", status === 400);
+      return;
+    }
+    if (!data.results.length && !data.votes.length) {
+      restoreSay("Nothing is stored under that id. Check it against Your player id in the other browser; an id with no finished dish or vote in the last 12 months has nothing to bring back.");
+      return;
+    }
+    const m = mergeRestored(pid, data);
+    rIn.value = "";
+    // Everything that shows progress is redrawn, so the numbers are right straight away.
+    syncOptions(); loadDish(curIdx); renderCookbook(); renderStats();
+    if (curView === "atlas") renderAtlas();
+    if (!m.added && !m.votes && m.had === pid) { toast("Already up to date"); return; }
+    const s = state.streak;
+    const what = m.added ? `<b>${nOf(m.added, "dish", "dishes")}</b> brought back: ${m.found} found, ${m.added - m.found} missed${m.votes ? `, with ${nOf(m.votes, "Tasty or Bleh vote")}` : ""}.`
+      : m.votes ? `<b>${nOf(m.votes, "Tasty or Bleh vote")}</b> brought back. Every dish under that id was already in this browser.`
+      : "Nothing new to bring back: every dish and vote under that id was already in this browser.";
+    openSheet(`<h2>Progress restored</h2>
+      <p>${what} Your daily streak is ${s.count}, and your best ${s.best}.</p>
+      <p>This browser ${m.had === pid ? "already" : "now"} plays under that player id${m.resent ? `, and what was finished or voted on only here (${nOf(m.resent, "record")}) is being added to it` : ""}.</p>
+      <p class="datanote">Not brought back, because they never leave a browser: favourites, "I cooked this" ticks, exact pin positions and options. Dishes finished before 19 November 2026, or more than 12 months ago, aren't on our server either. A restored dish shows its hometown on the map, without your pins.</p>
+      ${m.had && m.had !== pid ? `<p class="datanote">This browser's earlier id, <code>${esc(m.had)}</code>, is no longer used. What it sent stays on our server until it is folded into totals after 12 months; note it down if you may want that deleted sooner.</p>` : ""}
+      <p class="sheetbtns"><button class="btn primary" data-action="restored-book">Open my cookbook</button><button class="btn" data-action="close">Done</button></p>`);
+  }
+  $("#restoreForm").addEventListener("submit", (e) => { e.preventDefault(); restore(); });
+  rIn.addEventListener("input", () => { if (rMsg.textContent) restoreSay(""); });
 
   /* ---------- Start ---------- */
   // Reloaded with a sheet open: the sheet is gone, so step back off its entry.

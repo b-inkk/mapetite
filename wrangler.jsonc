@@ -1,6 +1,7 @@
 {
   // Mapetite: Cloudflare serves the files in ./public as-is. A small Worker (src/worker.js)
-  // answers only /api/* (Tasty/Bleh votes, finished-dish results, dish stats) and stores them in D1.
+  // answers only /api/* (Tasty/Bleh votes, finished-dish results, dish stats, restoring from a
+  // player id) and stores them in D1.
   "name": "mapetite",
   "main": "src/worker.js",
   "compatibility_date": "2026-10-01",

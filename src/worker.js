@@ -4,10 +4,13 @@
 //   POST /api/vote          {pid, dish, vote: "tasty" | "bleh" | null}       -> dish stats
 //   POST /api/result        {pid, dish, daily, solved, guesses: [{cc, km}]}  -> dish stats
 //   GET  /api/dish/:id/stats                                                 -> dish stats
+//   POST /api/restore       {pid}  -> {pid, results: [{dish, day, daily, solved, guesses: [{cc, km}]}],
+//                                      votes: [{dish, vote}]}
 //
 // What is stored, and what isn't, is spelled out in public/privacy.html. In short: the random
 // player id, the vote, and each pin's country code and distance. Never an IP address, name,
 // email or map coordinates. The IP is used only, hashed, as the key of the in-memory rate limiter.
+// The player id is the only key to a player's rows: /api/restore gives them to whoever sends it.
 
 const MIN_PLAYERS = 10;          // a dish's numbers stay hidden until this many players are behind them
 const KEEP_MONTHS = 12;          // raw rows older than this are folded into per-dish totals
@@ -124,6 +127,30 @@ async function postResult(request, env) {
   return json(await dishStats(env, dish));
 }
 
+// "Restore from a player id" in Options: everything held under one id, so another browser can
+// carry on as that player. It is a POST so the id never sits in an address or a log. An id with
+// no rows gets empty lists, not an error. All three lookups walk the tables' primary keys,
+// which start with pid, so no extra index is needed.
+async function postRestore(request, env) {
+  const b = await readBody(request);
+  if (!b) return fail(400, "bad body");
+  const { pid } = b;
+  if (typeof pid !== "string" || !PID.test(pid)) return fail(400, "bad pid");
+  const [r, g, v] = await env.DB.batch([
+    env.DB.prepare("SELECT dish, day, daily, solved FROM results WHERE pid = ?1 ORDER BY dish").bind(pid),
+    env.DB.prepare("SELECT dish, cc, km FROM guesses WHERE pid = ?1 ORDER BY dish, n").bind(pid),
+    env.DB.prepare("SELECT dish, vote FROM votes WHERE pid = ?1 ORDER BY dish").bind(pid)
+  ]);
+  const pins = new Map();
+  for (const p of g.results) pins.set(p.dish, [...(pins.get(p.dish) || []), { cc: p.cc, km: p.km }]);
+  // No top-level "dish" here: the game files any reply that has one under that dish's stats.
+  return json({
+    pid,
+    results: r.results.map((x) => ({ dish: x.dish, day: x.day, daily: !!x.daily, solved: !!x.solved, guesses: pins.get(x.dish) || [] })),
+    votes: v.results.map((x) => ({ dish: x.dish, vote: x.vote }))
+  });
+}
+
 async function getStats(request, env, ctx, dish) {
   if (!(await knownDish(env, dish))) return fail(404, "unknown dish");
   // Everyone sees the same totals, so they can be cached at the edge for a minute.
@@ -170,10 +197,10 @@ export default {
     try {
       const stats = url.pathname.match(/^\/api\/dish\/([^/]+)\/stats$/);
       if (stats) return request.method === "GET" ? await getStats(request, env, ctx, stats[1]) : fail(405, "method");
-      const route = { "/api/vote": postVote, "/api/result": postResult }[url.pathname];
+      const route = { "/api/vote": postVote, "/api/result": postResult, "/api/restore": postRestore }[url.pathname];
       if (!route) return fail(404, "not found");
       if (request.method !== "POST") return fail(405, "method");
-      // Only the game's own pages may write.
+      // Only the game's own pages may write, or ask for a player's rows.
       const origin = request.headers.get("origin");
       if (origin && origin !== url.origin) return fail(403, "origin");
       if (await limited(request, env)) return fail(429, "slow down");

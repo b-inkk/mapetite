@@ -59,13 +59,13 @@
     <article class="page pp">
       <header class="pagehead">
         <h2>Privacy</h2>
-        <p>Effective 19 November 2026</p>
+        <p>Effective 22 December 2026</p>
       </header>
 
       <p class="pp-lead">Mapetite is a daily game at mapetite.fun, run by one person. The short version: there are no accounts and no ads, and your progress is saved in your own browser. When you vote Tasty or Bleh on a dish, or finish one, a small record goes to our server under a random id that isn't linked to you, so everyone can see how each dish is doing. We count visits without cookies. The details are below.</p>
 
       <h3>What stays on your device</h3>
-      <p>The game saves everything in your browser's local storage, under the name <code>miseenmap.v2</code>: the dishes you've played, where you dropped your pins, your Tasty or Bleh votes, your favourites, your streak and stats, and your sound and place-name settings. Next to it, under <code>miseenmap.pid</code>, sits your random player id (see below). If you add <code>?profile=</code> and a name to the address, the game keeps a separate save, with its own player id, under that name in the same place. Clearing the site's data erases all of it.</p>
+      <p>The game saves everything in your browser's local storage, under the name <code>miseenmap.v2</code>: the dishes you've played, where you dropped your pins, your Tasty or Bleh votes, your favourites, the dishes you've ticked as cooked, your streak and stats, and your sound and place-name settings. Next to it, under <code>miseenmap.pid</code>, sits your random player id (see below). If you add <code>?profile=</code> and a name to the address, the game keeps a separate save, with its own player id, under that name in the same place. Clearing the site's data erases all of it.</p>
 
       <h3>What reaches our server</h3>
       <p>Your pins are still checked in your browser. Two things are sent to us, and only when you do them:</p>
@@ -74,6 +74,7 @@
         <li><b>Your result when you finish a dish</b>: the dish, the date, whether it was that day's dish, whether you found the hometown and how many pins you used, and for each pin the country it landed in and how many kilometres it was from the hometown. Not where on the map you dropped it. Only your first finish of each dish counts. This powers lines such as "34% found it on the first pin", and tells us which dishes are too easy or too hard.</li>
         <li><b>A random player id</b>, sent with both, so a changed vote replaces the old one and a replayed dish isn't counted twice. Your browser makes it up the first time you vote or finish a dish. It isn't linked to your IP address, a name, an email or anything else about you.</li>
       </ul>
+      <p><b>The player id is also a key.</b> If you paste a player id into <b>Restore from a player id</b> in Options, your browser sends that id to our server, which answers with the results and votes stored under it: the details listed above and nothing more. Your browser adds them to its own save and uses that id from then on, and sends again under it any results and votes of its own that the id didn't have. That is how you carry on in another browser or on another device. It also means that anyone who has your id can see those results and votes and play on as you, and we have no other way to tell whose an id is. So keep it private, as you would a password. Your favourites, cooked ticks, settings and where you dropped your pins are never sent, so they can't be restored. Neither can results from before 19 November 2026, which were never sent, or ones already folded into totals.</p>
       <p>We don't store IP addresses. To stop anyone flooding the server, requests are counted for a minute against a scrambled (hashed) form of the IP address, held only in memory and never written down. A dish's numbers are shown only once at least 10 players are behind them.</p>
       <p>After 12 months, each vote and result is folded into plain per-dish totals, and the row with the player id is deleted.</p>
       <p>The Share button copies your result (the dish number and how close each pin was, with no name) to your clipboard. You choose where to paste it.</p>
@@ -98,7 +99,8 @@
 
       <h3>Your data, your call</h3>
       <p>To erase your progress, open <b>Options</b> in the game and press <b>Reset progress</b>, or clear the site data for mapetite.fun in your browser settings. Either way your player id goes too, so any new votes and results start under a fresh one. A private window keeps nothing after you close it.</p>
-      <p>Resetting doesn't reach our server. Votes and results already sent stay there under the old id, which nothing links to you, until they are folded into totals after 12 months. To have them deleted sooner, open <b>Options</b>, copy <b>Your player id</b>, and email it to <a href="mailto:support@mapetite.fun">support@mapetite.fun</a>. We'll delete every row with that id. Do it before you reset, because without the id we can't tell which rows are yours.</p>
+      <p>Resetting doesn't reach our server. Votes and results already sent stay there under the old id, which nothing links to you, until they are folded into totals after 12 months. To have them deleted sooner, open <b>Options</b>, copy <b>Your player id</b>, and email it to <a href="mailto:support@mapetite.fun">support@mapetite.fun</a>. We'll delete every row with that id. Do it before you reset, because without the id we can't tell which rows are yours. A copy of the id also lets you bring those votes and results back later, with <b>Restore from a player id</b>.</p>
+      <p>Restoring from another id replaces the id your browser had. What was sent under the earlier id stays on our server until it is folded into totals; the game shows you the earlier id once, when the restore finishes, so note it down if you may want those rows deleted sooner.</p>
       <p>If you live in the UK, the EU or the EEA, you can ask what personal data we hold about you, have it corrected or deleted, and object to how it's used. The personal data involved is the request information (IP address and browser) that the services above need to deliver the site and keep it secure, and the votes and results stored under your random player id. We rely on legitimate interest for both: running the site safely, and showing dish stats and tuning how hard each dish is. You can also complain to your local data protection authority. If you live in the US: we don't sell or share personal information.</p>
 
       <h3>Children</h3>
@@ -107,6 +109,7 @@
       <h3>Changes</h3>
       <p>If this policy changes, the new version goes here with a new effective date. Before we start collecting anything new, this page will say exactly what and why, and the game will show a note about it.</p>
       <p><b>19 November 2026:</b> added Tasty or Bleh votes, dish results, the random player id and Cloudflare Web Analytics. The game shows a one-time note about it.</p>
+      <p><b>22 December 2026:</b> added Restore from a player id. Nothing new is collected, but the player id now works as a key to the results and votes stored under it, so keep it private.</p>
 
       <h3>Contact</h3>
       <p>Questions about any of this: <a href="mailto:support@mapetite.fun">support@mapetite.fun</a>.</p>
