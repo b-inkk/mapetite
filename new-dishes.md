@@ -46,6 +46,16 @@ Each origin story was checked against its Wikipedia article (English, or Spanish
 | 44 | Jerk pork | Boston Bay, Jamaica (40) | [Wikipedia: Jerk (cooking)](https://en.wikipedia.org/wiki/Jerk_(cooking)); [Caribbean Beat](https://www.caribbean-beat.com/issue-7/little-piggie-went-pork-pit); [Smithsonian](https://www.smithsonianmag.com/arts-culture/brief-history-jamaican-jerk-180976597/) | Xaymacan (CC BY-SA 4.0) |
 | 45 | İskender kebab | Bursa, Turkey (40) | [Wikipedia: İskender kebap](https://en.wikipedia.org/wiki/%C4%B0skender_kebap); Kebapçı İskender (family trademark) | Garrett Ziegler (CC BY-SA 4.0) |
 
+### Notes
+
+- **Weakest-sourced origins:** reina pepiada (only news and food sites, no scholarly source), thieboudienne (oral tradition) and jerk pork (Boston Bay is "where jerk was first sold", not provably where it was born). Each says so in its `disputed` text.
+- **No single inventor:** ajiaco and tangia are credited to their city, not to a person.
+- **Disputed origins** are in `disputed` for Sachertorte, thieboudienne, reina pepiada, lamington, vada pav, Hawaiian pizza, hawawshi, chorrillana, xiaolongbao, tiramisu, cheesesteak, dim sim, Bauru, cassoulet, budae-jjigae, chilli crab, chiles en nogada, chicken tikka masala, pie floater, ajiaco and jerk pork.
+- **Dish names containing a place** (Hawaiian pizza, Philly cheesesteak, Bauru sandwich, Bircher muesli) work like Buffalo wings did. The hints never name the place. The Bauru entry warns that the town of Bauru is not where the sandwich was born.
+- **`local` in NAMES** is left out where the home-country name matches the English one (as with Tarte Tatin and Poutine), so the reveal doesn't show the same name twice.
+- **Caribbean dishes** (doubles, jerk pork) use `continent: "North America"`, which matches `geo.js`.
+- The photos for chilli crab, chiles en nogada and ajiaco link the original file rather than a 960 px thumbnail, because those originals are narrower than 960 px (the same approach the chivito entry uses).
+
 ## Batch 2: No. 46–60
 
 New dishes in this batch: Asia 4, Europe 3, North America 4, South America 2, Africa 2. Checked the same way as batch 1. The second sources for karantika and Ofada rice come from web searches; the others are references cited by the Wikipedia article.
@@ -68,7 +78,7 @@ New dishes in this batch: Asia 4, Europe 3, North America 4, South America 2, Af
 | 59 | Cobb salad | Hollywood, Los Angeles, USA (40) | [Wikipedia: Cobb salad](https://en.wikipedia.org/wiki/Cobb_salad); [Wall Street Journal](https://www.wsj.com/articles/SB10001424052702303823104576391630324571472) | Jodimichelle (CC BY-SA 2.0) |
 | 60 | Adjarian khachapuri | Batumi, Adjara, Georgia (60: a region) | [Wikipedia: Khachapuri](https://en.wikipedia.org/wiki/Khachapuri) | Eugene Krasnaok (CC BY 4.0) |
 
-Batch 2 notes:
+### Notes
 
 - **Weakest origins:** milanesa napolitana ("popular belief" only, no named cook), torta ahogada (local lore) and karantika (the siege story is a legend). Adjarian khachapuri belongs to a region, not a town, so it gets a 60 km radius around Batumi.
 - **Considered and dropped:** Chiko Roll (no clear photo on Commons), Zanzibar pizza (no free photo on Commons), Ugandan rolex and Namibian kapana (no documented home town), beef Stroganoff and omurice (origin split between distant cities), and princess cake (credited to a cookbook rather than a place).
@@ -113,7 +123,7 @@ Each origin was checked against its Wikipedia article (English, or Spanish for p
 | 89 | Runeberg torte | Porvoo, Finland (40) | [Wikipedia: Runeberg torte](https://en.wikipedia.org/wiki/Runeberg_torte); [Uppslagsverket Finland](https://www.uppslagsverket.fi/sv/sok/view-170045-Runebergstaarta) | Ville Koistinen (CC BY-SA 3.0) |
 | 90 | Cholado | Jamundí, Colombia (40) | [Wikipedia (es): Cholado](https://es.wikipedia.org/wiki/Cholado); [El País (Cali)](https://www.elpais.com.co/turismo/cuanto-se-demora-de-cali-a-jamundi-la-tierra-del-cholao-1454.html) | C arango (public domain) |
 
-Batch 3 notes:
+### Notes
 
 - **Weakest origins in No. 61–70:** kouign-amann (the town is not contested, but the baker's story is family tradition), hot dry noodles (two rival stories, both set in Wuhan) and luwombo. Sources credit the royal court of Buganda in 1887 without naming the palace; Mengo is where the kingdom's main palace stands.
 - **Weakest origins in No. 71–90:**
@@ -128,13 +138,4 @@ Batch 3 notes:
 - **Looked at and left out:** Southland cheese roll, lolly cake, halal snack pack and neenish tart (no agreed town), pavlova (the claims are refuted or unproven), umm ali (no evidence for the legend), chakhchoukha (a whole region, not a town) and bak kut teh (Klang, Singapore and Fujian all claim it).
 - **Pan de jamón:** sources agree on the bakery and the year but give two different street corners in Caracas, so the entry names neither.
 - **Loco moco** uses `continent: "North America"`, because the map and `geo.js` count Hawaii as part of the United States.
-
-## Batch 1 notes
-
-- **Weakest-sourced origins:** reina pepiada (only news and food sites, no scholarly source), thieboudienne (oral tradition) and jerk pork (Boston Bay is "where jerk was first sold", not provably where it was born). Each says so in its `disputed` text.
-- **No single inventor:** ajiaco and tangia are credited to their city, not to a person.
-- **Disputed origins** are in `disputed` for Sachertorte, thieboudienne, reina pepiada, lamington, vada pav, Hawaiian pizza, hawawshi, chorrillana, xiaolongbao, tiramisu, cheesesteak, dim sim, Bauru, cassoulet, budae-jjigae, chilli crab, chiles en nogada, chicken tikka masala, pie floater, ajiaco and jerk pork.
-- **Dish names containing a place** (Hawaiian pizza, Philly cheesesteak, Bauru sandwich, Bircher muesli) work like Buffalo wings did. The hints never name the place. The Bauru entry warns that the town of Bauru is not where the sandwich was born.
-- **`local` in NAMES** is left out where the home-country name matches the English one (as with Tarte Tatin and Poutine), so the reveal doesn't show the same name twice.
-- **Caribbean dishes** (doubles, jerk pork) use `continent: "North America"`, which matches `geo.js`.
-- The photos for chilli crab, chiles en nogada, ajiaco and rocoto relleno link the original file rather than a 960 px thumbnail, because those originals are narrower than 960 px (the same approach the chivito entry uses).
+- The photo for rocoto relleno links the original file rather than a 960 px thumbnail, because that original is narrower than 960 px.
