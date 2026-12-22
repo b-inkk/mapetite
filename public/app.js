@@ -880,9 +880,75 @@
     window.scrollTo({ top: 0 });
   }
 
+  /* ---------- Addresses, Back and Forward ---------- */
+  // Every screen has its own address, so the browser's Back (the back swipe on a phone) steps
+  // through the game instead of leaving it, and a dish can be linked to: #cookbook, #atlas,
+  // #stats, #options, #dish-12 for an older dish, and no hash at all for today's dish.
+  // Whatever follows the ? (like ?profile=) is kept.
+  const hashOf = (view, idx) => view !== "play" ? "#" + view : idx === todayIdx ? "" : "#dish-" + (idx + 1);
+  const urlOf = (view, idx) => location.pathname + location.search + hashOf(view, idx);
+  const here = () => location.pathname + location.search + location.hash;
+  // Where the browser won't let a page touch its history (some embedded frames), the game still
+  // works: only Back doesn't.
+  const hist = (how, st, url) => { try { history[how](st, "", url); } catch (e) {} };
+  // What the address asks for. A dish that isn't out yet, or a hash we don't know, gives null.
+  function readHash() {
+    const h = location.hash.slice(1);
+    if (!h) return { view: "play", idx: todayIdx };
+    if (h !== "play" && ORDER.includes(h)) return { view: h, idx: cur ? curIdx : todayIdx };
+    const m = /^dish-(\d+)$/.exec(h), n = m ? +m[1] : 0;
+    return n >= 1 && n <= RELEASED ? { view: "play", idx: n - 1 } : null;
+  }
+  // Shows what the address says without adding to the history: on load and on Back or Forward.
+  // An address we can't show falls back to today's dish, and the address bar is tidied to match.
+  function route() {
+    const r = readHash() || { view: "play", idx: todayIdx };
+    const moved = !cur || r.idx !== curIdx || r.view !== curView;
+    if (!cur || r.idx !== curIdx) loadDish(r.idx);
+    if (moved) show(r.view);
+    if (location.hash !== hashOf(r.view, r.idx)) hist("replaceState", null, urlOf(r.view, r.idx));
+  }
+  // Goes somewhere from inside the game and adds it to the history, so Back comes back from it.
+  // Going to where we already are adds nothing.
+  function go(view, idx = curIdx) {
+    const url = urlOf(view, idx);
+    hideSheet();
+    if (backing) pending = url; // a closed sheet is still stepping back: add the entry once it lands
+    else if (url === here()) closeSheet(); // nowhere new: at most a sheet's entry to step back over
+    else if (onSheet()) hist("replaceState", null, url); // the new screen takes the sheet's entry
+    else hist("pushState", null, url);
+    // The page turns only after the entry is added: the browser notes how far down the old screen
+    // was at that moment, and Back returns there (halfway down the Cookbook, say), not to the top.
+    if (idx !== curIdx) loadDish(idx);
+    show(view);
+  }
+  function onPop() {
+    // Forward onto the entry of a sheet that has been closed: nothing to show there, step back off it.
+    if (onSheet()) { if ($("#overlay").hidden && !backing) { backing = true; history.back(); } return; }
+    const closing = backing; backing = false;
+    if (pending) { if (pending !== here()) hist("pushState", null, pending); pending = null; return; }
+    if (!closing) hideSheet(); // Back with a sheet open closes the sheet
+    route();
+    if (closing && !$("#overlay").hidden) hist("pushState", { sheet: true }); // a sheet opened meanwhile
+  }
+  window.addEventListener("popstate", onPop);
+  window.addEventListener("hashchange", onPop); // a hash typed or pasted into the address bar
+
   /* ---------- Overlay, share, toast ---------- */
-  function openSheet(html) { $("#sheetBody").innerHTML = html; $("#overlay").hidden = false; }
-  function closeSheet() { $("#overlay").hidden = true; $("#sheetBody").innerHTML = ""; }
+  // An open sheet has a history entry of its own (same address), so Back closes the sheet rather
+  // than turning the page or leaving. Closing it any other way steps back over that entry, so
+  // no dead Back press is left behind. That step takes a moment: backing is true until it lands.
+  let backing = false, pending = null;
+  const onSheet = () => !!(history.state && history.state.sheet);
+  function hideSheet() { $("#overlay").hidden = true; $("#sheetBody").innerHTML = ""; }
+  function openSheet(html) {
+    $("#sheetBody").innerHTML = html; $("#overlay").hidden = false;
+    if (!onSheet() && !backing) hist("pushState", { sheet: true });
+  }
+  function closeSheet() {
+    hideSheet();
+    if (onSheet() && !backing) { backing = true; history.back(); }
+  }
   let toastTimer = null;
   function toast(msg) {
     const t = $("#toast"); t.textContent = msg; t.hidden = false;
@@ -1034,7 +1100,7 @@
   /* ---------- Events ---------- */
   document.addEventListener("click", (e) => {
     const tab = e.target.closest(".tab");
-    if (tab) { if (tab.dataset.view === "play" && tab.classList.contains("on") && curIdx !== todayIdx) loadDish(todayIdx); show(tab.dataset.view); return; }
+    if (tab) { go(tab.dataset.view, tab.dataset.view === "play" && tab.classList.contains("on") ? todayIdx : curIdx); return; }
     if (e.target.id === "overlay") { closeSheet(); return; }
     const el = e.target.closest("[data-action]");
     if (!el) return;
@@ -1042,16 +1108,14 @@
     if (a === "home") {
       // The logo and name go back to today's dish, from any tab or an older dish.
       e.preventDefault();
-      if (!$("#overlay").hidden) closeSheet();
-      if (curIdx !== todayIdx) loadDish(todayIdx);
-      show("play");
+      go("play", todayIdx);
       window.scrollTo(0, 0);
     }
     else if (a === "drop") dropPin();
     else if (a === "how") openSheet(howHTML());
     else if (a === "hinttab") { hintTab = +el.dataset.n; $("#hintbox").innerHTML = hintboxHTML(cur, resOf(cur)); }
     else if (a === "close") closeSheet();
-    else if (a === "goto") show(el.dataset.view);
+    else if (a === "goto") go(el.dataset.view);
     else if (a === "share") openShare();
     else if (a === "share-img") shareImage(el.dataset.mode);
     else if (a === "share-text") copy(shareText());
@@ -1060,11 +1124,10 @@
       // Any dish so far that isn't finished, today's included, so there's no scrolling the book.
       const left = OUT.map((d, i) => i).filter((i) => !resOf(DISHES[i]).done && i !== curIdx);
       if (!left.length) { toast(resOf(cur).done ? "You've played every dish so far. Come back tomorrow." : "This is the only dish left to play."); return; }
-      loadDish(left[Math.floor(Math.random() * left.length)]);
-      show("play");
+      go("play", left[Math.floor(Math.random() * left.length)]);
       window.scrollTo(0, 0);
     }
-    else if (a === "play") { if (!$("#overlay").hidden) closeSheet(); loadDish(+el.dataset.idx); show("play"); }
+    else if (a === "play") { loadDish(+el.dataset.idx); go("play"); }
     else if (a === "read") { const d = DISHES[+el.dataset.idx]; openSheet(`<div class="reader" data-idx="${el.dataset.idx}">${recipeHTML(d, resOf(d), { read: true })}</div>`); if (resOf(d).done && !sendResult(d)) needCrowd(d); }
     else if (a === "taste") {
       const id = el.dataset.id, v = el.dataset.v;
@@ -1118,8 +1181,8 @@
       state = blank(); state.prefs.seenHow = true; state.prefs.seenData = true;
       try { localStorage.removeItem(KEY); localStorage.removeItem(PID_KEY); } catch (e) {}
       pidMem = null;
-      save(); syncOptions(); setTiles(); clearDraft(); closeSheet();
-      loadDish(todayIdx); show("play"); toast("Progress cleared");
+      save(); syncOptions(); setTiles(); clearDraft();
+      loadDish(todayIdx); go("play"); toast("Progress cleared");
     }
   });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeSheet(); });
@@ -1137,8 +1200,9 @@
   lt.addEventListener("change", () => { state.prefs.labels = lt.checked; save(); setTiles(); });
 
   /* ---------- Start ---------- */
-  loadDish(todayIdx);
-  show("play");
+  // Reloaded with a sheet open: the sheet is gone, so step back off its entry.
+  if (onSheet()) { backing = true; history.back(); }
+  route(); // today's dish, or wherever the address points (#stats, #dish-12)
   if (!state.prefs.seenHow) { openSheet(howHTML()); state.prefs.seenHow = true; state.prefs.seenData = true; save(); }
   else if (!state.prefs.seenData) { openSheet(DATA_NOTE); state.prefs.seenData = true; save(); }
   // Results finished while offline (or while the server was down) go out on the next visit.
