@@ -1629,7 +1629,7 @@
           "Add the sauce, garlic water, pickles, spring onion and chilli oil. Toss thoroughly and eat at once, before the sauce stiffens."
         ]
       },
-      image: { url: W + "7/7e/Hot_Dry_Noodles.jpg/960px-Hot_Dry_Noodles.jpg", author: "ZhengZhou", license: "CC BY-SA 4.0", page: C + "Hot_Dry_Noodles.jpg" }
+      image: { url: W + "9/9b/Reganmian_Noodles_in_Xinyang.jpg/960px-Reganmian_Noodles_in_Xinyang.jpg", author: "Renato Ganoza", license: "CC BY 2.0", page: C + "Reganmian_Noodles_in_Xinyang.jpg" }
     },
     {
       id: "luwombo",
@@ -1815,7 +1815,7 @@
           "Lay the hot cassava on the leaves, add the crackling and pile the slaw and its juices on top."
         ]
       },
-      image: { url: W + "0/09/VIGORON.JPG/960px-VIGORON.JPG", author: "Nicaraguan food", license: "Public domain", page: C + "VIGORON.JPG" }
+      image: { url: W + "0/09/VIGORON.JPG/960px-VIGORON.JPG", author: "a Wikimedia Commons user", license: "Public domain", page: C + "VIGORON.JPG" }
     },
     {
       id: "kouign-amann",
