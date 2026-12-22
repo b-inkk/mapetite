@@ -21,6 +21,7 @@
   const $ = (s, r = document) => r.querySelector(s);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const fmt = (n) => Math.round(n).toLocaleString("en-US");
+  const plural = (n, one, many) => (n === 1 ? one : many || one + "s");
   const ORD = ["1st", "2nd", "3rd", "4th"];
 
   /* ---------- Dates ---------- */
@@ -83,6 +84,8 @@
   const isFav = (d) => state.favs.includes(d.id);
   // "I cooked this": dishes you made at home, with the day you ticked it (kept only in this
   // browser, never sent). Saves from before this existed simply have none.
+  // On screen "cooked" always means this tick, "found" means the hometown was found (a win), and
+  // a dish finished either way is "played", its recipe "collected". Counts keep to those words.
   const cookedOn = (d) => (state.cooked || {})[d.id] || "";
   const shortDay = (key) => new Date(key + "T12:00").toLocaleDateString("en-GB", { day: "numeric", month: "short" });
   const cookStampHTML = (d) => cookedOn(d) ? `<span class="cookstamp" aria-label="Cooked on ${shortDay(cookedOn(d))}">cooked<small>${shortDay(cookedOn(d))}</small></span>` : "";
@@ -103,7 +106,7 @@
   function crowdHTML(d) {
     const r = crowd[d.id] && crowd[d.id].results;
     if (!r) return `<p class="crowd" hidden></p>`;
-    return `<p class="crowd">Everyone so far: <b>${pct(r.solved, r.plays)}%</b> found the hometown, <b>${pct(r.wonIn[0], r.plays)}%</b> on the first pin <small>· ${fmt(r.plays)} cooks</small></p>`;
+    return `<p class="crowd">Everyone so far: <b>${pct(r.solved, r.plays)}%</b> found the hometown, <b>${pct(r.wonIn[0], r.plays)}%</b> on the first pin <small>· ${fmt(r.plays)} players</small></p>`;
   }
   // What sits under the hometown story once a dish is finished.
   const afterHTML = (d) => tasteHTML(d) + crowdHTML(d);
@@ -689,15 +692,15 @@
     const got = all.filter(([d]) => resOf(d).done).length;
     const bound = !sealedOnly && lastIdx <= todayIdx && got === all.length;
     const prog = sealedOnly ? "Starts tomorrow"
-      : bound ? `All ${all.length} cooked`
-      : `${got} of ${all.length} cooked<span class="track"><span class="fill" style="width:${(got / all.length) * 100}%"></span></span>`;
+      : bound ? `${all.length > 1 ? `All ${all.length}` : "1 of 1"} collected`
+      : `${got} of ${all.length} collected<span class="track"><span class="fill" style="width:${(got / all.length) * 100}%"></span></span>`;
     return [bound, `<header class="volhead"><h3><span class="volno">Vol. ${roman(v + 1)}</span> · ${MONTHS[first.getMonth()]} ${first.getFullYear()}</h3>
       <span class="volprog">${prog}</span>${bound ? `<span class="volseal" aria-hidden="true">Complete</span>` : ""}</header>`];
   }
   function renderCookbook() {
     document.querySelectorAll("[data-filter]").forEach((b) => b.classList.toggle("on", b.dataset.filter === cookFilter));
     const got = OUT.filter((d) => resOf(d).done).length;
-    $("#collectCount").innerHTML = `<b>${got}</b> of ${RELEASED} recipes collected<span class="track"><span class="fill" style="width:${(got / RELEASED) * 100}%"></span></span>`;
+    $("#collectCount").innerHTML = `<b>${got}</b> of ${RELEASED} ${plural(RELEASED, "recipe")} collected<span class="track"><span class="fill" style="width:${(got / RELEASED) * 100}%"></span></span>`;
     const keep = ([d]) => {
       const r = resOf(d);
       if (cookFilter === "all") return true;
@@ -717,7 +720,7 @@
       html += `<section class="volume${bound ? " bound" : ""}">${head}<div class="cards">${sealed}${items.map(([d, i]) => resOf(d).done ? cardHTML(d, i, "cook") : slotHTML(d, i)).join("")}</div></section>`;
     }
     $("#cookbookCards").innerHTML = any ? html
-      : `<p class="empty">${cookFilter === "todo" ? "Every dish so far is cooked. Come back tomorrow." : "Nothing under this filter yet."}</p>`;
+      : `<p class="empty">${cookFilter === "todo" ? "You've played every dish so far. Come back tomorrow." : "Nothing under this filter yet."}</p>`;
   }
 
   let atlasMap = null, atlasLayer = null;
@@ -733,7 +736,7 @@
     found.forEach((d) => L.marker([d.origin.lat, d.origin.lng], { icon: homeIcon }).addTo(atlasLayer).bindPopup(`<b>${esc(d.name)}</b><br>${esc(d.origin.place)}, ${esc(d.origin.country)}`));
     const conts = [...new Set(OUT.map((d) => d.continent))];
     $("#atlasSummary").innerHTML = `
-      <div class="big">${found.length} <small>of ${RELEASED} hometowns found</small></div>
+      <div class="big">${found.length} <small>of ${RELEASED} ${plural(RELEASED, "hometown")} found</small></div>
       <div class="bars">${conts.map((c) => {
         const all = OUT.filter((d) => d.continent === c), got = all.filter((d) => resOf(d).won).length;
         return `<div class="bar"><span>${esc(c)}</span><span class="track"><span class="fill" style="display:block;width:${(got / all.length) * 100}%"></span></span><span class="n">${got}/${all.length}</span></div>`;
@@ -747,6 +750,7 @@
     const avg = won.length ? (won.reduce((a, r) => a + r.guesses.length, 0) / won.length).toFixed(1) : "–";
     const firsts = done.map((r) => r.guesses[0].km);
     const best = firsts.length ? `${fmt(Math.min(...firsts))} km` : "–";
+    const cookedN = DISHES.filter(cookedOn).length; // ticked "I cooked this", nothing to do with playing
     const tile = (v, k) => `<div class="tile"><div class="v">${v}</div><div class="k">${k}</div></div>`;
     const counts = [1, 2, 3, 4, 5].map((n) => won.filter((r) => r.guesses.length === n).length).concat(done.length - won.length);
     const maxBar = Math.max(1, ...counts);
@@ -755,13 +759,13 @@
     const row = (label, i) => `<div class="drow${i === hl ? " hl" : ""}"><span class="dn">${label}</span><span class="dtrack"><span class="dfill${counts[i] ? "" : " zero"}" style="width:${counts[i] ? Math.max(9, (counts[i] / maxBar) * 100) : 0}%"><b>${counts[i]}</b></span></span></div>`;
     $("#statsBody").innerHTML = `
       <div class="tiles">
-        ${tile(done.length, "Dishes played")}
+        ${tile(done.length, plural(done.length, "Dish played", "Dishes played"))}
         ${tile(done.length ? Math.round((won.length / done.length) * 100) + "%" : "–", "Hometowns found")}
         ${tile(state.streak.count, "Daily streak")}
         ${tile(state.streak.best, "Best streak")}
         ${tile(avg, "Average pins")}
         ${tile(best, "Closest first pin")}
-        ${tile(DISHES.filter(cookedOn).length, "Dishes cooked").replace(`class="tile"`, `class="tile cooked"`)}
+        ${tile(cookedN, plural(cookedN, "Recipe cooked at home", "Recipes cooked at home")).replace(`class="tile"`, `class="tile cooked"`)}
       </div>`;
     // The facing page: how many pins each find took.
     $("#statsDist").innerHTML = `<div class="dist"><div class="drows">
@@ -892,7 +896,7 @@
       <li><strong>${phone() ? "Below that" : "Left page"}:</strong> a new recipe hint after every miss.</li>
       <li>Find the hometown to win the recipe.</li>
     </ol>
-    <div class="actions"><button class="btn primary" data-action="close">Start cooking</button></div>`;
+    <div class="actions"><button class="btn primary" data-action="close">Start playing</button></div>`;
 
   // Shown once to players who were here before votes and results started reaching the server,
   // as privacy.html's Changes section promises.
@@ -1055,7 +1059,7 @@
     else if (a === "random") {
       // Any dish so far that isn't finished, today's included, so there's no scrolling the book.
       const left = OUT.map((d, i) => i).filter((i) => !resOf(DISHES[i]).done && i !== curIdx);
-      if (!left.length) { toast(resOf(cur).done ? "Every dish so far is cooked. Come back tomorrow." : "This is the only dish left to cook."); return; }
+      if (!left.length) { toast(resOf(cur).done ? "You've played every dish so far. Come back tomorrow." : "This is the only dish left to play."); return; }
       loadDish(left[Math.floor(Math.random() * left.length)]);
       show("play");
       window.scrollTo(0, 0);

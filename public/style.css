@@ -430,7 +430,7 @@ h1, h2, h3, .title, .btn, .tab, .big, .tile .v, .stamp, .card .nm, .origin .wher
 .collect .track { flex: 0 1 220px; height: 8px; background: var(--paper-2); border-radius: 4px; overflow: hidden; }
 .collect .fill { display: block; height: 100%; background: var(--olive); }
 .card .no em { float: right; font-style: normal; font-family: var(--body); font-size: 12px; color: var(--ink-2); letter-spacing: .04em; padding-top: 2px; }
-/* An empty album slot for a dish not cooked yet, and tomorrow's sealed card. */
+/* An empty album slot for a dish not played yet, and tomorrow's sealed card. */
 .card.slot, .card.sealed { background: transparent; box-shadow: none; border: 2px dashed var(--rule); }
 .card.slot:hover { border-color: var(--ink-2); box-shadow: none; }
 .card .hole { display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3; background: repeating-linear-gradient(135deg, var(--paper-2) 0 8px, transparent 8px 16px); }
@@ -659,7 +659,7 @@ h1, h2, h3, .title, .btn, .tab, .big, .tile .v, .stamp, .card .nm, .origin .wher
 .sharecard .sheetbtns { justify-content: center; margin-top: 18px; }
 
 /* Cookbook volumes: one per month. The heading is a pencilled spine while the month is open;
-   once every dish of a finished month is cooked it is bound in dark cloth with gilt lettering
+   once every dish of a finished month is played it is bound in dark cloth with gilt lettering
    and a red "Complete" stamp. */
 .volume + .volume { margin-top: 34px; }
 .volhead { position: relative; display: flex; align-items: center; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 16px; padding: 9px 16px 9px 20px; border: 1.5px dashed var(--rule); border-left: 6px solid var(--olive); border-radius: 2px; }
@@ -701,7 +701,7 @@ h1, h2, h3, .title, .btn, .tab, .big, .tile .v, .stamp, .card .nm, .origin .wher
   .methodsec:has(.cookstamp) .method li:nth-child(-n+2) { padding-right: 68px; }
   .cookmark { width: 50px; height: 50px; font-size: 12.5px; right: 6px; bottom: 6px; }
 }
-/* Seven Stats tiles: "Dishes cooked" runs across the bottom, so it never sits alone. */
+/* Seven Stats tiles: "Recipes cooked at home" runs across the bottom, so it never sits alone. */
 .tile.cooked { grid-column: 1 / -1; }
 
 /* ==========================================================================
