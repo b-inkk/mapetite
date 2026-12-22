@@ -1578,6 +1578,271 @@
         ]
       },
       image: { url: W + "0/02/Khachapuri_Adjaruli_with_egg_and_butter_2016.jpg/960px-Khachapuri_Adjaruli_with_egg_and_butter_2016.jpg", author: "Eugene Krasnaok", license: "CC BY 4.0", page: C + "Khachapuri_Adjaruli_with_egg_and_butter_2016.jpg" }
+    },
+    {
+      id: "pan-de-jamon",
+      name: "Pan de jamón",
+      nameHint: "Pan de jamón",
+      course: "Bread · Rolled and baked",
+      blurb: "A soft, glossy loaf rolled around cured pork and studded with sweet and salty things, so that every slice shows a spiral.",
+      region: "South America",
+      continent: "South America",
+      common: ["Flour", "Yeast", "Milk", "Butter", "Eggs"],
+      distinctive: ["Sliced ham", "Raisins", "Stuffed green olives"],
+      note: "First advertised by a bakery in December 1905. One account says it began as a way to use the last scraps of meat left on the bone.",
+      origin: { place: "Caracas", country: "Venezuela", iso: "862", lat: 10.5055, lng: -66.9146, radiusKm: 40 },
+      disputed: null,
+      story: "Lucas Ramella, a doctor who owned the Panadería Ramella in central Caracas, sold the first ones for Christmas 1905: plain dough with small cubes of ham. Rival bakeries had their own on sale a year later, and over time bakers added raisins, olives and other extras. It is now a fixture of the Christmas table across Venezuela.",
+      recipe: {
+        serves: "Makes 1 large loaf", time: "1 hr, plus 2 hr rising",
+        ingredients: ["500 g strong white flour", "7 g dried yeast", "60 g sugar and 1 tsp salt", "200 ml warm milk", "1 egg, plus 1 beaten egg to glaze", "75 g soft butter", "400 g thinly sliced ham", "75 g raisins, soaked in warm water and drained", "100 g pimento-stuffed green olives"],
+        steps: [
+          "Knead the flour, yeast, sugar, salt, milk, egg and butter into a smooth, soft dough, about 10 minutes. Cover and leave to rise for 1½ hours.",
+          "Roll out to a rectangle about 40 × 30 cm. Cover with the ham, leaving a bare strip along one long edge, then scatter over the raisins and olives.",
+          "Roll up tightly towards the bare edge, seal it and tuck in the ends. Lay seam side down on a lined tray, prick the top with a fork and leave for 30 minutes.",
+          "Brush with beaten egg and bake at 180°C for 35 to 40 minutes, until deep golden. Cool for 20 minutes before slicing."
+        ]
+      },
+      image: { url: W + "6/6d/Pan_de_jamon,_Venezuelan_food.jpg/960px-Pan_de_jamon,_Venezuelan_food.jpg", author: "Wilfredo Rodríguez", license: "CC BY-SA 4.0", page: C + "Pan_de_jamon,_Venezuelan_food.jpg" }
+    },
+    {
+      id: "hot-dry-noodles",
+      name: "Hot dry noodles",
+      nameHint: "Hot dry noodles",
+      course: "Noodles · Blanched and dressed",
+      blurb: "Springy wheat noodles with no broth at all, tossed while steaming hot in a thick, nutty sauce with crunchy pickles.",
+      region: "East Asia",
+      continent: "Asia",
+      common: ["Wheat noodles", "Soy sauce", "Spring onion", "Garlic"],
+      distinctive: ["Sesame paste", "Pickled radish", "Pickled long beans", "Chilli oil"],
+      note: "Legend says a hawker in the 1930s spilled sesame oil over his unsold noodles, then boiled them up again the next morning and gave the result its name.",
+      origin: { place: "Wuhan", country: "China", iso: "156", lat: 30.5928, lng: 114.3055, radiusKm: 40 },
+      disputed: "Another account credits Cai Mingwei, a noodle seller in the same city who worked out the sesame-paste version sold today.",
+      story: "The best-known story credits Li Bao, a food seller in the Hankou district of Wuhan in the 1930s. To stop his leftover noodles spoiling in the heat he boiled and drained them, then knocked sesame oil over them by accident. Reheated and seasoned the next day, they sold out. The city is now known for its breakfasts, and this is the favourite.",
+      recipe: {
+        serves: "Serves 2", time: "25 min",
+        ingredients: ["300 g fresh alkaline wheat noodles (or fresh ramen noodles)", "1 tbsp toasted sesame oil", "4 tbsp Chinese sesame paste, or tahini with 1 tsp sesame oil", "4 tbsp hot water", "2 tbsp light soy sauce and 1 tsp dark soy sauce", "1 tsp black rice vinegar and ½ tsp sugar", "1 small garlic clove, crushed into 1 tbsp water", "4 tbsp chopped pickled radish or pickled long beans", "2 spring onions, sliced, and chilli oil to taste"],
+        steps: [
+          "Boil the noodles until almost done, a minute less than the packet says. Drain, toss with the sesame oil and spread on a tray to cool, fanning them so they stay separate.",
+          "Stir the hot water into the sesame paste a little at a time until it is smooth and pourable. Mix in the soy sauces, vinegar and sugar.",
+          "Dip the noodles in boiling water for 20 to 30 seconds, until piping hot, then drain well and divide between two bowls.",
+          "Add the sauce, garlic water, pickles, spring onion and chilli oil. Toss thoroughly and eat at once, before the sauce stiffens."
+        ]
+      },
+      image: { url: W + "7/7e/Hot_Dry_Noodles.jpg/960px-Hot_Dry_Noodles.jpg", author: "ZhengZhou", license: "CC BY-SA 4.0", page: C + "Hot_Dry_Noodles.jpg" }
+    },
+    {
+      id: "luwombo",
+      name: "Luwombo",
+      nameHint: "Luwombo",
+      course: "Stew · Steamed in leaves",
+      blurb: "Meat in a rich nut sauce, tied up in a smoked leaf and steamed for hours until it is tender and faintly smoky.",
+      region: "East Africa",
+      continent: "Africa",
+      common: ["Chicken", "Onion", "Tomatoes", "Salt"],
+      distinctive: ["Banana leaves, softened over a flame", "Groundnut paste"],
+      note: "Created in 1887 by the head cook to a king. For years it was served only to royalty and their guests.",
+      origin: { place: "Mengo, Kampala", country: "Uganda", iso: "800", lat: 0.3017, lng: 32.5661, radiusKm: 40 },
+      disputed: null,
+      story: "Kawuuta, head cook to Kabaka (King) Mwanga of Buganda, is said to have first served it in 1887, wrapping a whole royal meal in a banana leaf. The kingdom's main palace stands on Mengo Hill, now part of Kampala. Once reserved for the king, his chiefs and his visitors, luwombo is now eaten all over Uganda.",
+      recipe: {
+        serves: "Serves 4", time: "2 hr 30 min",
+        ingredients: ["4 large pieces of banana leaf, plus extra to line the pan", "8 bone-in chicken pieces, skin removed", "2 tbsp oil", "1 onion, chopped", "3 tomatoes, chopped", "150 g smooth unsweetened peanut butter", "400 ml warm water or chicken stock", "1 tsp salt", "Kitchen string, and boiled plantain or rice to serve"],
+        steps: [
+          "Pass the leaves over a low flame, or dip them in boiling water, until they turn glossy and bend without splitting. Trim off the thick rib.",
+          "Brown the chicken in the oil and set aside. Soften the onion in the same pan, add the tomatoes and cook to a thick sauce.",
+          "Stir the peanut butter into the warm water until smooth, add to the pan with the salt and simmer for 5 minutes.",
+          "Sit each leaf in a bowl, add 2 pieces of chicken and a quarter of the sauce, then gather up the edges and tie tightly.",
+          "Stand the parcels on a rack lined with spare leaves over simmering water. Cover and steam for 1½ to 2 hours, topping up the water, until the chicken is cooked through and very tender."
+        ]
+      },
+      image: { url: W + "b/b0/Chicken_Luwombo_stew_02.jpg/960px-Chicken_Luwombo_stew_02.jpg", author: "Ssemmanda will", license: "CC BY-SA 4.0", page: C + "Chicken_Luwombo_stew_02.jpg" }
+    },
+    {
+      id: "banoffee-pie",
+      name: "Banoffee pie",
+      nameHint: "Banoffee pie",
+      course: "Dessert · Assembled, chilled",
+      blurb: "A crisp shell filled with soft caramel, sliced fruit and a thick cloud of whipped cream, often dusted with coffee or chocolate.",
+      region: "Northern Europe",
+      continent: "Europe",
+      common: ["Flour", "Butter", "Sugar", "Double cream"],
+      distinctive: ["Bananas", "Boiled condensed milk", "Coffee"],
+      note: "Worked out in 1971 by a chef and a restaurant owner who tried apples and mandarins first. The owner made up the name.",
+      origin: { place: "Jevington, East Sussex", country: "United Kingdom", iso: "826", lat: 50.792, lng: 0.214, radiusKm: 50 },
+      disputed: null,
+      story: "Chef Ian Dowding and owner Nigel Mackenzie created it in 1971 at the Hungry Monk, a restaurant in the village of Jevington. Dowding had been struggling with an American recipe for a coffee toffee pie, until his sister told him about boiling tins of condensed milk into soft toffee. Mackenzie suggested bananas, and the name. They spelled it “banoffi”.",
+      recipe: {
+        serves: "Serves 8", time: "1 hr, plus chilling",
+        ingredients: ["300 g shortcrust pastry", "1 tin (397 g) ready-made caramel or dulce de leche", "3 ripe but firm bananas", "300 ml double cream", "1 tbsp caster sugar", "½ tsp instant coffee powder, plus a pinch to finish"],
+        steps: [
+          "Line a deep 23 cm tart tin with the pastry and chill for 30 minutes. Bake blind with baking beans at 190°C for 15 minutes, then without them for 10 more, until crisp and golden. Cool completely.",
+          "Beat the caramel until smooth and spread it over the base. Use a tin sold as caramel: boiling sealed tins of condensed milk at home is risky, as they can burst.",
+          "Slice the bananas and lay them over the caramel.",
+          "Whip the cream with the sugar and coffee to soft peaks, spoon it over the bananas right to the edge and dust with a little more coffee. Chill for an hour and eat the same day."
+        ]
+      },
+      image: { url: W + "a/ac/Banoffeepie.jpg/960px-Banoffeepie.jpg", author: "Glen MacLarty", license: "CC BY 2.0", page: C + "Banoffeepie.jpg" }
+    },
+    {
+      id: "loco-moco",
+      name: "Loco moco",
+      nameHint: "Loco moco",
+      course: "Main · Griddled",
+      blurb: "A bed of plain white rice under a grilled beef patty and a fried egg, all smothered in brown gravy.",
+      region: "North America",
+      continent: "North America",
+      common: ["White rice", "Minced beef", "Egg", "Onion"],
+      distinctive: ["Brown gravy", "Soy sauce"],
+      note: "Put together in 1949 for hungry teenagers who wanted something cheap, filling and quicker than a sandwich. It took the nickname of one of them.",
+      origin: { place: "Hilo, Hawaii", country: "United States", iso: "840", lat: 19.7241, lng: -155.0868, radiusKm: 40 },
+      disputed: "Café 100, another diner in the same town, is sometimes named as the place that served it first.",
+      story: "Richard and Nancy Inouye ran the Lincoln Grill in Hilo, where a teenage sports club called the Lincoln Wreckers liked to hang out. In 1949 the teenagers asked for something they could afford, and Nancy filled a noodle bowl with rice, a hamburger patty and gravy. One boy's nickname was “Crazy”, so they called it “loco”. “Moco” was added because it rhymed.",
+      recipe: {
+        serves: "Serves 4", time: "40 min",
+        ingredients: ["600 g minced beef", "1 small onion, half finely chopped and half sliced", "1 tsp Worcestershire sauce", "2 tbsp butter", "2 tbsp plain flour", "500 ml beef stock", "1 tbsp soy sauce", "4 eggs", "Cooked short-grain rice for 4"],
+        steps: [
+          "Mix the beef with the chopped onion, Worcestershire sauce, salt and pepper. Shape into 4 flat patties.",
+          "Fry over a medium-high heat for 4 to 5 minutes a side, until browned and cooked through (71°C in the middle). Keep warm.",
+          "Melt the butter in the same pan and fry the sliced onion until soft. Stir in the flour for a minute, then whisk in the stock and soy sauce and simmer until thick.",
+          "Fry the eggs. Pile rice into bowls, add a patty, pour over plenty of gravy and top with an egg."
+        ]
+      },
+      image: { url: W + "b/b3/Loco_moco_(32605169782).jpg/960px-Loco_moco_(32605169782).jpg", author: "California Cow", license: "CC BY 2.0", page: C + "Loco_moco_(32605169782).jpg" }
+    },
+    {
+      id: "knafeh",
+      name: "Knafeh nabulsieh",
+      nameHint: "Knafeh",
+      course: "Dessert · Baked and syrup-soaked",
+      blurb: "Molten, stretchy white cheese under a crisp orange crust, drenched in scented syrup and cut into squares while hot.",
+      region: "Western Asia",
+      continent: "Asia",
+      common: ["Butter or ghee", "Sugar", "Lemon juice"],
+      distinctive: ["Shredded filo pastry (kataifi)", "Soft white brined cheese, desalted", "Orange blossom water", "Pistachios"],
+      note: "Older versions were filled with nuts. This one depends on a firm, salty local cheese that is soaked until it turns mild.",
+      origin: { place: "Nablus", country: "Palestine", iso: "275", lat: 32.2211, lng: 35.2544, radiusKm: 40 },
+      disputed: "Knafeh in general is older. Popular stories place the first in Egypt or in Damascus, made for a caliph during Ramadan.",
+      story: "Sweets called knafeh appear in medieval Arabic cookbooks, but the cheese-filled one is tied to Nablus and carries its name: knafeh nabulsieh. It is made with the city's own white cheese. In 2009 bakers there laid out a record-breaking tray about 74 metres long, using some 600 kg of cheese.",
+      recipe: {
+        serves: "Serves 8", time: "1 hr, plus soaking",
+        ingredients: ["400 g Nabulsi or Akkawi cheese (or 300 g firm mozzarella and 100 g ricotta)", "250 g kataifi pastry, thawed", "125 g ghee or butter, melted", "A few drops of orange food colouring (optional)", "Syrup: 200 g sugar, 120 ml water, 1 tsp lemon juice, 1 tsp orange blossom water", "2 tbsp chopped pistachios"],
+        steps: [
+          "Slice brined cheese and soak it in cold water for several hours in the fridge, changing the water often, until it no longer tastes salty. Drain well and grate. Mozzarella and ricotta need no soaking.",
+          "Simmer the sugar, water and lemon juice for 5 minutes. Add the orange blossom water and leave to cool.",
+          "Chop the pastry finely and rub in the melted ghee, and the colouring if using. Press two-thirds firmly into a buttered 25 cm tin.",
+          "Spread the cheese over, cover with the rest of the pastry and bake at 190°C for 30 to 35 minutes, until crisp and golden underneath.",
+          "Turn out upside down, pour over most of the syrup straight away and scatter with pistachios. Eat hot."
+        ]
+      },
+      image: { url: W + "0/06/Nablus_souq_kanafeh_131_-_Aug_2011.jpg/960px-Nablus_souq_kanafeh_131_-_Aug_2011.jpg", author: "Guillaume Paumier", license: "CC BY 3.0", page: C + "Nablus_souq_kanafeh_131_-_Aug_2011.jpg" }
+    },
+    {
+      id: "pique-macho",
+      name: "Pique macho",
+      nameHint: "Pique macho",
+      course: "Sharing plate · Fried",
+      blurb: "A mountain of chips piled with chopped beef, sliced sausage, onion, tomato, boiled egg and hot peppers, in its own gravy.",
+      region: "South America",
+      continent: "South America",
+      common: ["Potatoes", "Beef", "Onion", "Tomatoes", "Boiled eggs"],
+      distinctive: ["Sausages", "Locoto chillies", "Beer"],
+      note: "Invented in the 1970s for a group of regulars, some of them airline pilots, who wanted one big dish to pick at together over drinks.",
+      origin: { place: "Cochabamba", country: "Bolivia", iso: "068", lat: -17.3895, lng: -66.1568, radiusKm: 40 },
+      disputed: null,
+      story: "Evangelina Rojas and Honorato Quiñones ran a restaurant called El Prado in Cochabamba. One group of regulars, including airline pilots, met there on Saturday afternoons and wanted something to pick at late into the night, so Evangelina put together this plate. The story goes that the heat of the chillies made diners cry out that it was a snack “for machos”.",
+      recipe: {
+        serves: "Serves 4", time: "50 min",
+        ingredients: ["1 kg potatoes, cut into chips", "Oil for frying", "600 g beef sirloin or rump, in bite-sized pieces", "3 frankfurters or cooked sausages, sliced", "1 tsp ground cumin and 2 garlic cloves, crushed", "1 tbsp soy sauce and 150 ml beer", "2 red onions, sliced", "3 tomatoes, in wedges", "1 or 2 locoto or other hot red chillies, sliced", "4 hard-boiled eggs, quartered"],
+        steps: [
+          "Fry the chips in batches at 150°C until soft, then again at 185°C until crisp. Drain and salt.",
+          "Toss the beef with the cumin, garlic, salt and pepper. Sear in a very hot pan in two batches, then lift out.",
+          "Brown the sausages in the same pan. Pour in the beer and soy sauce and let it bubble for a few minutes to make a thin gravy.",
+          "Return the beef with half the onion, tomato and chilli, and toss for 2 minutes so the vegetables stay crisp.",
+          "Pile the chips on a big platter, tip everything over and top with the eggs and the remaining raw onion, tomato and chilli."
+        ]
+      },
+      image: { url: W + "8/81/Inigualable_pique_macho_Cochabambino.jpg/960px-Inigualable_pique_macho_Cochabambino.jpg", author: "EloyTigre", license: "CC BY-SA 4.0", page: C + "Inigualable_pique_macho_Cochabambino.jpg" }
+    },
+    {
+      id: "frog-cake",
+      name: "Frog cake",
+      nameHint: "Frog cake",
+      course: "Cake · Filled and iced",
+      blurb: "A small square of jam sponge under a dome of cream, sealed in smooth coloured fondant, with a wide-open mouth and two tiny eyes.",
+      region: "Oceania",
+      continent: "Oceania",
+      common: ["Flour", "Eggs", "Sugar", "Butter"],
+      distinctive: ["Raspberry jam", "Whipped buttercream", "Fondant icing"],
+      note: "A bakery's tearoom treat from the 1920s, thought to be inspired by the iced petits fours the owner saw in Paris. The original came in just one colour.",
+      origin: { place: "Adelaide", country: "Australia", iso: "036", lat: -34.9285, lng: 138.6007, radiusKm: 40 },
+      disputed: "The year and the inventor are uncertain. Accounts give 1922 or 1923, and the bakery credits no single person.",
+      story: "Balfours, a bakery that traces its roots in Adelaide to 1853, introduced the cake in the early 1920s for its tearooms. A family member may have been inspired by fondant-covered cakes on a 1923 trip to Paris. For decades it was sold only in South Australia, where the National Trust listed it as a heritage icon in 2001.",
+      recipe: {
+        serves: "Makes 9", time: "1 hr 30 min, plus chilling",
+        ingredients: ["Sponge: 3 eggs, 100 g caster sugar, 100 g self-raising flour, 40 g melted butter", "4 tbsp raspberry jam", "Buttercream: 150 g soft butter, 300 g icing sugar, 1 tsp vanilla, 1 tbsp milk", "600 g ready-to-roll fondant icing, coloured green", "A little white and dark icing, for the eyes"],
+        steps: [
+          "Whisk the eggs and sugar for 8 minutes until thick and pale. Fold in the flour, then the butter. Bake in a lined 20 cm square tin at 180°C for 18 to 20 minutes, until springy. Cool.",
+          "Split the sponge, sandwich it with the jam and cut into 9 squares.",
+          "Beat the butter, icing sugar, vanilla and milk until fluffy. Spoon a tall dome on each square and chill for 1 hour, until firm.",
+          "Roll out the fondant thinly, cut into 9 pieces and drape one over each cake. Smooth it down and trim the base.",
+          "Dip a sharp knife in hot water, wipe it dry and cut a slit across the front of each dome. Ease it open into a mouth, then pipe on two eyes."
+        ]
+      },
+      image: { url: W + "4/46/Frog_cakes.jpg/960px-Frog_cakes.jpg", author: "Bilby", license: "CC BY-SA 3.0", page: C + "Frog_cakes.jpg" }
+    },
+    {
+      id: "vigoron",
+      name: "Vigorón",
+      nameHint: "Vigorón",
+      course: "Street food · Boiled and fried",
+      blurb: "Soft boiled root vegetable and crunchy pork crackling under a heap of sharp, chilli-spiked cabbage slaw.",
+      region: "Central America",
+      continent: "North America",
+      common: ["Cabbage", "Tomato", "Onion", "Vinegar"],
+      distinctive: ["Cassava (yuca)", "Pork crackling (chicharrón)", "A square of banana leaf, as the plate"],
+      note: "Created around 1914 by a woman selling food at baseball games. She borrowed the name from a poster for a health tonic.",
+      origin: { place: "Granada", country: "Nicaragua", iso: "558", lat: 11.9299, lng: -85.956, radiusKm: 40 },
+      disputed: null,
+      story: "According to a 1971 history of Granada by Alejandro Barberena Pérez, the dish was invented in 1914 by María Luisa Cisneros Lacayo, known as “La Loca”. She sold food at the city's first baseball games and wanted something to beat her rivals' boiled corn. The name came from an advert for a tonic called Vigorón.",
+      recipe: {
+        serves: "Serves 4", time: "45 min, plus resting",
+        ingredients: ["1 kg cassava (yuca), fresh or frozen, peeled and cut into chunks", "½ white cabbage, finely shredded", "2 tomatoes, diced", "½ onion, finely sliced", "1 hot chilli, finely chopped", "5 tbsp white vinegar and the juice of 1 lime", "200 g pork crackling (chicharrón), ideally with some meat on it", "4 squares of banana leaf, washed (optional)"],
+        steps: [
+          "Mix the cabbage, tomatoes, onion, chilli, vinegar and lime juice with 1 tsp salt. Leave for at least 30 minutes, tossing now and then.",
+          "Put the cassava in plenty of salted water and boil for 25 to 30 minutes, until completely tender. Never eat it raw or underdone.",
+          "Drain, throw away the water and pull out any woody core.",
+          "Lay the hot cassava on the leaves, add the crackling and pile the slaw and its juices on top."
+        ]
+      },
+      image: { url: W + "0/09/VIGORON.JPG/960px-VIGORON.JPG", author: "Nicaraguan food", license: "Public domain", page: C + "VIGORON.JPG" }
+    },
+    {
+      id: "kouign-amann",
+      name: "Kouign-amann",
+      nameHint: "Kouign-amann",
+      course: "Pastry · Baked",
+      blurb: "A round, flat cake of folded bread dough, soft and buttery inside, with a shiny, shattering crust of caramelised sugar.",
+      region: "Western Europe",
+      continent: "Europe",
+      common: ["Flour", "Yeast", "Water", "Sugar"],
+      distinctive: ["A startling amount of salted butter"],
+      note: "Said to have been improvised around 1860 by a baker who had run out of cakes on a busy day. Its name simply means “butter cake”.",
+      origin: { place: "Douarnenez, Brittany", country: "France", iso: "250", lat: 48.0923, lng: -4.3298, radiusKm: 50 },
+      disputed: "Some suggest it grew out of a Swedish cake, as the port once traded with Scandinavia. The baker's story rests on family and local tradition.",
+      story: "Family and local tradition credit Yves-René Scordia, a baker in Douarnenez, around 1860. On a busy day he is said to have folded butter and sugar into plain bread dough to feed waiting customers. The name is Breton: kouign for cake, amann for butter. The traditional recipe is roughly 40 per cent dough, 30 per cent butter and 30 per cent sugar.",
+      recipe: {
+        serves: "Serves 8", time: "1 hr 30 min, plus rising and chilling",
+        ingredients: ["250 g strong white flour", "5 g dried yeast and ½ tsp salt", "160 ml lukewarm water", "200 g cold salted butter, plus extra for the tin", "200 g caster sugar"],
+        steps: [
+          "Knead the flour, yeast, salt and water into a smooth dough. Leave to rise for 1 hour, then chill for 30 minutes.",
+          "Beat the butter flat between sheets of baking paper to a 15 cm square. Roll the dough to a 25 cm square, sit the butter on it diagonally and fold the corners over to seal.",
+          "Roll out to a long rectangle, fold in three like a letter and chill for 30 minutes. Repeat, scattering half the sugar over the dough before folding. Chill again.",
+          "Roll out once more, scatter with most of the remaining sugar, fold in three and shape into a 23 cm round. Press into a well-buttered solid cake tin (not a loose-based one, as the caramel leaks).",
+          "Sprinkle with the last of the sugar and bake at 190°C for 40 to 45 minutes, until dark golden. Wait 5 minutes, then turn out carefully: the caramel is scalding. Eat warm."
+        ]
+      },
+      image: { url: W + "8/85/Kouignamann.JPG/960px-Kouignamann.JPG", author: "Haltopub", license: "Public domain", page: C + "Kouignamann.JPG" }
     }
   ];
 
@@ -1883,6 +2148,56 @@
       eaten: "Brought bubbling to the table. You stir the yolk and butter into the hot cheese, then tear off the crust and dip it in.",
       note: "Its shape is said to represent a boat on the sea, with the yolk as the sun.",
       cityHint: "A subtropical Black Sea port near the Turkish border, known for its seaside boulevard and a moving steel statue of two lovers."
+    },
+    "pan-de-jamon": {
+      eaten: "Sliced warm at Christmas dinner, on the same plate as a corn-dough parcel wrapped in leaves and a chicken and potato salad.",
+      note: "First advertised by a bakery in December 1905. One account says it began as a way to use the last scraps of meat left on the bone.",
+      cityHint: "A valley capital about 900 m above sea level, where the hero who freed half a continent from Spanish rule was born in 1783."
+    },
+    "hot-dry-noodles": {
+      eaten: "Breakfast, bought from a street stall before work and eaten fast from a paper bowl, often while walking.",
+      note: "Legend says a hawker in the 1930s spilled sesame oil over his unsold noodles, then boiled them up again the next morning and gave the result its name.",
+      cityHint: "A huge river city in the centre of the country, where the Yangtze meets its longest tributary, the Han. Its summers are famously sweltering."
+    },
+    "luwombo": {
+      eaten: "Each guest gets their own parcel, opened at the table, with steamed and mashed green bananas. A dish for weddings, Christmas and important visitors.",
+      note: "Created in 1887 by the head cook to a king. For years it was served only to royalty and their guests.",
+      cityHint: "A capital spread over many hills just north of Africa's largest lake. A royal palace still stands on one of them."
+    },
+    "banoffee-pie": {
+      eaten: "A cold slice at the end of a pub lunch or a dinner party. Its inventors never managed to take it off their menu.",
+      note: "Worked out in 1971 by a chef and a restaurant owner who tried apples and mandarins first. The owner made up the name.",
+      cityHint: "A tiny village in a fold of rolling chalk hills, a few kilometres inland from a seaside resort and some very tall white cliffs."
+    },
+    "loco-moco": {
+      eaten: "Breakfast, lunch or the meal after a surf, from a diner counter or a takeaway box. You break the yolk and let it run into the gravy.",
+      note: "Put together in 1949 for hungry teenagers who wanted something cheap, filling and quicker than a sandwich. It took the nickname of one of them.",
+      cityHint: "A rainy harbour town on the wet side of a large volcanic island, best known for a yearly hula festival."
+    },
+    "knafeh": {
+      eaten: "Bought by weight from huge round trays and eaten standing up, sometimes tucked into bread for breakfast. Shared at weddings, on holidays and through Ramadan.",
+      note: "Older versions were filled with nuts. This one depends on a firm, salty local cheese that is soaked until it turns mild.",
+      cityHint: "An old trading city in a valley between two mountains, also known for its olive oil soap."
+    },
+    "pique-macho": {
+      eaten: "One huge plate in the middle of the table, a fork each, and cold beer. Finishing one alone is a dare.",
+      note: "Invented in the 1970s for a group of regulars, some of them airline pilots, who wanted one big dish to pick at together over drinks.",
+      cityHint: "A city in a fertile valley about 2,500 m up in the Andes, nicknamed for its “eternal spring”. The giant Christ on its hill is taller than Rio's."
+    },
+    "frog-cake": {
+      eaten: "From a paper case with a cup of tea, or as a birthday treat from the bakery. People argue about whether to start with the head.",
+      note: "A bakery's tearoom treat from the 1920s, thought to be inspired by the iced petits fours the owner saw in Paris. The original came in just one colour.",
+      cityHint: "A coastal state capital founded in 1836 by free settlers, not convicts, with famous wine valleys on its doorstep."
+    },
+    "vigoron": {
+      eaten: "By hand, straight off the leaf, from a kiosk in the main square. No cutlery needed.",
+      note: "Created around 1914 by a woman selling food at baseball games. She borrowed the name from a poster for a health tonic.",
+      cityHint: "A brightly painted colonial city, founded in 1524, on the shore of Central America's largest lake. Hundreds of tiny islands lie just offshore."
+    },
+    "kouign-amann": {
+      eaten: "Warmed in the oven and torn or cut into small wedges, for Sunday dessert or an afternoon snack with cider or coffee.",
+      note: "Said to have been improvised around 1860 by a baker who had run out of cakes on a busy day. Its name simply means “butter cake”.",
+      cityHint: "A fishing port on a wide Atlantic bay, once a capital of sardine canning. Legend says a drowned city lies beneath the water."
     }
   };
   window.DISHES.forEach((d) => Object.assign(d, HINTS[d.id]));
@@ -1943,7 +2258,17 @@
     "milanesa-napolitana": { name: "Milanesa napolitana", local: "Milanesa a la napolitana" },
     "obwarzanek": { name: "Obwarzanek", local: "Obwarzanek krakowski" },
     "cobb-salad": { name: "Cobb salad" },
-    "adjarian-khachapuri": { name: "Adjarian khachapuri", local: "აჭარული ხაჭაპური · Acharuli" }
+    "adjarian-khachapuri": { name: "Adjarian khachapuri", local: "აჭარული ხაჭაპური · Acharuli" },
+    "pan-de-jamon": { name: "Pan de jamón" },
+    "hot-dry-noodles": { name: "Hot dry noodles", local: "热干面 · Reganmian" },
+    "luwombo": { name: "Luwombo", local: "Oluwombo" },
+    "banoffee-pie": { name: "Banoffee pie", local: "Banoffi pie" },
+    "loco-moco": { name: "Loco moco" },
+    "knafeh": { name: "Knafeh nabulsieh", local: "كنافة نابلسية" },
+    "pique-macho": { name: "Pique macho", local: "Pique a lo macho" },
+    "frog-cake": { name: "Frog cake" },
+    "vigoron": { name: "Vigorón" },
+    "kouign-amann": { name: "Kouign-amann" }
   };
   window.DISHES.forEach((d) => Object.assign(d, NAMES[d.id]));
 })();

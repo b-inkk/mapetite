@@ -1,8 +1,8 @@
 # New dishes
 
-48 dishes have been appended to `public/data.js` in two batches: Dish No. 13–45 (17 Nov 2026) and No. 46–60 (18 Nov 2026). With one dish a day from 10 Nov 2026, new dishes now run out after **8 Jan 2027**. The first 12 dishes are unchanged and in their original order.
+58 dishes have been appended to `public/data.js` in three batches: Dish No. 13–45 (17 Nov 2026), No. 46–60 (18 Nov 2026) and No. 61–70 (22 Dec 2026). One dish comes out per day, counting from `EPOCH` in `public/app.js` (26 Oct 2026 = Dish No. 1), so No. 60 comes out on 24 Dec 2026 and the last dish, No. 70, on **3 Jan 2027**. The first 12 dishes are unchanged and in their original order.
 
-All 60 dishes per continent: Asia 15, Europe 14, North America 13 (two of them Caribbean), South America 8, Africa 7, Oceania 3.
+All 70 dishes per continent: Asia 17, Europe 16, North America 15 (two of them Caribbean), South America 10, Africa 8, Oceania 4.
 
 ## Batch 1: No. 13–45
 
@@ -73,6 +73,32 @@ Batch 2 notes:
 - **Weakest origins:** milanesa napolitana ("popular belief" only, no named cook), torta ahogada (local lore) and karantika (the siege story is a legend). Adjarian khachapuri belongs to a region, not a town, so it gets a 60 km radius around Batumi.
 - **Considered and dropped:** Chiko Roll (no clear photo on Commons), Zanzibar pizza (no free photo on Commons), Ugandan rolex and Namibian kapana (no documented home town), beef Stroganoff and omurice (origin split between distant cities), and princess cake (credited to a cookbook rather than a place).
 - The photo for karantika links the original file because that original is 960 px wide or less.
+
+## Batch 3: No. 61–70
+
+New dishes in this batch: Asia 2, Europe 2, North America 2, South America 2, Africa 1, Oceania 1. No. 61 is a Christmas dish because it comes out on 25 Dec.
+
+Each origin was checked against its Wikipedia article (English, or Spanish for pan de jamón and pique macho) and the second source in the row, which was opened and read. Every photo is a freely licensed Wikimedia Commons file, viewed at full page size. The author and licence come from the file page, and each image URL and file page was checked to load on 22 Dec 2026.
+
+| No. | Dish | Origin (pin radius) | Main source(s) | Photo (licence) |
+| --- | --- | --- | --- | --- |
+| 61 | Pan de jamón | Caracas, Venezuela (40 km) | [Wikipedia (es): Pan de jamón](https://es.wikipedia.org/wiki/Pan_de_jam%C3%B3n); [El Estímulo](https://elestimulo.com/bienmesabe/navidad-buen-provecho/2025-11-20/pan-de-jamon-historia-completa-caracas/) | Wilfredo Rodríguez (CC BY-SA 4.0) |
+| 62 | Hot dry noodles | Wuhan, China (40) | [Wikipedia: Hot dry noodles](https://en.wikipedia.org/wiki/Hot_dry_noodles); [Wuhan city government / China News Service](https://www.wuhan.gov.cn/sy/kwh/202212/t20221207_2111754.shtml) | ZhengZhou (CC BY-SA 4.0) |
+| 63 | Luwombo | Mengo, Kampala, Uganda (40) | [Wikipedia: Luwombo](https://en.wikipedia.org/wiki/Luwombo); [New Vision](https://www.newvision.co.ug/news/1426924/didn-about-oluwombo) | Ssemmanda will (CC BY-SA 4.0) |
+| 64 | Banoffee pie | Jevington, UK (50: small village) | [Wikipedia: Banoffee pie](https://en.wikipedia.org/wiki/Banoffee_pie); [Ian Dowding](https://iandowding.co.uk/the-completely-true-and-utter-story-of-banoffi-pie/) (the chef's own account) | Glen MacLarty (CC BY 2.0) |
+| 65 | Loco moco | Hilo, Hawaii, USA (40) | [Wikipedia: Loco moco](https://en.wikipedia.org/wiki/Loco_moco); [National Geographic](https://www.nationalgeographic.com/culture/article/loco-moco-hawaii-food-history); [Honolulu Advertiser](https://archives-new.honoluluadvertiser.com/article/2006/Feb/05/ln/FP602050355.html) | California Cow (CC BY 2.0) |
+| 66 | Knafeh nabulsieh | Nablus, Palestine (40) | [Wikipedia: Knafeh](https://en.wikipedia.org/wiki/Knafeh); [The Guardian](https://www.theguardian.com/food/2021/mar/29/20-best-cheese-recipes-sami-tamimi-and-tara-wigley-knafeh-nabulseyeh) | Guillaume Paumier (CC BY 3.0) |
+| 67 | Pique macho | Cochabamba, Bolivia (40) | [Wikipedia (es): Pique macho](https://es.wikipedia.org/wiki/Pique_macho); [Opinión](https://www.opinion.com.bo/articulo/sabores-de-la-llajta/creador-del-pique-macho/20140912221900499254.html) | EloyTigre (CC BY-SA 4.0) |
+| 68 | Frog cake | Adelaide, Australia (40) | [Wikipedia: Frog cake](https://en.wikipedia.org/wiki/Frog_cake); [Australian Food Timeline](https://australianfoodtimeline.com.au/frog-cake/) | Bilby (CC BY-SA 3.0) |
+| 69 | Vigorón | Granada, Nicaragua (40) | [Wikipedia: Vigorón](https://en.wikipedia.org/wiki/Vigor%C3%B3n); [La Prensa](https://www.laprensani.com/2006/06/11/departamentales/1466587-vigoron-granadino) (retelling Barberena Pérez, 1971) | Nicaraguan food (public domain) |
+| 70 | Kouign-amann | Douarnenez, France (50: small town) | [Wikipedia: Kouign-amann](https://en.wikipedia.org/wiki/Kouign-amann); [Tourisme Bretagne](https://www.tourismebretagne.com/selon-mes-envies/gastronomie/les-specialites-bretonnes/le-kouign-amann/); [Guichet du Savoir](https://www.guichetdusavoir.org/question/voir/42177) | Haltopub (public domain) |
+
+Batch 3 notes:
+
+- **Weakest origins:** kouign-amann (the town is not contested, but the baker's story is family tradition), hot dry noodles (two rival stories, both set in Wuhan) and luwombo. Sources credit the royal court of Buganda in 1887 without naming the palace; Mengo is where the kingdom's main palace stands.
+- **Disputed details** are in `disputed` for hot dry noodles, loco moco, knafeh, frog cake and kouign-amann. All the rival claims for these are about the person or date, or an older related dish, so none uses `alt`.
+- **Pan de jamón:** sources agree on the bakery and the year but give two different street corners in Caracas, so the entry names neither.
+- **Loco moco** uses `continent: "North America"`, because the map and `geo.js` count Hawaii as part of the United States.
 
 ## Batch 1 notes
 
