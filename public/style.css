@@ -552,6 +552,21 @@ h1, h2, h3, .title, .btn, .tab, .big, .tile .v, .stamp, .card .nm, .origin .wher
 .opt.pidopt { cursor: default; }
 .opt.pidopt .btn { flex: none; }
 .opt small.pid { font-family: var(--body); color: var(--ink); background: var(--paper-2); padding: 2px 6px; border-radius: 3px; align-self: flex-start; overflow-wrap: anywhere; }
+/* Restore from a player id: the box and its button share a line under the explanation.
+   The box's text is 16px so phones don't zoom in when it is tapped. */
+.opt.restoreopt { cursor: default; border-bottom: 0; }
+.opt.restoreopt .otext { min-width: 0; }
+.restoreform { display: flex; gap: 10px; margin-top: 8px; }
+.restoreform input { flex: 1 1 0; width: 0; min-width: 0; font: 16px var(--body); color: var(--ink); background: #fffaf0; border: 1.5px solid var(--ink-2); border-radius: 6px; padding: 6px 10px; }
+.restoreform input::placeholder { color: var(--ink-3); }
+.restoreform input:focus-visible { outline: 2px solid var(--olive); outline-offset: 1px; }
+.restoreform input[aria-invalid=true] { border-color: var(--tomato); }
+.restoreform input:read-only { opacity: .6; }
+.restoreform .btn { flex: none; }
+.opt small.restoremsg { color: var(--tomato); margin-top: 4px; }
+.opt small.restoremsg:empty { display: none; }
+.log li.lognote { font-style: italic; color: var(--ink-3); }
+.sheet code { font-family: var(--body); background: var(--paper-2); padding: 1px 5px; border-radius: 3px; overflow-wrap: anywhere; }
 
 /* ---------- Disputed second hometown ---------- */
 /* The rival hometown on the map: a hollow mustard star. */
