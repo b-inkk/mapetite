@@ -4,6 +4,7 @@
 
 - `sculpt.py` builds the cast (`assets/cast.*`, not committed)
 - `lib.js` rigs, jungle, sky, fire, smoke; `shots.js` the shots; `main.js` captions and post effects
+- In the loud stretches (`LOUD` in `score.js`) bodies and cameras move on the beat and settle before the next one: `W()` is the beat-warped clock, `BC()` in `shots.js` takes one camera key per beat. In the quiet stretches the camera is smooth.
 - `audio.py` edits the song to the bar grid and adds synthesised layers
 
 The song is not in the repo. To rebuild, from this folder:
@@ -19,7 +20,7 @@ Check frames with `SCALE=.45 node render.mjs sheet out/sheet.jpg 0 5 12.5`.
 
 ## Facts
 
-- Hiding the cooking smoke is tradition, not documented fact, so the opening says "As the story is told" ([Saveur](https://www.saveur.com/jamaican-jerk-guide/); [Wikipedia](https://en.wikipedia.org/wiki/Jerk_(cooking)) calls it speculation).
+- Hiding the cooking smoke is tradition, not documented fact, and the woman is a made-up character, so the opening says "as the story is told" ([Saveur](https://www.saveur.com/jamaican-jerk-guide/); [Wikipedia](https://en.wikipedia.org/wiki/Jerk_(cooking)) calls it speculation).
 - The war, the capture of Nanny Town and the 1739-40 treaties: [First Maroon War](https://en.wikipedia.org/wiki/First_Maroon_War). The treaties also required the Maroons to help return people who escaped later; say so in the post caption.
 - Disguises, ambushes and the abeng horn: [Nanny Town](https://en.wikipedia.org/wiki/Nanny_Town).
 - The flag is the Union flag as it was before 1801.

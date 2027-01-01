@@ -53,32 +53,33 @@ def horn(t, notes, g=.5): # animal-horn call: reedy harmonics, scooped attack, b
         x = tt(d); fr = f * (1 - .11 * np.exp(-x * 13)) * (1 + .006 * np.sin(2 * np.pi * 5.1 * x) * np.clip(x * 1.5, 0, 1)) * (1 + .03 * np.clip((x - d + .25) / .25, 0, 1) * -1); ph = 2 * np.pi * np.cumsum(fr) / SR; br = np.clip(x / .09, 0, 1) * np.clip((d - x) / .22, 0, 1)
         y = sum(np.sin(h * ph + h * .3) * np.exp(-((h * f - 720) / 620) ** 2 * .5 - h * .05) * (1 + .5 * np.exp(-x * 6) * (h > 3)) for h in range(1, 15)); y = np.tanh(y * 1.1) * br + filt(nz(d), 500, 2600) * .06 * br; put(y, t + o, g, 'tone', rv=.55)
 # ---- the spots ----
-bed(0, T(2), np.stack([filt(nz(T(2)), 60, 260)] * 2, 1), .25, .05, .3); bed(0, T(1), crackle(T(1)), .55, .02); [heart(T(0, k), .5) for k in (0, 1, 2, 3)]; whoosh(T(0, 2), .4, .3); slam(T(0, 2), .35)
-slam(T(1), .45); [boots(T(1, k), .55) for k in range(4)]; slam(T(1, 2), .4); riser(T(0, 2), T(2) - .05, .5); whoosh(T(2), 1.0, .75, (150, 6000))
-slam(T(2), 1.25, True); thunder(T(2), .8); bed(T(2), T(4), rain(T(2)), 1.1); [step(T(2) + i * .139, .32, (-1) ** i * .3, True) for i in range(int(2 * BAR / .139))]
-for b in (T(2, 2), T(3), T(3, 2), T(4, 2), T(5, 2)): whoosh(b, .32, .5)
-slam(T(2, 2), .6); slam(T(3), .6); slam(T(3, 2), .75); thunder(T(3, 2), .45)
-whoosh(T(4), .4, .5); slam(T(4), .95); [boots(T(4, k), 1.0) for k in range(4)]; slam(T(4, 1), .35); slam(T(4, 2), .9); [metal(T(4, k) + .01, (2100, 3170, 4480), .25, .1, 20) for k in range(4)]
-slam(T(5), 1.0); bed(T(5), T(6), crackle(BAR, 40), 1.0); bed(T(5), T(6), filt(nz(BAR), 80, 500), .35); [boots(T(5, k), .6) for k in (0, 1)]; slam(T(5, 2), .8)
-for k in range(5): whoosh(T(5, 2) + .22 + k * .22, .14, .3, (500, 2600), (-.2, .4)) # flag snaps
-for k in range(4): rustle(T(6, k) - .06, .3, .4, (-.5, .3, .6, -.2)[k]); slam(T(6, k), .32 + k * .1); metal(T(6, k), (1320, 1985, 2640), .5, .09, 9)
-whoosh(T(7), .3, .5); slam(T(7), .7); [thud(T(7) + i * .11, .3, 60) for i in range(11)]; rustle(T(7), 1.1, .5)
-metal(T(7, 2), (1480, 2930, 4410, 6100), .6, .5, 9); thud(T(7, 2), .8, 60, False); slam(T(7, 2), .7); thud(T(7, 3), 1.0, 44); slam(T(7, 3), .8); [metal(T(7, 3) + .05 + rs.rand() * .35, (rs.uniform(1500, 3800),), .06, .12, 60) for _ in range(26)]
-for k in range(4): whoosh(T(8, k), .22, .28, (200, 1800)); thud(T(8, k), 1.05, 42); slam(T(8, k), .45)
-bed(T(8, 3), T(9, 2), crackle(3 * BT, 34), 1.0)
-for k, g in ((0, .9), (1, .8), (2, 1.25)): thud(T(9, k), g, 40); slam(T(9, k), .5 + .15 * k)
-bed(T(9, 2) - .05, T(9, 3), filt(nz(BT), 400, 3500), .5, .02, .4); [boots(T(8) + i * BT, .22) for i in range(8)]
-# the breath: everything gone but pulse, hiss and one thin note
-hole = T(9, 3); L = T(11, 1.6) - hole; x = tt(L); air = sweep(nz(L), 3200, 7200, .25) * np.linspace(.15, 1, len(x)) ** 1.5; bed(hole, T(11), air, .3, .2, .05)
-n = sum(np.sin(2 * np.pi * f * x * (1 + .0)) * a for f, a in ((1174.7, .5), (1181, .4), (2349, .12))) * np.linspace(.2, 1, len(x)) ** 1.6; bed(hole, T(11), n, .16, .4, .03, 'tone'); [heart(T(10, k), .8 + .1 * k) for k in (0, 1, 2, 3)]; bed(T(10, 2), T(11), crackle(2 * BT, 14), .6)
-metal(T(10, 3), (880, 1244, 1760), .9, .2, 5); whoosh(T(10, 3), .18, .35, (400, 2400)); whoosh(T(11), .25, .5, (200, 1500)); thud(T(11), 1.5, 36); slam(T(11), .6)
-bed(T(11), T(11, 1.5), filt(nz(1.5 * BT), 2500, 9000) * np.exp(-tt(1.5 * BT) * 5), .7, .005, .2); heart(T(11, 1), .45); put(boom(90, 44, .5, 9, 0), T(11, 3), .5, 'tone')
+loud = lambda t: t < T(9, 3) - .01 or T(12) - .01 < t < T(16) - .01
+def blow(t, g=.4): x = tt(.34); put(filt(nz(.34), 500, 2600) * np.sin(np.pi * np.clip(x / .34, 0, 1)) ** 1.5, t - .03, g, 'foley', 0, .05); put(crackle(.4, 60), t + .02, g * 1.6, 'foley')
+for h in S['HITS']: # every picture hit gets a body in the sound; every camera snap gets air
+    if loud(h[0]): slam(h[0], .28 + .72 * h[1] if h[1] < 1.35 else h[1] * .95, h[1] >= 1.35); whoosh(h[0], .2, .16 + .2 * h[1], (500, 5200), (-.5, .5) if int(h[0] / BT) % 2 else (.5, -.5))
+bed(0, T(2), np.stack([filt(nz(T(2)), 60, 260)] * 2, 1), .3, .05, .3); bed(0, T(2), crackle(T(2), 22), .7, .01)
+metal(0, (58, 117, 174, 311), 1.6, .8, 2.6); [boots(T(0, k), 1.0) for k in (0, 1)]; [heart(T(0, k), .7) for k in range(4)]; bed(0, T(1), filt(nz(BAR), 2200, 8000), .16, .02, .2); x = tt(BAR); bed(0, T(1), np.sin(2 * np.pi * 1174.7 * x) * (.4 + .6 * x / BAR), .07, .02, .05, 'tone')
+[blow(T(1, k), .6) for k in range(4)]; riser(T(0, 2), T(2) - .05, .6); whoosh(T(2), 1.0, .8, (150, 6000))
+thunder(T(2), .8); bed(T(2), T(4), rain(T(2)), 1.1); [step(T(2) + i * BT / 2, .6 if i % 2 == 0 else .35, (-1) ** i * .3, True) for i in range(16)]; thunder(T(3, 2), .5)
+for k in range(4): whoosh(T(4, k) + .18, .34, .5, (4200, 260)); boots(T(4, k), .5 + .2 * k); metal(T(4, k), (49 + 9 * k, 98, 147), .9, .3, 4)
+for k in range(3): thud(T(5, k), 1.5, 40 - 3 * k); whoosh(T(5, k), .2, .4, (200, 1600)); [metal(T(5, k) + .05 + rs.rand() * .3, (rs.uniform(700, 1700),), .05, .07, 70) for _ in range(14)]
+whoosh(T(5, 3) + .1, .3, .7, (120, 1800)); bed(T(5, 3), T(6), crackle(BT, 50), 1.3, .02); put(boom(80, 40, .9, 5, 0), T(5, 3), .7, 'foley')
+[thud(T(6) + i * .102, .34 if i % 3 else .5, 58) for i in range(12)]; rustle(T(6), 1.1, .5); metal(T(6, 2), (1480, 2930, 4410, 6100), .6, .6, 9); thud(T(6, 2), .9, 60, False); thud(T(6, 3), 1.2, 42); [metal(T(6, 3) + .05 + rs.rand() * .35, (rs.uniform(1500, 3800),), .06, .12, 60) for _ in range(26)]
+thud(T(7), 1.0, 44); bed(T(7), T(7, 2), crackle(2 * BT, 40), 1.1); rustle(T(7, 1), .5, .7); thud(T(7, 2), 1.6, 36); bed(T(7, 2) - .03, T(7, 3), filt(nz(BT), 300, 3200), .7, .02, .4); [boots(T(7, k), .25) for k in range(4)]
+# they come up over the bank: seven steps, each one heavier
+for k in range(7): t = T(8, k); g = .5 + .2 * k; boots(t, g); boots(t + .03, g * .6); thud(t, .35 + .08 * k, 50); heart(t, .3 + .07 * k); metal(t, (55, 82, 110 + 6 * k), .8, .12 + .07 * k, 3.5); metal(t + .02, (2100, 3170, 4480), .2, .03 + .02 * k, 22)
+bed(T(8), T(9, 3), crackle(7 * BT, 30) * np.linspace(.2, 1.3, int(7 * BT * SR)), .9, .1, .05); riser(T(8, 1), T(9, 3) - .02, .85, (120, 5200))
+# the hole: crack, hiss, pulse, one note climbing with the camera
+hole = T(9, 3); metal(hole + .1, (1900, 2750), .09, .5, 50); metal(hole + .34, (1500, 2300), .09, .4, 50); metal(hole + .47, (2100, 3100), .07, .3, 60); L = T(11) - hole; x = tt(L); u = x / L
+bed(hole, T(11), sweep(nz(L), 2600, 7200, .25) * (.25 + .75 * u), .34, .1, .02); fr = 587.3 * 2 ** (u * 1.0); ph = 2 * np.pi * np.cumsum(fr) / SR; bed(hole, T(11), (np.sin(ph) * .5 + np.sin(ph * 1.006) * .45 + .15 * np.sin(2 * ph)) * (.15 + .85 * u ** 1.6), .2, .3, .01, 'tone')
+[heart(T(9, 3 + k), .8 + .12 * k) for k in range(5)]; bed(T(10, 1), T(11), crackle(3 * BT, 18), .9); put(filt(nz(.5), 500, 1900) * np.sin(np.pi * tt(.5) / .5) ** 2, T(10, 2.2), .4, 'foley') # a sniff
+slam(T(11), 1.25, True); metal(T(11), (880, 932, 1245, 1865), 1.2, .55, 3); whoosh(T(11), .2, .6, (400, 5000)); put(boom(90, 44, .5, 9, 0), T(11, 3), .6, 'tone')
 # second drop
 r = sweep(nz(.5), 300, 9000) * np.linspace(0, 1, int(.5 * SR)) ** 3; put(r, T(12) - .5, .6, 'fx')
-slam(T(12), 1.5, True); thunder(T(12), .7); [rustle(T(12) + k * .07, .8, .6, (-.8, .7, 0, -.4, .5)[k]) for k in range(5)]; whoosh(T(12, 2), .35, .6); slam(T(12, 2), .85); rustle(T(12, 2), 1.1, .55)
-horn(T(13) + .02, [(0, .34, 233.1), (.37, 1.3, 311.1)], .62); horn(T(13) + .02, [(0, .34, 116.5), (.37, 1.3, 155.6)], .3); slam(T(13), .55); whoosh(T(13, 2), .4, .7); slam(T(13, 2), 1.15); slam(T(13, 3), .6); bed(T(13, 2), T(14), rain(2 * BT), .8); [step(T(13, 2) + i * .135, .4, (-1) ** i * .5, True) for i in range(9)]; metal(T(13, 2) + .62, (900, 2210, 3330), .4, .3, 14)
-for k in range(4): whoosh(T(14, k), .2, .45, (600, 6000)); slam(T(14, k), (.9, .55, .7, .7)[k]); metal(T(14, k), (74, 148, 222, 391), 1.2, .5, 3.5)
-thunder(T(14, 2), .8); slam(T(15), .8); [boots(T(15, k), .8 - .3 * k) for k in (0, 1)]; whoosh(T(15, 2), .5, .5, (900, 200)); slam(T(15, 2), 1.35, True); metal(T(15, 2), (310, 742, 1180, 2050, 3160), 1.3, .6, 5); thud(T(15, 2), .9, 40); metal(T(15, 2) + .2, (742, 1180, 2050), .5, .2, 10)
+thunder(T(12), .7); [rustle(T(12) + k * .07, .8, .6, (-.8, .7, 0, -.4, .5)[k]) for k in range(5)]; whoosh(T(12, 2), .35, .6); rustle(T(12, 2), 1.1, .55)
+horn(T(13) + .02, [(0, .34, 233.1), (.37, 1.3, 311.1)], .62); horn(T(13) + .02, [(0, .34, 116.5), (.37, 1.3, 155.6)], .3); whoosh(T(13, 2), .4, .7); bed(T(13, 2), T(14), rain(2 * BT), .8); [step(T(13, 2) + i * .135, .4, (-1) ** i * .5, True) for i in range(9)]; metal(T(13, 2) + .62, (900, 2210, 3330), .4, .3, 14)
+for k in range(4): whoosh(T(14, k), .2, .45, (600, 6000)); metal(T(14, k), (74, 148, 222, 391), 1.2, .5, 3.5)
+thunder(T(14, 2), .8); [boots(T(15, k), .8 - .3 * k) for k in (0, 1)]; whoosh(T(15, 2), .5, .5, (900, 200)); metal(T(15, 2), (310, 742, 1180, 2050, 3160), 1.3, .6, 5); thud(T(15, 2), .9, 40); metal(T(15, 2) + .2, (742, 1180, 2050), .5, .2, 10)
 # dawn, today
 x = tt(2 * BAR + .6); pad = sum(np.sin(2 * np.pi * f * x + i) * (.6 + .4 * np.sin(x * .9 + i)) for i, f in enumerate((116.5, 174.6, 233.1, 293.7, 349.2))) / 5; bed(T(16), T(18, 1), pad, .3, .9, .7, 'tone')
 def bird(t, g, pan): 
@@ -99,8 +100,8 @@ for h in S['HITS']:
     i = int(h[0] * SR); n = int(.32 * SR); a = min(.72, .6 * h[1]); dk[i:i + n] = np.minimum(dk[i:i + n], 1 - a * np.exp(-np.arange(n) / SR * 10))
 calm = np.interp(t_, [0, T(2) - .05, T(2), T(9, 3), T(12), T(16), T(16) + .4, DUR], [1.35, 1.3, 1, 1, 1, 1, 1.9, 1.9]); song *= (dk * calm)[:, None]
 ir = np.stack([filt(nz(2.6), 180, 6500) for _ in 'lr'], 1) * np.exp(-tt(2.6) * 2.9)[:, None]; ir /= np.sqrt((ir ** 2).sum(0)); wet = np.stack([fftconvolve(send[:, c], ir[:, c])[:len(send)] for c in (0, 1)], 1)
-G = dict(hit=.95, fx=.72, foley=.85, bed=.55, tone=.6); layers = sum(buses[k] * G[k] for k in G) + wet * .5
-g = np.ones(len(song)); g[int(T(11, 2.1) * SR):int(T(11, 3) * SR) - 200] = 0; k = int(.12 * SR); i = int(T(11, 2.1) * SR); g[i - k:i] = np.linspace(1, 0, k); layers *= g[:, None] # real silence before the eyes open
+G = dict(hit=.72, fx=.56, foley=.66, bed=.55, tone=.6); layers = sum(buses[k] * G[k] for k in G) + wet * .5
+g = np.ones(len(song)); g[int(T(11, 2) * SR):int(T(11, 3) * SR) - 200] = 0; k = int(.12 * SR); i = int(T(11, 2) * SR); g[i - k:i] = np.linspace(1, 0, k); layers *= g[:, None] # real silence before the eyes open
 mx = song * .8 + layers; e = np.interp(t_, [0, DUR - .9, DUR - .02], [1, 1, 0]); mx *= e[:, None]; mx = filt(mx, 26)
 def limit(x, c=.79): # look-ahead peak limiter
     from scipy.ndimage import maximum_filter1d, uniform_filter1d

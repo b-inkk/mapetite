@@ -1,5 +1,5 @@
 import { THREE, loadCast, clamp, mix, ss, out, back, tick, rng } from './lib.js';
-import { T, BAR, BEAT, HITS, CAPS, DUR } from './score.js';
+import { T, BAR, BEAT, HITS, CAPS, DUR, isLoud } from './score.js';
 const q = new URLSearchParams(location.search), S = +(q.get('scale') || 1), W = Math.round(1080 * S), H = Math.round(1920 * S), G = +(q.get('gl') || .6667);
 const cv = document.getElementById('out'), x = cv.getContext('2d', { willReadFrequently: true }); cv.width = W; cv.height = H;
 const R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); R.setPixelRatio(1); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.15; R.setClearColor(0);
@@ -14,14 +14,16 @@ function text(str, cx, y, size, col, u, o = {}) { // slam in: over-scale, settle
   if (u < 0) return; const e = clamp(u / .13), s = mix(1.55, 1, out(e)); x.save(); x.translate(cx, y); x.scale(s, s); x.globalAlpha = clamp(u / .05) * (o.a ?? 1); x.font = o.font || `${size}px Anton`; x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.letterSpacing = (o.ls ?? .5) + 'px'; x.lineJoin = 'round';
   x.shadowColor = 'rgba(0,0,0,.85)'; x.shadowBlur = size * .22; x.shadowOffsetY = size * .05; x.strokeStyle = 'rgba(4,8,8,.9)'; x.lineWidth = size * .1; x.strokeText(str, 0, 0); x.shadowColor = o.glow || 'transparent'; x.shadowBlur = o.glow ? size * .35 : 0; x.shadowOffsetY = 0; x.fillStyle = col; x.fillText(str, 0, 0); x.restore(); }
 function captions(t) { for (const c of CAPS) { if (t < c.a - 1e-4 || t >= c.b - 1e-4) continue; const base = (c.y ?? .665) * 1920; let y = base; x.save(); x.scale(S, S);
-    if (c.tag) text(c.tag.toUpperCase(), 540, y - 122, 38, '#d9e2df', t - c.a + 1, { font: '600 38px BC', ls: 2.5 });
-    c.l.forEach(([s, at, hot], i) => { const S0 = s.toUpperCase(); x.font = '100px Anton'; let size = hot ? 124 : 100; const w = x.measureText(S0).width / 100; if (c.y === .5) size *= .88; size = Math.min(size, 850 / w); if (c.y === .5) y = 960 + (i ? 118 : -14); else y = base + i * 132; text(S0, 540, y, size, hot ? '#ffb02e' : '#fbf7ec', t - at, { glow: hot ? 'rgba(255,110,10,.55)' : null }); });
+    if (c.tag) text(c.tag.toUpperCase(), 540, y - 122, 38, '#d9e2df', t - c.a + 1, { font: '600 40px BC', ls: 2 });
+    c.l.forEach(([s, at, hot], i) => { const S0 = s.toUpperCase(); x.font = '100px Anton'; let size = hot ? 124 : 100; const w = x.measureText(S0).width / 100; if (c.y === .5) size *= .88; size = Math.min(size, 850 / w); if (c.y === .5) y = 960 + (i ? 118 : -14); else y = base + i * (c.l.length > 2 ? 118 : 132); text(S0, 540, y, size, hot ? '#ffb02e' : '#fbf7ec', t - at, { glow: hot ? 'rgba(255,110,10,.55)' : null }); });
     x.restore(); } }
 window.renderAt = t => {
   let i = shots.findIndex(s => t < s.b - 1e-4); if (i < 0) i = shots.length - 1; const c = get(i), u = clamp((t - c.def.a) / (c.def.b - c.def.a)), k = kick(t);
   x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1; x.filter = 'none'; x.fillStyle = '#000'; x.fillRect(0, 0, W, H); x.imageSmoothingQuality = 'high';
   if (c.views.length == 2) { const h = Math.round(H * .43); draw3d(c.views[0], u, t, k, W, h); x.drawImage(R.domElement, 0, 0, W, h); draw3d(c.views[1], u, t, k, W, h); x.drawImage(R.domElement, 0, H - h, W, h); }
-  else { draw3d(c.views[0], u, t, k, W, H); x.drawImage(R.domElement, 0, 0, W, H); }
+  else { const f = t / BEAT + 1e-4, since = (f - Math.floor(f)) * BEAT, n = isLoud(t) && c.def.blur !== 0 && since > .01 && since < .2 && c.views[0].stepped ? 6 : 1; // shutter blur while the camera is snapping
+    for (let j = 0; j < n; j++) { const tt = t - j / n / 55; draw3d(c.views[0], u, tt, k, W, H); x.globalAlpha = 1 / (j + 1); x.drawImage(R.domElement, 0, 0, W, H); } x.globalAlpha = 1; }
+  if (isLoud(t)) { const f = t / BEAT + 1e-4, e = .2 * Math.exp(-(f - Math.floor(f)) * BEAT * 9); if (e > .01) { x.globalCompositeOperation = 'color-dodge'; x.fillStyle = `rgba(150,150,140,${e})`; x.fillRect(0, 0, W, H); x.globalCompositeOperation = 'source-over'; } }
   // bloom
   sx.filter = 'brightness(.95) contrast(2.3) blur(' + 5 * S + 'px)'; sx.globalCompositeOperation = 'copy'; sx.drawImage(cv, 0, 0, small.width, small.height); x.globalCompositeOperation = 'screen'; x.globalAlpha = c.def.bloom ?? .55; x.drawImage(small, 0, 0, W, H); sx.filter = 'blur(' + 16 * S + 'px)'; sx.drawImage(small, 0, 0); x.globalAlpha = (c.def.bloom ?? .55) * .6; x.drawImage(small, 0, 0, W, H);
   // colour split on hits
