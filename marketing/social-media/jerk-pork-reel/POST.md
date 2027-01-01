@@ -1,4 +1,4 @@
-# Post text (draft, until the reel is final)
+# Post text
 
 ## Caption
 
