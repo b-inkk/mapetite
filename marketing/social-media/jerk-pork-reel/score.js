@@ -1,5 +1,5 @@
 // One timeline for picture and sound. Times are bar:beat on the song's own grid.
-export const BPM = 98.18, BEAT = 60 / BPM, BAR = BEAT * 4, FPS = 30, BARS = 22, DUR = BARS * BAR;
+export const BPM = 98.18, BEAT = 60 / BPM, BAR = BEAT * 4, FPS = 30, BARS = 24, DUR = BARS * BAR;
 export const T = (bar, beat = 0) => bar * BAR + beat * BEAT;
 // Song edit: the drop is at 39.10 s in the file. Each cut starts and ends on a bar line.
 const D = 39.10;
@@ -7,7 +7,7 @@ export const SONG = [
   { at: T(0), from: D - 2 * BAR, len: T(9, 3) },              // rise, first drop, eight loud bars minus the last beat
   { at: T(9, 3), from: D + 7 * BAR + 3 * BEAT, len: BEAT, fade: .25 }, // the song's own one-beat hole
   { at: T(12), from: D + 8 * BAR, len: 4 * BAR },              // second drop
-  { at: T(16), from: D + 16 * BAR, len: 6 * BAR },             // bass falls away
+  { at: T(16), from: D + 16 * BAR, len: 8 * BAR },             // bass falls away
 ];
 // Loud stretches: here every body and every camera moves on the beat, then settles. Outside them, motion is smooth.
 export const LOUD = [[0, T(9, 3)], [T(12), T(16)]];
@@ -26,7 +26,7 @@ export const HITS = [
   [T(11), .7, .09, .1, .9],
   [T(12), 1.7, .14, .95, 1.3], [T(12, 1), .6, .05, .12, .4], [T(12, 2), 1, .07, .25, .7], [T(12, 3), .5, .04, .08, .4], [T(13), .9, .06, .3, .6], [T(13, 1), .5, .04, .08, .35], [T(13, 2), 1.3, .09, .3, .9], [T(13, 3), .9, .06, .15, .6],
   [T(14), 1, .07, .3, .6], [T(14, 1), .8, .05, .25, .5], [T(14, 2), .9, .06, .3, .6], [T(14, 3), .8, .05, .25, .5], [T(15), .9, .06, .2, .6], [T(15, 1), .5, .04, .06, .3], [T(15, 2), 1.5, .11, .4, 1.1],
-  [T(16), 0, .02, .5, 0], [T(21), .3, .035, .08, .15],
+  [T(16), 0, .02, .5, 0],
 ];
 // Captions: white set-up, ember punch line
 export const CAPS = [ // one plain idea per bar; the opening question is answered at bars 16-17, the meal is named at bar 19
@@ -49,5 +49,6 @@ export const CAPS = [ // one plain idea per bar; the opening question is answere
   { a: T(17), b: T(18), l: [['And her people', T(17)], ['stay free.', T(17, 1.5), 1]] },
   { a: T(18), b: T(19), l: [['Today, nobody', T(18)], ['hides the smoke.', T(18, 2), 1]], y: .7 },
   { a: T(19), b: T(20), l: [['That hidden meal became', T(19)], ['jerk pork.', T(19, 2), 1]] },
-  { a: T(20), b: T(21), l: [['Where was the first', T(20)], ['jerk pork stand?', T(20, 2), 1]] },
+  { a: T(20), b: T(22), l: [['Now people', T(20)], ['follow the smoke.', T(20, 2), 1]] },
+  { a: T(22), b: T(24) + 1, l: [['To one small beach.', T(22)], ['Could you find it?', T(22, 2), 1]], y: .665 },
 ];

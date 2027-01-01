@@ -1,6 +1,6 @@
 # Reel: the fire they had to hide (jerk pork, Dish No. 44)
 
-54 seconds, 1080x1920, 30 fps. Everything on screen is modelled and lit in code; `score.js` is the single timeline that the picture, the captions and the sound all read.
+59 seconds, 1080x1920, 30 fps. Everything on screen is modelled and lit in code; `score.js` is the single timeline that the picture, the captions and the sound all read.
 
 - `sculpt.py` builds the cast (`assets/cast.*`, not committed)
 - `lib.js` rigs, jungle, sky, fire, smoke; `shots.js` the shots; `main.js` captions and post effects

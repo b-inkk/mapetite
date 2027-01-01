@@ -87,10 +87,13 @@ def bird(t, g, pan):
 [bird(t, .07, p) for t, p in ((T(16) + .7, -.6), (T(16, 3), .6), (T(17, 2), -.4), (T(18) + .3, .7))]; bed(T(16), T(18), np.stack([filt(nz(2 * BAR), 300, 1600), filt(nz(2 * BAR), 300, 1600)], 1), .05, .8, .3)
 w = tt(BAR); bed(T(18), T(19), filt(nz(BAR), 250, 2600) * (.4 + .6 * np.sin(w * 1.5) ** 2), .22, .1, .3); siz = lambda d: filt(nz(d), 4200, 13000) * (.5 + .5 * np.abs(filt(nz(d), None, 30) * 12).clip(0, 1)); bed(T(18), T(19), siz(BAR), .18, .05); bed(T(19), T(20), siz(BAR), .5, .02, .25); bed(T(19), T(20), crackle(BAR, 30), .7)
 slam(T(18), .4); whoosh(T(18), .6, .4, (300, 5000)); whoosh(T(19), .4, .4); slam(T(19), .45); metal(T(19, 2), (1480, 2930, 4410), .7, .5, 8); thud(T(19, 2), 1.1, 50, False); slam(T(19, 2), .8)
-def pluck(t, f, g): x = tt(.8); put(np.sin(2 * np.pi * f * x) * np.exp(-x * 9) + .35 * np.sin(2 * np.pi * f * 3.93 * x) * np.exp(-x * 24), t, g, 'tone', rs.uniform(-.3, .3), .3)
-whoosh(T(20), .4, .4)
-for k, f in enumerate((233.1, 293.7, 349.2, 466.2)): pluck(T(20, k), f, .5); thud(T(20, k), .45, 70, False); k and whoosh(T(20, k), .28, .22, (500, 3000))
-slam(T(20, 2), .35); whoosh(T(21), .45, .5); slam(T(21), 1.0, True); [pluck(T(21), f, .42) for f in (233.1, 349.2, 466.2, 587.3)]; horn(T(21) + .03, [(0, 1.5, 233.1)], .22)
+def pluck(t, f, g): x = tt(1.6); put(np.sin(2 * np.pi * f * x) * np.exp(-x * 4) + .3 * np.sin(2 * np.pi * f * 3.93 * x) * np.exp(-x * 18), t, g, 'tone', rs.uniform(-.4, .4), .5)
+# follow the smoke: air rising, through the cloud, out over the island
+whoosh(T(20), .6, .35, (200, 2600)); bed(T(20), T(20, 2), siz(2 * BT), .25, .05, .8); bed(T(20), T(20, 2), crackle(2 * BT, 18), .5, .02, .6); L = T(21, 2) - T(20, 1); u = np.linspace(0, 1, int(L * SR)); bed(T(20, 1), T(21, 2), sweep(nz(L), 260, 1900, .7) * np.sin(np.pi * u ** 1.5) ** 2, .75, .2, .4); put(boom(60, 40, 2.4, 4, 0), T(21), .42, 'tone', rv=.5)
+w = tt(3 * BAR); bed(T(21), T(24), np.stack([filt(nz(3 * BAR), 180, 1100), filt(nz(3 * BAR), 180, 1100)], 1) * (.45 + .55 * np.sin(w * 1.25) ** 2)[:, None], .17, .8, 1.6)
+x = tt(3 * BAR); pad = sum(np.sin(2 * np.pi * f * x + i) * (.6 + .4 * np.sin(x * .7 + i)) for i, f in enumerate((116.5, 174.6, 233.1, 293.7, 349.2))) / 5; bed(T(21), T(24), pad, .34, 1.2, 1.8, 'tone')
+for k, f in enumerate((233.1, 293.7, 349.2, 466.2, 587.3, 698.5)): pluck(T(21, 2 + k), f, .3)
+[pluck(T(23), f, .26) for f in (233.1, 349.2, 466.2, 587.3)]; put(boom(58, 36, 2.2, 4, 0), T(23), .5, 'tone', rv=.5)
 # ---- song edit, ducked a touch under the big hits ----
 src = load(song_f); song = np.zeros((N + 6 * SR, 2))
 for c in S['SONG']:
@@ -98,11 +101,11 @@ for c in S['SONG']:
 dk = np.ones(len(song)); t_ = np.arange(len(song)) / SR
 for h in S['HITS']:
     i = int(h[0] * SR); n = int(.32 * SR); a = min(.72, .6 * h[1]); dk[i:i + n] = np.minimum(dk[i:i + n], 1 - a * np.exp(-np.arange(n) / SR * 10))
-calm = np.interp(t_, [0, T(2) - .05, T(2), T(9, 3), T(12), T(16), T(16) + .4, DUR], [1.35, 1.3, 1, 1, 1, 1, 1.9, 1.9]); song *= (dk * calm)[:, None]
+calm = np.interp(t_, [0, T(2) - .05, T(2), T(9, 3), T(12), T(16), T(16) + .4, DUR], [1.35, 1.3, 1, 1, 1, 1, 1.9, 1.9]); song *= (dk * calm * np.interp(t_, [0, T(22), T(23, 2), DUR], [1, 1, .35, .1]))[:, None] # the song sinks under the sea instead of stopping
 ir = np.stack([filt(nz(2.6), 180, 6500) for _ in 'lr'], 1) * np.exp(-tt(2.6) * 2.9)[:, None]; ir /= np.sqrt((ir ** 2).sum(0)); wet = np.stack([fftconvolve(send[:, c], ir[:, c])[:len(send)] for c in (0, 1)], 1)
 G = dict(hit=.72, fx=.56, foley=.66, bed=.55, tone=.6); layers = sum(buses[k] * G[k] for k in G) + wet * .5
 g = np.ones(len(song)); g[int(T(11, 2) * SR):int(T(11, 3) * SR) - 200] = 0; k = int(.12 * SR); i = int(T(11, 2) * SR); g[i - k:i] = np.linspace(1, 0, k); layers *= g[:, None] # real silence before the eyes open
-mx = song * .8 + layers; e = np.interp(t_, [0, DUR - .9, DUR - .02], [1, 1, 0]); mx *= e[:, None]; mx = filt(mx, 26)
+mx = song * .8 + layers; e = np.interp(t_, [0, DUR - 1.3, DUR - .02], [1, 1, 0]); mx *= e[:, None]; mx = filt(mx, 26)
 def limit(x, c=.79): # look-ahead peak limiter
     from scipy.ndimage import maximum_filter1d, uniform_filter1d
     p = np.abs(x).max(1); g = np.minimum(1, c / np.maximum(maximum_filter1d(p, 480), 1e-6)); return x * uniform_filter1d(g, 480)[:, None]
@@ -110,6 +113,6 @@ mx = limit(mx * .78)[:N]
 import soundfile as sf
 for nme, x in (('', mx), ('.song', song[:N] * .8), ('.layers', layers[:N])): sf.write(out_f.replace('.wav', nme + '.wav'), x, SR, subtype='FLOAT')
 db = lambda x: 20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-9)
-for b in range(22): a, z = int(T(b) * SR), int(T(b + 1) * SR); print(f"bar {b:2d}  song {db(song[a:z]*.8):6.1f}  layers {db(layers[a:z]):6.1f}  mix {db(mx[a:z]):6.1f}")
+for b in range(24): a, z = int(T(b) * SR), int(T(b + 1) * SR); print(f"bar {b:2d}  song {db(song[a:z]*.8):6.1f}  layers {db(layers[a:z]):6.1f}  mix {db(mx[a:z]):6.1f}")
 L2 = [(round(h[0], 2), round(db(layers[int(h[0]*SR):int((h[0]+.14)*SR)]) - db(song[int(h[0]*SR):int((h[0]+.14)*SR)] * .8), 1)) for h in S['HITS']]; print('layer minus song, first 140 ms of each hit:', L2)
 print('hole', db(mx[int(T(11, 2.3) * SR):int(T(11, 2.9) * SR)]), 'peak', np.abs(mx).max())
