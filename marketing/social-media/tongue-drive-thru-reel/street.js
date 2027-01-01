@@ -87,11 +87,13 @@ function guy(c, tx, ty, { t = 0, beat = 0, out = 1, open = 0.3, chew = 0, food =
   blob(c, [[462, 1600], [618, 1600], [634, 1706], [540, 1750], [446, 1706]], dark, { sh: 6 }); const ch = new Path2D('M436 1722C460 1812 620 1812 644 1722'); strip(c, ch, CITY.yellow, 13, { sh: 6 });
   for (const k of [-1, 1]) { ell(c, 540 + k * 168, 1466, 27, 42, skin, { sh: 7 }); strip(c, curve([540 + k * 160, 1448], [540 + k * 178, 1462], [540 + k * 164, 1482]), dark, 5, { sh: 0 }); }
   blob(c, [[376, 1400], [386, 1310], [444, 1240], [540, 1214], [636, 1240], [694, 1310], [704, 1400], [702, 1510], [668, 1606 + jaw], [600, 1660 + jaw], [540, 1672 + jaw], [480, 1660 + jaw], [412, 1606 + jaw], [378, 1510]], skin, { sh: 8 });
-  // bald, clean cheeks, moustache and chin beard
+  // very short buzzcut: a shaded scalp stippled with dots, cut off at a crisp barber's hairline
+  { const scalp = new Path2D('M380 1392L379 1330L388 1304L444 1242L540 1216L636 1242L692 1304L701 1330L700 1392L684 1384L676 1322Q664 1306 650 1305Q540 1290 430 1305Q416 1306 404 1322L396 1384Z'); c.fillStyle = 'rgba(38,26,20,.62)'; c.fill(scalp); c.save(); c.clip(scalp); c.fillStyle = '#1d1512'; for (let r = 0; r < 24; r++) for (let q = 0; q < 42; q++) { const x = 376 + q * 8 + (r % 2) * 4 + (hash(r, q) - 0.5) * 3, y = 1212 + r * 7.8 + (hash(q, r) - 0.5) * 3; c.beginPath(); c.arc(x, y, 1.7 + hash(r, q, 3) * 0.9, 0, 7); c.fill(); } c.restore();
+    c.strokeStyle = '#1d1512'; c.lineWidth = 3.5; c.lineJoin = 'round'; c.stroke(new Path2D('M396 1384L404 1322Q416 1306 430 1305Q540 1290 650 1305Q664 1306 676 1322L684 1384')); }
+  // clean cheeks, moustache and chin beard
   blob(c, [[440, 1552], [452, 1506], [490, 1488], [540, 1484], [590, 1488], [628, 1506], [640, 1552], [634, 1612], [606, 1662 + jaw], [540, 1682 + jaw], [474, 1662 + jaw], [446, 1612]], hair, { sh: 0 });
-  for (const k of [-1, 1]) { c.strokeStyle = INK; c.lineWidth = 15; c.beginPath(); c.arc(540 + k * 176, 1526, 17, 0, 7); c.stroke(); c.strokeStyle = CITY.yellow; c.lineWidth = 8; c.stroke(); }
   // front-camera shine
-  c.fillStyle = 'rgba(255,226,196,.30)'; for (const [x, y, rx, ry, a] of [[470, 1268, 54, 17, -0.42], [520, 1346, 70, 11, -0.05], [442, 1464, 30, 15, 0.4], [638, 1464, 30, 15, -0.4]]) { c.beginPath(); c.ellipse(x, y, rx, ry, a, 0, 7); c.fill(); }
+  c.fillStyle = 'rgba(255,226,196,.30)'; for (const [x, y, rx, ry, a] of [[520, 1334, 64, 10, -0.04], [442, 1464, 30, 15, 0.4], [638, 1464, 30, 15, -0.4]]) { c.beginPath(); c.ellipse(x, y, rx, ry, a, 0, 7); c.fill(); }
   // sleepy, smug eyes that follow the tongue
   const ex = clamp((tx - 540) / 260, -1, 1) * 11 * (wag ? 0 : 1), lid = nope ? 0.3 : wag ? 0.56 : 0.44 - zoom * 0.1;
   for (const k of [-1, 1]) { const x = 540 + k * 74, up = k > 0 ? 14 : 0; ell(c, x, 1408, 38, 25, '#fffaf0', { sh: 4 }); ell(c, x + ex, 1410, 16, 17, '#2a1a12', { sh: 0, edge: 0, grain: false }); ell(c, x + ex - 5, 1414, 5, 5, '#fff', { sh: 0, edge: 0, grain: false });
