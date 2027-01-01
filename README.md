@@ -37,6 +37,7 @@ Add `?profile=test` to the address to play with a separate save.
 | `src/worker.js` | The small Cloudflare Worker behind votes and crowd numbers |
 | `migrations/` | The database tables the Worker uses |
 | `new-dishes.md` | Sources for the dishes' origin stories |
+| `marketing/` | Videos, post text and where to post them (not part of the site) |
 
 ## Add a dish
 

@@ -10,5 +10,7 @@
 ## How changes land
 
 - Push tested work straight to `main`. Do not open a pull request unless the owner asks for one.
+- Do not leave side branches behind. If a session starts on a generated branch such as `claude/...`, switch to `main` before committing and never push the generated branch.
+- All marketing work (reels, social posts, Reddit) goes in its own folder under `marketing/` on `main`.
 - A push to `main` deploys the live site within minutes, so test in a browser first, at desktop and phone sizes.
 - Leave the `devvit-port` branch alone: a push there uploads the Reddit app.
