@@ -1,7 +1,8 @@
 // The city version: food comes down the street, he grabs it with his tongue and eats it, all cut to the song. Everything is a pure function of time.
-const V = 3.7, HIT = 1090, K = HIT - HZ, LX = { L: -268, O: 0, R: 268, X: 0 }, LC = { L: '#2f6690', O: '#d99a18', R: '#d23c2e', X: '#b3261e' }, LN = { L: 'LEFT', O: 'OUT', R: 'RIGHT', X: "DON'T!" };
+// The loop is a whole number of road patterns long (floor stripes 1.1, lane dashes 0.9, stains 1.8), so the last frame meets the first.
+const V = 178.2 / S.LOOP, HIT = 1090, K = HIT - HZ, LX = { L: -268, O: 0, R: 268, X: 0 }, LC = { L: '#2f6690', O: '#d99a18', R: '#d23c2e', X: '#b3261e' }, LN = { L: 'LEFT', O: 'OUT', R: 'RIGHT', X: "DON'T!" };
 const px = (X, z) => 540 + X / z, py = (z) => HZ + K / z, END = S.end;
-const scroll = (t) => (t < END ? t : END + (1 - Math.exp(-(t - END) * 1.8)) / 1.8) * V, zAt = (te, t) => 1 + te * V - scroll(t);
+const scroll = (t) => t * V, zAt = (te, t) => 1 + te * V - scroll(t);
 const worldAt = (t) => S.gates.filter((g) => t >= g).length, beatAt = (t) => (t + S.A0 - 48.14) / S.B, cv = document.getElementById('cv'), ctx = cv.getContext('2d');
 function groundAndSky(c, w, t) {
   c.drawImage(w.back, 0, 0); const s = scroll(t), Q = 0.55; c.fillStyle = w.ground[0]; c.fillRect(0, HZ, W, H - HZ); c.fillStyle = w.ground[1];
@@ -12,9 +13,11 @@ function road(c, w, t, g) {
   const far = 13, near = 0.34, quad = (a, b, col) => { c.fillStyle = col; c.beginPath(); c.moveTo(px(a, far), py(far)); c.lineTo(px(b, far), py(far)); c.lineTo(px(b, near), py(near)); c.lineTo(px(a, near), py(near)); c.closePath(); c.fill(); };
   quad(-452, 452, INK); quad(-446, 446, '#d8cfbd'); quad(-420, 420, INK); quad(-414, 414, w.road); for (const k of 'LOR') if (g[k] > 0.01) { c.globalAlpha = g[k] * 0.6; quad(LX[k] - 132, LX[k] + 132, LC[k]); c.globalAlpha = 1; }
   const s = scroll(t); c.fillStyle = w.line; for (const x of [-138, 130]) for (let k = Math.floor(s / 0.9); k * 0.9 < s + 12; k++) { const z1 = Math.max(0.42, 1 + k * 0.9 - s), z2 = Math.max(0.42, z1 + 0.5); if (z2 <= z1) continue; c.beginPath(); c.moveTo(px(x, z1), py(z1)); c.lineTo(px(x + 8, z1), py(z1)); c.lineTo(px(x + 8, z2), py(z2)); c.lineTo(px(x, z2), py(z2)); c.fill(); }
-  for (let k = Math.floor(s / 1.7); k * 1.7 < s + 9; k++) { const z = 1 + k * 1.7 - s + hash(k) * 0.8; if (z < 0.5) continue; c.fillStyle = 'rgba(20,16,14,.28)'; c.beginPath(); c.ellipse(px(-330 + 660 * hash(k, 2), z), py(z), (40 + 50 * hash(k, 3)) / z, 13 / z, 0, 0, 7); c.fill(); }
+  for (let m = Math.floor(s / 1.8); m * 1.8 < s + 9; m++) { const k = m % 99, z = 1 + m * 1.8 - s + hash(k) * 0.8; if (z < 0.5) continue; c.fillStyle = 'rgba(20,16,14,.28)'; c.beginPath(); c.ellipse(px(-330 + 660 * hash(k, 2), z), py(z), (40 + 50 * hash(k, 3)) / z, 13 / z, 0, 0, 7); c.fill(); }
 }
-const props = []; { let i = 0; for (let d = -2; d < (END + 5) * V; d += 1.25, i++) { const tm = d / V, side = i % 2 ? 1 : -1; if (S.gates.some((g) => Math.abs(g * V - d) < 0.9)) continue; const w = worldAt(tm); props.push({ d, side, w, n: PLACES[w].props[(i + (side > 0 ? 3 : 0) >> 1) % PLACES[w].props.length], x: side * (790 + 70 * hash(i, 4)) }); } for (const tm of [33, 40.5]) props.push({ d: tm * V, side: 1, w: worldAt(tm), n: 'npost', x: 640 }); props.sort((a, b) => b.d - a.d); }
+PLACES[S.gates.length] = PLACES[0]; // round again
+const NEXT = S.taps.filter((p) => p.t < 4).map((p) => ({ ...p, t: p.t + S.LOOP, end: p.end + S.LOOP }));
+const props = []; { let i = 0; for (let d = 0; d < S.LOOP * V; d += 1.25, i++) { const tm = d / V, side = i % 2 ? 1 : -1; if (d < 0.9 || S.gates.some((g) => Math.abs(g * V - d) < 0.9)) continue; const w = worldAt(tm); props.push({ d, side, w, n: PLACES[w].props[(i + (side > 0 ? 3 : 0) >> 1) % PLACES[w].props.length], x: side * (790 + 70 * hash(i, 4)) }); } for (const tm of [33, 40.5]) props.push({ d: tm * V, side: 1, w: worldAt(tm), n: 'npost', x: 640 }); for (const p of props.filter((q) => q.d < 16)) props.push({ ...p, d: p.d + S.LOOP * V, w: S.gates.length }); props.sort((a, b) => b.d - a.d); }
 function scenery(c, t, pick) { const s = scroll(t); for (const p of props) { const z = 1 + p.d - s; if (z > 12 || z < 0.42 || !pick(p)) continue; c.globalAlpha = clamp((12 - z) / 2); put(c, p.n, px(p.x, z), py(z) + 8, 1.05 / z); } c.globalAlpha = 1; }
 // Worlds change under an overhead road sign on a steel bridge.
 function gatePath(z) { const p = new Path2D(), w = 500 / z, y = py(z); p.rect(540 - w, y - 850 / z, 2 * w, 850 / z); return p; }
@@ -43,12 +46,12 @@ function tile(c, p, t) {
 /* tongue: shoots out, sticks to the food, pulls it in, then he chews. DON'T signs keep his mouth shut. */
 const tipAt = (x) => [540 + 254 * x, HIT + 20 * Math.abs(x)], TIP = { L: tipAt(-1), R: tipAt(1), O: tipAt(0) }, IN = [540, MOUTH[1] + 20];
 // Nothing to eat? Then the tongue hangs out and wags.
-const wag = (t) => [540 + 205 * Math.sin(t * 23), MOUTH[1] + 290 - 70 * Math.pow(Math.sin(t * 23), 2)];
+const wag = (t) => [540 + 205 * Math.sin(t * WAG), MOUTH[1] + 290 - 70 * Math.pow(Math.sin(t * WAG), 2)];
 function act(t) {
   const T = S.taps; let i = -1; while (i + 1 < T.length && T[i + 1].t <= t) i++; const a = T[i], b = T[i + 1], go = 0.15, back = 0.2, W = wag(t), A = { tip: W, out: 1, wag: 1, chew: 0, open: 0.6, food: null, foodK: 1, nope: 0, zoom: 0 };
   if (a && !a.nope) { const e = a.end + 0.05, from = a.hold ? tipAt(laneAt(a, Math.min(t, a.end))) : TIP[a.lane]; if (t <= e) return { ...A, wag: 0, tip: from, food: a.hold && t < a.end ? null : a.food, foodK: 0.9, zoom: a.hold ? clamp((t - a.t) / 0.3) : 0 };
     const u = clamp((t - e) / back); if (u < 1) { const v = ease.in(u); return { ...A, wag: 0, tip: [lerp(from[0], IN[0], v), lerp(from[1], IN[1], v)], food: a.food, foodK: lerp(0.9, 0.42, v), zoom: a.hold ? 1 - u : 0 }; }
-    const q = t - e - back; if (q < 0.17) { A.out = 0; A.wag = 0; A.chew = 1; A.open = 0.06 + 0.12 * Math.abs(Math.sin(t * 15)); A.tip = IN; } else { const v = ease.out(clamp((q - 0.17) / 0.1)); A.wag = v >= 1 ? 1 : 0; A.zoom = 1.9 * ease.io(clamp((q - 0.25) / 0.45)) * (b ? 1 - ease.in(clamp((t - b.t + 0.3) / 0.2)) : 1); A.tip = [lerp(IN[0], W[0], v), lerp(IN[1], W[1], v)]; } }
+    const q = t - e - back; if (q < 0.17) { A.out = 0; A.wag = 0; A.chew = 1; A.open = 0.06 + 0.12 * Math.abs(Math.sin(t * 15)); A.tip = IN; } else { const v = ease.out(clamp((q - 0.17) / 0.1)); A.wag = v >= 1 ? 1 : 0; A.tip = [lerp(IN[0], W[0], v), lerp(IN[1], W[1], v)]; } }
   const hush = (a?.nope && t < a.t + 0.4) || (b?.nope && t > b.t - 0.5); if (hush) { A.nope = 1; A.out = 0; A.wag = 0; A.open = 0; A.chew = 0; }
   if (b && !b.nope && t > b.t - go) { const u = ease.out3(clamp((t - b.t + go) / (go - 0.015))), q = TIP[b.lane], s = A.out ? A.tip : IN; A.tip = [lerp(s[0], q[0], u), lerp(s[1], q[1], u)]; A.out = 1; A.wag = 0; A.chew = 0; A.nope = 0; A.open = 0.6; }
   return A;
@@ -61,24 +64,22 @@ const FUN = { L: ['CRUNCH!', 'YUM!'], R: ['LICK!', 'MMM!'], O: ['AHHH!', 'BLEH!'
 function frame(c, t) {
   const wi = worldAt(t), w = PLACES[wi], gi = S.gates.findIndex((g) => g >= t), gz = gi >= 0 ? zAt(S.gates[gi], t) : 99, has = gz < 10, nx = PLACES[wi + 1], after = t >= END, g = { L: 0, O: 0, R: 0 };
   for (const p of S.taps) if (!p.nope && t >= p.t) { const k = p.hold ? 'LOR'[Math.round(laneAt(p, t)) + 1] : p.lane; g[k] = Math.max(g[k], t < p.end ? 1 : Math.exp(-(t - p.end) * 7)); }
-  c.setTransform(1, 0, 0, 1, 0, 0); const cut = t >= S.selfie; if (cut) selfie(c, t, t - S.selfie); else {
-  groundAndSky(c, w, t); if (has) { c.save(); c.clip(gatePath(gz)); groundAndSky(c, nx, t); scenery(c, t, (p) => p.w === wi + 1); c.restore(); }
+  c.setTransform(1, 0, 0, 1, 0, 0); groundAndSky(c, w, t); if (has) { c.save(); c.clip(gatePath(gz)); groundAndSky(c, nx, t); scenery(c, t, (p) => p.w === wi + 1); c.restore(); }
   road(c, w, t, g); scenery(c, t, (p) => p.w === wi && (!has || p.d < S.gates[gi] * V));
   for (const k of 'LOR') at(c, px(LX[k], 1), HIT, 0, 1, 1, () => { const q = new Path2D('M-102-84H102L126 20H-126Z'); c.globalAlpha = 0.25 + 0.65 * g[k]; c.fillStyle = LC[k]; c.fill(q); c.globalAlpha = 1; c.strokeStyle = INK; c.lineWidth = 15; c.lineJoin = 'round'; c.stroke(q); c.strokeStyle = CITY.cream; c.lineWidth = 8; c.stroke(q); });
-  let drawn = !has; for (const p of S.taps.filter((q) => zAt(q.t, t) < 11 && t < q.end + 0.01).reverse()) { if (!drawn && zAt(p.t, t) < gz) { gateFrame(c, gz, nx); drawn = true; } tile(c, p, t); } if (!drawn) gateFrame(c, gz, nx);
+  let drawn = !has; for (const p of [...S.taps, ...NEXT].filter((q) => zAt(q.t, t) < 11 && t < q.end + 0.01).reverse()) { if (!drawn && zAt(p.t, t) < gz) { gateFrame(c, gz, nx); drawn = true; } tile(c, p, t); } if (!drawn) gateFrame(c, gz, nx);
   seagull(c, t);
-  const sg = S.signs.filter((q) => t >= q[0]).at(-1); mascot(c, 158, 946, t, beatAt(t), { text: sg[1], ad: sg[2], plain: t < S.gates[0], u: sg[0] ? ease.back(clamp((t - sg[0]) / 0.3)) : 1 }, sg[1].startsWith('BRO'));
+  const sg = S.signs.filter((q) => t >= q[0]).at(-1); mascot(c, 158, 946, t * SWAY, beatAt(t), { text: sg[1], ad: sg[2], plain: t < S.gates[0], u: sg[0] ? ease.back(clamp((t - sg[0]) / 0.3)) : 1 }, /^(BRO|I DON)/.test(sg[1]));
   const a = act(t); guy(c, a.tip[0], a.tip[1], { ...a, t, beat: beatAt(t) });
   S.taps.forEach((p, i) => { const d = t - p.t; if (d < 0 || d > 2.5) return; const [x] = TIP[p.lane] || TIP.O, y = HIT;
     if (p.nope) { if (d < 0.7) { const k = ease.back(clamp(d / 0.16)); c.globalAlpha = clamp((0.7 - d) / 0.2); at(c, 540, 850 - d * 40, -0.05, k, k, () => shout(c, { greens: 'NO GREENS!', wings: 'NO WINGS!', grease: 'TOO GREASY!' }[p.food], 88, '#f6ecd6')); c.globalAlpha = 1; } return; }
     if (p.hold && t < p.end) { const [hx, hy] = tipAt(laneAt(p, t)); for (let k = 0; k < 8; k++) { const u = (t * 3 + k / 8) % 1, a = k * 0.8 + 3.3; c.globalAlpha = 1 - u; c.fillStyle = GOO[p.trail][k % 2]; c.beginPath(); c.arc(hx + Math.cos(a) * u * 150, hy - 30 - Math.abs(Math.sin(a)) * u * 120, 11, 0, 7); c.fill(); } c.globalAlpha = 1; }
     if (!p.hold && d < 0.42) { const u = d / 0.42; for (let k = 0; k < 10; k++) { const a = Math.PI + ((k + 0.5) / 10) * Math.PI, r = 60 + 170 * ease.out(u); c.globalAlpha = 1 - u; c.fillStyle = ['#f2c230', '#d98a32', LC[p.lane]][k % 3]; c.beginPath(); c.arc(x + Math.cos(a) * r, y - 30 + Math.sin(a) * r * 0.8 + u * u * 100, 13 * (1 - u * 0.5), 0, 7); c.fill(); } c.globalAlpha = 1; }
     if ((p.hold || i % 4 === 2) && d < 0.6) { const k = ease.back(clamp(d / 0.16)); c.globalAlpha = clamp((0.6 - d) / 0.2); at(c, lerp(x, 560, 0.55), 850 - d * 50, (x - 540) * 0.0004, k, k, () => shout(c, p.hold ? (p.trail === 'soda' ? 'SLUUURP…' : p.slide ? 'SLIIIDE!' : 'HOOOLD…') : FUN[p.lane][(i >> 2) % 2], 88, { L: '#9cc8e0', O: '#f2b81f', R: '#ff8a70' }[p.lane])); c.globalAlpha = 1; } });
-  }
   const hit = S.taps.filter((p) => !p.nope && t >= p.t), n = hit.length, bump = n ? Math.exp(-(t - hit[n - 1].t) * 12) : 0;
   const board = (w, y, h, col) => { rr(c, 540 - w / 2, y, w, h, 14, col, { sh: 9, amp: 0.6 }); c.strokeStyle = CITY.cream; c.lineWidth = 6; c.beginPath(); c.roundRect(540 - w / 2 + 13, y + 13, w - 26, h - 26, 8); c.stroke(); };
   // Everything starts below y = 270, clear of Instagram's back arrow and top bar.
-  if (t < S.card) { board(880, 270, 130, CITY.green); sign(c, 'Move your TONGUE 👅', 540, 360, 70); if (!after) { c.fillStyle = INK; c.fillRect(124, 412, 700, 20); c.fillStyle = CITY.cream; c.fillRect(128, 416, 692, 12); c.fillStyle = CITY.red; c.fillRect(128, 416, 692 * clamp(t / END), 12); at(c, 906, 456, -0.04, 1 + bump * 0.25, 1 + bump * 0.25, () => shout(c, `${n}x`, 58, CITY.yellow)); } }
+  { board(880, 270, 130, CITY.green); sign(c, 'Move your TONGUE 👅', 540, 360, 70); { c.fillStyle = INK; c.fillRect(124, 412, 700, 20); c.fillStyle = CITY.cream; c.fillRect(128, 416, 692, 12); c.fillStyle = CITY.red; c.fillRect(128, 416, 692 * clamp(t / END), 12); at(c, 906, 456, -0.04, 1 + bump * 0.25, 1 + bump * 0.25, () => shout(c, `${n}x`, 58, CITY.yellow)); } }
   // newsprint grain that jumps about eight times a second, like a hand-printed film
   const gk = Math.floor(t * 8); c.save(); c.globalAlpha = 0.38; c.translate(-hash(gk, 1) * 512, -hash(gk, 2) * 512); c.fillStyle = grainPat; c.fillRect(0, 0, W + 512, H + 512); c.restore();
 }

@@ -54,7 +54,7 @@ const PLACES = [
 ];
 function tower(c, x, y, s) { at(c, x, y, 0, s, s, () => { for (const k of [-34, 0, 34]) strip(c, seg([k, 0], [k * 0.8, -60]), '#4d3b30', 7, { sh: 5 }); rr(c, -44, -130, 88, 72, 2, '#8a5a3a', { sh: 6 }); for (const q of [-110, -90, -72]) strip(c, seg([-42, q], [42, q]), 'rgba(30,15,8,.5)', 3, { sh: 0 }); poly(c, [[-54, -128], [54, -128], [0, -172]], '#5d4a3c', { sh: 6 }); }); }
 function makePlaces() {
-  PLACES.forEach((w, i) => { const o = new OffscreenCanvas(W, HZ + 6), c = o.getContext('2d'); c.fillStyle = w.sky; c.fillRect(0, 0, W, HZ + 6);
+  PLACES.slice(0, 4).forEach((w, i) => { const o = new OffscreenCanvas(W, HZ + 6), c = o.getContext('2d'); c.fillStyle = w.sky; c.fillRect(0, 0, W, HZ + 6);
     if (i !== 1) {
       if (i === 2) { ell(c, 540, 500, 170, 170, '#f6d27a', { sh: 0 }); halftone(c, 0, 250, W, 370, 'rgba(200,70,40,.5)', 6); } else if (i === 3) { halftone(c, 0, 0, W, 420, 'rgba(12,16,40,.45)', 6, false); ell(c, 830, 180, 62, 62, '#f6ecd6', { sh: 5 }); for (const [x, y, r] of [[812, 166, 13], [850, 196, 9], [838, 158, 6]]) ell(c, x, y, r, r, '#ddd0b4', { sh: 0, edge: 0 }); dots(c, 40, 6, (a, b, d) => { c.fillStyle = '#f6ecd6'; c.beginPath(); c.arc(a * W, b * 250, 1.5 + d * 2.5, 0, 7); c.fill(); }); } else { halftone(c, 0, 0, W, 300, i ? 'rgba(70,100,110,.3)' : 'rgba(90,130,140,.34)', 5, false); for (const [x, y, s] of [[200, 150, 1], [840, 100, 0.8]]) blob(c, [[x - 110 * s, y], [x - 60 * s, y - 44 * s], [x, y - 58 * s], [x + 66 * s, y - 38 * s], [x + 116 * s, y]], CITY.cream, { sh: 5 }); }
       const far = ['#aebcb6', 0, '#c87a48', '#3a4674'][i], near = ['#7f8f90', 0, '#8e4a34', '#1e2746'][i];
@@ -79,7 +79,7 @@ function pigeon(c, x, y, s, t, { mouth = 0, look = -1 } = {}) {
 }
 // The singer: our own invented character, shot like a front-camera close-up: heavy lids, one eyebrow up, tongue everywhere.
 // (tx, ty) is the tip of his tongue; food rides on it back into his mouth.
-const MOUTH = [540, 1560], FACE = 1.42;
+const MOUTH = [540, 1560], FACE = 1.42, whole = (w) => (2 * Math.PI * Math.round((w * S.LOOP) / (2 * Math.PI))) / S.LOOP, WAG = whole(23), SWAY = whole(3) / 3; // whole swings per loop
 const smooth = (cs) => { const p = new Path2D(), n = cs.length; for (let i = 0; i < n; i++) for (let k = 0; k < 10; k++) { const t = k / 10, v = [0, 1].map((d) => { const a = cs[(i + n - 1) % n][d], b = cs[i][d], e = cs[(i + 1) % n][d], f = cs[(i + 2) % n][d]; return 0.5 * (2 * b + (e - a) * t + (2 * a - 5 * b + 4 * e - f) * t * t + (3 * b - a - 3 * e + f) * t * t * t); }); i || k ? p.lineTo(...v) : p.moveTo(...v); } p.closePath(); return p; };
 function guy(c, tx, ty, { t = 0, beat = 0, out = 1, open = 0.3, chew = 0, food = null, foodK = 1, wag = 0, nope = 0, zoom = 0 } = {}) {
   const nod = Math.abs(Math.sin(beat * Math.PI)) * 9, skin = '#8a5636', dark = '#6d4129', lite = '#a56d47', hair = '#241a16', jaw = chew * 7 * Math.sin(t * 30) + (out ? 12 : 0), k0 = FACE * (1 + 0.07 * zoom), my = MOUTH[1] + nod;
@@ -112,22 +112,10 @@ function guy(c, tx, ty, { t = 0, beat = 0, out = 1, open = 0.3, chew = 0, food =
       c.globalAlpha = a; piece(c, [...L, ...R], '#e8808a', { sh: a < 1 ? 0 : 8, amp: 0.8 }); if (a === 1) { // puffy: a darker rim, a fat glossy middle, a deep crease and wet highlights
         const lo = mid.slice(4), at2 = (k) => lo[Math.min(lo.length - 1, Math.floor(k * lo.length))]; c.save(); c.clip(toPath([...L, ...R], 1, 0.8)); strip(c, seg(...lo), 'rgba(246,150,160,.75)', 118 * fat, { sh: 0 }); c.restore();
         strip(c, seg(...mid.slice(1)), 'rgba(168,52,70,.6)', 11, { sh: 0 }); strip(c, seg(...lo.slice(2).map(([x, y]) => [x - 44 * fat, y])), 'rgba(255,238,238,.8)', 15, { sh: 0 }); const [hx, hy] = at2(0.96); ell(c, hx + 40 * fat, hy, 13 * fat, 17 * fat, 'rgba(255,238,238,.75)', { sh: 0, edge: 0, grain: false }); } c.globalAlpha = 1; };
-    if (wag) for (const d of [0.05, 0.034, 0.017]) draw(540 + 205 * Math.sin((t - d) * 23), MOUTH[1] + 290 - 70 * Math.pow(Math.sin((t - d) * 23), 2), 0.3);
+    if (wag) for (const d of [0.05, 0.034, 0.017]) draw(540 + 205 * Math.sin((t - d) * WAG), MOUTH[1] + 290 - 70 * Math.pow(Math.sin((t - d) * WAG), 2), 0.3);
     draw(tx, ty, 1);
     if (wag) for (let k = 0; k < 7; k++) { const u = (t * 2.2 + k / 7) % 1, s = hash(k, 5) > 0.5 ? 1 : -1; c.globalAlpha = 1 - u; c.fillStyle = '#bfe3ee'; c.strokeStyle = INK; c.lineWidth = 3; c.beginPath(); c.arc(540 + s * (130 + u * 230), my + 130 - 150 * u + 260 * u * u + hash(k) * 40, 9, 0, 7); c.fill(); c.stroke(); c.globalAlpha = 1; }
     if (food) { const f = SPR[food], k = foodK; c.drawImage(f, tx - (f.width * k) / 2, ty + 34 - f.height * k, f.width * k, f.height * k); } }
   if (chew > 0.2) for (let k = 0; k < 7; k++) { const u = (t * 2.4 + k / 7) % 1; c.globalAlpha = (1 - u) * chew; c.fillStyle = ['#e0a04a', '#f2c230', '#b8661f'][k % 3]; c.beginPath(); c.arc(540 + (hash(k, 3) - 0.5) * 280 * (0.4 + u), my + 20 + u * 140, 9, 0, 7); c.fill(); c.globalAlpha = 1; }
 }
 
-// The beat drop: a cut to his own front camera. Brick wall, plants, string lights, far too close.
-function selfie(c, t, u) {
-  const sx = 9 * Math.sin(t * 17) + 5 * Math.sin(t * 41), sy = 8 * Math.cos(t * 13) + 5 * Math.sin(t * 37); c.save(); c.translate(540 + sx, 960 + sy); c.rotate(0.02 * Math.sin(t * 9)); c.scale(1.06, 1.06); c.translate(-540, -960);
-  c.fillStyle = '#8f4a33'; c.fillRect(-40, -40, W + 80, H + 80); for (let r = 0; r < 24; r++) for (let q = -1; q < 7; q++) { const x = q * 190 - (r % 2) * 95, y = r * 86 - 20; c.fillStyle = ['#a0543a', '#96492f', '#aa5f43'][Math.floor(hash(r, q, 2) * 3)]; c.fillRect(x + 4, y + 4, 182, 78); } halftone(c, -40, 900, W + 80, H - 860, 'rgba(40,14,8,.4)', 7);
-  const wire = curve([-40, 150], [540, 300], [1120, 130]); strip(c, wire, '#2b2a2a', 5, { sh: 0 }); for (let k = 0; k < 9; k++) { const v = (k + 0.5) / 9, x = -40 + 1160 * v, y = (1 - v) * (1 - v) * 150 + 2 * v * (1 - v) * 300 + v * v * 130; ell(c, x, y + 24, 17, 22, (k + Math.floor(t * 6)) % 3 ? '#ffe08a' : '#fff6d0', { sh: 5 }); }
-  for (const [x, f] of [[96, 1], [984, -1]]) { for (let k = 0; k < 9; k++) { const a = -Math.PI / 2 + (k - 4) * 0.27 + 0.04 * Math.sin(t * 3 + k), L = 400 + 130 * hash(k, f); at(c, x, 1330, a + Math.PI / 2, 1, 1, () => blob(c, [[0, 0], [-34, -L * 0.45], [0, -L], [34, -L * 0.45]], k % 2 ? '#3f7a4a' : '#55945a', { sh: 6 })); } rr(c, x - 120, 1310, 240, 300, 6, '#33363a', { sh: 9 }); }
-  const k = lerp(1.36, 1.66, ease.out(clamp(u / 2.2))), y = 1175; c.save(); c.translate(540, y); c.scale(k, k); c.translate(-540, -MOUTH[1]); const q = [540 + 205 * Math.sin(t * 23), MOUTH[1] + 290 - 70 * Math.pow(Math.sin(t * 23), 2)]; guy(c, q[0], q[1], { t, beat: (t + 0) / 0.508, out: 1, wag: 1, open: 0.6, lidUp: 1 }); c.restore();
-  // the sign holder photobombs him
-  if (u > 0.45) { const p = ease.back(clamp((u - 0.45) / 0.3)); at(c, 196, 1560 + (1 - p) * 700, 0, 1.25, 1.25, () => mascot(c, 0, 0, t, t / 0.508, { text: "I DON'T\nKNOW HIM", u: 1 }, true)); }
-  // phone-camera corners
-  c.restore(); c.strokeStyle = 'rgba(255,250,240,.9)'; c.lineWidth = 7; c.lineCap = 'round'; for (const [x, yy, a, b] of [[60, 480, 1, 1], [1020, 480, -1, 1], [60, 1560, 1, -1], [1020, 1560, -1, -1]]) { c.beginPath(); c.moveTo(x + a * 60, yy); c.lineTo(x, yy); c.lineTo(x, yy + b * 60); c.stroke(); }
-}
