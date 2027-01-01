@@ -31,13 +31,11 @@ function groove(t0, chords, { lead = [], full = true, end = Infinity } = {}) { /
   for (const [o, n, g] of lead) if (t0 + o < end) mr(t0 + o, n, g || 0.42);
 }
 
-/* 0 hook */
-[['G4', 0], ['A4', 0.125], ['C5', 0.25], ['E5', 0.375], ['G5', 0.5]].forEach(([n, t]) => { mr(t, n, 0.45); pz(t, M(n) - 12, 0.3); }); bs(0, 'C2'); bs(0.5, 'G1'); kk(0); gt(0.25, CH.C[2]); gt(0.0, CH.C[2], 0.3, 0.16);
-sweep(0.3, 0.6, 500, 1900, 0.35, 0.3);
-sfx.addMono(plop(1), E.hookPlop, 0.78); mr(1.5, 'C5', 0.4); mr(1.625, 'E5', 0.4); mr(1.75, 'C6', 0.4);
-for (let i = 0; i < 9; i++) { const t = 2 + i * 0.25; pz(t, i % 2 ? 'Eb3' : 'C3', 0.55); pz(t, i % 2 ? 'F#3' : 'G3', 0.35, 0.2); if (i % 2 === 0) { kk(t, 0.75); bs(t, i % 4 ? 'B1' : 'C2', 0.2); } drums.addMono(I.tom(i % 2 ? 90 : 120), t, 0.22); }
-sweep(1.95, 0.45, 300, 2600, 0.5); for (let i = 0; i < 4; i++) sfx.addMono(clink(2100 + i * 330), 2.12 + i * 0.09, 0.22, -0.6 + i * 0.4);
-[[2.1, 45, 'o'], [2.16, 50, 'u'], [2.75, 48, 'o'], [2.8, 41, 'o'], [3.4, 50, 'o'], [3.45, 46, 'u']].forEach(([t, n, syl], i) => sfx.addMono(I.voice(n, 0.42, { syl, seed: i + 1, glide: -2, breath: 0.3 }), t, 0.2, (i % 3 - 1) * 0.6));
+/* 0 hook: a postcard-sweet second of Hawaii, torn in half, then a tiptoe */
+[0, 0.25, 0.375, 0.5, 0.75].forEach((o, i) => gt(o, ['G4', 'C5', 'E5', 'A5'], 0.4, [0.34, 0.2, 0.2][i % 3], 0.012)); bs(0, 'C2', 0.4); bs(0.5, 'G2', 0.3, 0.4); keys.addMono(steel([[0, 'E5'], [0.35, 'G5'], [0.7, 'A5']], 1), 0, 0.5, 0.15); sfx.addMono(squeak(0), 0.35, 0.35, -0.3); sfx.addMono(squeak(1), 0.7, 0.35, 0.3);
+{ const r = rng(12); let hp = 0, last = 0; sfx.addMono(buf(0.34, (t) => { const n = r(); hp = 0.72 * (hp + n - last); last = n; const grit = 0.35 + 0.65 * Math.abs(Math.sin(t * 210 + 9 * Math.sin(t * 60))); return hp * grit * Math.min(1, t / 0.002) * Math.pow(1 - t / 0.34, 0.7); }), E.rip, 0.6); } sfx.addMono(I.thwack(), E.rip, 0.35); sfx.addMono(fall(0.5, 800, 220), 1.15, 0.3); bs(1.5, 'C2', 0.2, 0.5); pz(1.5, 'C3', 0.5); pz(1.75, 'Eb3', 0.45);
+for (let i = 0; i < 10; i++) { const t = 2 + i * 0.25; pz(t, ['C3', 'G3', 'Eb3', 'G3', 'F#3', 'F3', 'C3', 'Ab3', 'G3', 'B2'][i], 0.5); if (i % 2 === 0) { bs(t, i < 5 ? 'C2' : 'Ab1', 0.2, 0.45); rim(t + 0.25, 0.25); } }
+for (const [a, x] of [[2, E.hawaiiX], [E.italy, E.italyX]]) { sweep(a - 0.05, 0.35, 400, 2400, 0.5); sfx.addMono(I.thud(120), a + 0.25, 0.5); sfx.addMono(I.thud(80, 0.12), x, 0.8); sfx.addMono(I.thwack(), x, 0.4); sfx.addMono(I.boing(), x + 0.04, 0.22, 0.4); }
 
 /* 4.5 street, 7.5 cook */
 groove(4.5, ['C', 'Am', 'F', 'G', 'C', 'Am', 'F', 'G'], { lead: [[1, 'G4'], [1.25, 'A4'], [1.5, 'C5'], [2, 'A4'], [2.5, 'G4'], [3, 'E5'], [3.25, 'D5'], [3.5, 'C5'], [4, 'G4'], [4.25, 'C5'], [4.75, 'E5'], [5, 'D5'], [5.25, 'C5'], [5.5, 'E5'], [6, 'F5'], [6.25, 'E5'], [6.5, 'D5'], [6.75, 'C5'], [7, 'B4'], [7.25, 'D5'], [7.5, 'G5']] });
@@ -75,10 +73,11 @@ groove(33.5, ['Am', 'D'], { full: false }); [[0, 'A4'], [0.25, 'C5'], [0.5, 'E5'
 /* 35.5 where? */
 [['G4', 0], ['B4', 0.25], ['D5', 0.5], ['F5', 0.75], ['E5', 1.25], ['D5', 1.5], ['B4', 1.75], ['G4', 2], ['A4', 2.25], ['B4', 2.5]].forEach(([n, o]) => { keys.addMono(I.musicBox(M(n) + 12), 35.5 + o, 0.17, 0.1); mr(35.5 + o, n, 0.22); }); for (let i = 0; i < 6; i++) { bs(35.5 + i * 0.5, i % 2 ? 'D2' : 'G1', 0.35, 0.42); rim(35.75 + i * 0.5, 0.2); sh(35.5 + i * 0.5, 0.12); }
 { for (const n of ['G3', 'B3', 'F4']) { const p = I.padNote(M(n), 2.7, { attack: 0.2, release: 0.25 }); keys.addStereo(p.L, p.R, 35.5, 0.16); } } [35.75, 36.25, 36.75, 37.25].forEach((t, i) => sweep(t, 0.4, 600, 1500, 0.24, [0.4, 0.6, -0.4, 0.1][i])); sfx.addMono(I.pop(1100), 35.57, 0.4); sweep(38.2, 0.35, 700, 2600, 0.35); sfx.addMono(I.paperFwip(0.7), 38.55, 0.7);
-/* 38.7 pin drop, then the oldest ending in music */
-sfx.addMono(fall(0.27, 1700, 500), 38.71, 0.35); sfx.addMono(pinDrop(), E.pinDrop, 0.95);
-[['C5', 39.25], ['G4', 39.5], ['G4', 39.625], ['A4', 39.75], ['G4', 40], ['B4', 40.5], ['C5', 40.75]].forEach(([n, t]) => { mr(t, n, 0.5); pz(t, M(n) - 12, 0.4); }); [[39.25, 'C'], [39.75, 'F'], [40, 'C'], [40.5, 'G'], [40.75, 'C']].forEach(([t, k]) => { bs(t, CH[k][0], k === 'C' && t > 40.6 ? 0.9 : 0.25); gt(t, CH[k][2], t > 40.6 ? 1.2 : 0.25, 0.26); kk(t, 0.5); }); sn(40.5); sn(40.75, 0.3); keys.addMono(I.musicBox(M('C6')), 40.75, 0.3); sfx.addMono(I.pop(1300), E.url, 0.35);
+/* 38.5 he pops up, the pin lands in his hat, and "shave and a haircut" never gets its "two bits": he blinks them instead */
+sfx.addMono(I.paperFwip(0.9), 38.52, 0.6); sfx.addMono(fall(0.27, 1700, 500), 38.71, 0.35); sfx.addMono(pinDrop(), E.pinDrop, 0.95); sfx.addMono(squeak(0), 39.6, 0.35, -0.4); sfx.addMono(squeak(1), 40, 0.35, 0.4);
+[['C5', 39.25], ['G4', 39.5], ['G4', 39.625], ['A4', 39.75], ['G4', 40]].forEach(([n, t]) => { mr(t, n, 0.5); pz(t, M(n) - 12, 0.4); }); [[39.25, 'C'], [39.75, 'F'], [40, 'C']].forEach(([t, k]) => { bs(t, CH[k][0], 0.25); gt(t, CH[k][2], 0.25, 0.24); kk(t, 0.5); });
+E.blinks.forEach((t, i) => sfx.addMono(I.woodTick(i ? 1.3 : 1.1), t, 0.6));
 
 const wet = reverb(keys, { room: 0.55, damp: 0.45, predelay: 0.012, hp: 220, lp: 6000 }), wetS = reverb(sfx, { room: 0.35, damp: 0.6, predelay: 0.006, hp: 250, lp: 6000 }); wet.mixInto(keys, 0.16); wetS.mixInto(sfx, 0.1);
 const out = MIX.mixdown({ bass, drums, keys, sfx }, { bass: 0.62, drums: 0.8, keys: 0.78, sfx: 1.05 }, { stemDir: process.env.STEMS ? path.join(__dirname, '../out') : null });
-MIX.highpass(out, 28); MIX.gate(out, E.plop - 0.06, E.plop); MIX.gate(out, E.pinDrop - 0.04, E.pinDrop); MIX.fadeOut(out, 41.3, 42); console.log(MIX.master(out, 0.8, 0.6, { lufs: -14.5 })); MIX.writeWav(path.join(__dirname, '../out/music.wav'), out);
+MIX.highpass(out, 28); MIX.gate(out, E.plop - 0.06, E.plop); MIX.gate(out, E.pinDrop - 0.04, E.pinDrop); MIX.fadeOut(out, 41.3, 41.5); console.log(MIX.master(out, 0.8, 0.56, { lufs: -14.5 })); MIX.writeWav(path.join(__dirname, '../out/music.wav'), out);
