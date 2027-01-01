@@ -84,8 +84,9 @@ function frame(c, t) {
     if ((p.hold || i % 4 === 2) && d < 0.6) { const k = ease.back(clamp(d / 0.16)); c.globalAlpha = clamp((0.6 - d) / 0.2); at(c, lerp(x, 560, 0.55), 960 - d * 50, (x - 540) * 0.0004, k, k, () => shout(c, p.hold ? (p.trail === 'soda' ? 'SLUUURP…' : p.slide ? 'SLIIIDE!' : 'HOOOLD…') : FUN[p.lane][(i >> 2) % 2], 88, { L: '#9cc8e0', O: '#f2b81f', R: '#ff8a70' }[p.lane])); c.globalAlpha = 1; } });
   const hit = S.taps.filter((p) => !p.nope && t >= p.t), n = hit.length, bump = n ? Math.exp(-(t - hit[n - 1].t) * 12) : 0;
   const board = (w, y, h, col) => { rr(c, 540 - w / 2, y, w, h, 14, col, { sh: 9, amp: 0.6 }); c.strokeStyle = CITY.cream; c.lineWidth = 6; c.beginPath(); c.roundRect(540 - w / 2 + 13, y + 13, w - 26, h - 26, 8); c.stroke(); };
-  if (t < S.card) { board(880, 206, 130, CITY.green); sign(c, 'Move your TONGUE 👅', 540, 296, 70); if (!after) { c.fillStyle = INK; c.fillRect(124, 350, 700, 20); c.fillStyle = CITY.cream; c.fillRect(128, 354, 692, 12); c.fillStyle = CITY.red; c.fillRect(128, 354, 692 * clamp(t / END), 12); at(c, 906, 392, -0.04, 1 + bump * 0.25, 1 + bump * 0.25, () => shout(c, `${n}x`, 58, CITY.yellow)); } }
-  else { const k = pop(t, S.card); at(c, 540, 0, 0, 1, 1, () => 0); c.save(); c.translate(540, 310); c.scale(k, k); c.translate(-540, -310); board(920, 196, 214, CITY.green); sign(c, "What's YOUR order?", 540, 296, 78); sign(c, '👇', 540, 378, 58); c.restore(); }
+  // Everything starts below y = 270, clear of Instagram's back arrow and top bar.
+  if (t < S.card) { board(880, 270, 130, CITY.green); sign(c, 'Move your TONGUE 👅', 540, 360, 70); if (!after) { c.fillStyle = INK; c.fillRect(124, 412, 700, 20); c.fillStyle = CITY.cream; c.fillRect(128, 416, 692, 12); c.fillStyle = CITY.red; c.fillRect(128, 416, 692 * clamp(t / END), 12); at(c, 906, 456, -0.04, 1 + bump * 0.25, 1 + bump * 0.25, () => shout(c, `${n}x`, 58, CITY.yellow)); } }
+  else { const k = pop(t, S.card); at(c, 540, 335, 0, k, k, () => { c.translate(-540, -335); board(940, 264, 142, CITY.green); sign(c, "What's YOUR order? 👇", 540, 361, 72); }); }
   // newsprint grain that jumps about eight times a second, like a hand-printed film
   const gk = Math.floor(t * 8); c.save(); c.globalAlpha = 0.38; c.translate(-hash(gk, 1) * 512, -hash(gk, 2) * 512); c.fillStyle = grainPat; c.fillRect(0, 0, W + 512, H + 512); c.restore();
 }
