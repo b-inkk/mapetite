@@ -64,7 +64,7 @@ function frame(c, t) {
   seagull(c, t); if (after) till(c, t);
   const sg = S.signs.filter((q) => t >= q[0]).at(-1); if (!after || t < S.total[0][0]) { mascot(c, 158, 1066, t, beatAt(t), { text: sg[1], ad: sg[2], u: sg[0] ? ease.back(clamp((t - sg[0]) / 0.3)) : 1 }, after); }
   const a = act(t); guy(c, a.tip[0], a.tip[1], { ...a, t, beat: beatAt(t) }); if (a.nope) { const k = Math.sin(t * 22) * 8; strip(c, seg([478 + k, 1560], [602 + k, 1560]), '#5a2f22', 11, { sh: 0 }); }
-  S.taps.forEach((p, i) => { const d = t - p.t; if (d < 0 || d > 2.5) return; const [x] = TIP[p.lane], y = 1196;
+  S.taps.forEach((p, i) => { const d = t - p.t; if (d < 0 || d > 2.5) return; const [x] = TIP[p.lane] || TIP.O, y = 1196;
     if (p.nope) { if (d < 0.7) { const k = ease.back(clamp(d / 0.16)); c.globalAlpha = clamp((0.7 - d) / 0.2); at(c, 540, 960 - d * 40, -0.05, k, k, () => shout(c, { greens: 'NO GREENS!', wings: 'NO WINGS!', grease: 'TOO GREASY!' }[p.food], 88, '#f6ecd6')); c.globalAlpha = 1; } return; }
     if (p.hold && t < p.end) for (let k = 0; k < 7; k++) { const u = (t * 3 + k / 7) % 1, a = k * 0.9 + 3.3; c.globalAlpha = 1 - u; c.fillStyle = '#5b3a24'; c.beginPath(); c.arc(x + Math.cos(a) * u * 150, y - 30 - Math.abs(Math.sin(a)) * u * 120, 11, 0, 7); c.fill(); c.globalAlpha = 1; }
     if (!p.hold && d < 0.42) { const u = d / 0.42; for (let k = 0; k < 10; k++) { const a = Math.PI + ((k + 0.5) / 10) * Math.PI, r = 60 + 170 * ease.out(u); c.globalAlpha = 1 - u; c.fillStyle = ['#f2c230', '#d98a32', LC[p.lane]][k % 3]; c.beginPath(); c.arc(x + Math.cos(a) * r, y - 30 + Math.sin(a) * r * 0.8 + u * u * 100, 13 * (1 - u * 0.5), 0, 7); c.fill(); } c.globalAlpha = 1; }
@@ -74,7 +74,7 @@ function frame(c, t) {
   if (t < S.card) { board(880, 206, 130, CITY.green); sign(c, 'Move your TONGUE 👅', 540, 296, 70); if (!after) { c.fillStyle = INK; c.fillRect(124, 350, 700, 20); c.fillStyle = CITY.cream; c.fillRect(128, 354, 692, 12); c.fillStyle = CITY.red; c.fillRect(128, 354, 692 * clamp(t / END), 12); at(c, 906, 392, -0.04, 1 + bump * 0.25, 1 + bump * 0.25, () => shout(c, `${n}x`, 58, CITY.yellow)); } }
   else { const k = pop(t, S.card); at(c, 540, 0, 0, 1, 1, () => 0); c.save(); c.translate(540, 310); c.scale(k, k); c.translate(-540, -310); board(920, 196, 214, CITY.green); sign(c, "What's YOUR order?", 540, 296, 78); sign(c, '👇', 540, 378, 58); c.restore(); }
   // newsprint grain that jumps about eight times a second, like a hand-printed film
-  const gk = Math.floor(t * 8); c.save(); c.globalAlpha = 0.55; c.translate(-hash(gk, 1) * 512, -hash(gk, 2) * 512); c.fillStyle = grainPat; c.fillRect(0, 0, W + 512, H + 512); c.restore();
+  const gk = Math.floor(t * 8); c.save(); c.globalAlpha = 0.38; c.translate(-hash(gk, 1) * 512, -hash(gk, 2) * 512); c.fillStyle = grainPat; c.fillRect(0, 0, W + 512, H + 512); c.restore();
 }
 window.BOOT = (async () => { try {
   const f = (n, file, o) => new FontFace(n, `url(/public/fonts/${file})`, o).load().then((q) => document.fonts.add(q));
