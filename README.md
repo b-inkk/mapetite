@@ -33,7 +33,7 @@ Add `?profile=test` to the address to play with a separate save.
 | `public/` | The whole site, in plain HTML, CSS and JavaScript |
 | `public/app.js` | The game |
 | `public/data.js` | The dishes, in the order they come out |
-| `public/map/` | Map data, made by `tools/build-map.mjs` |
+| `public/map/` | Map data, made by `tools/build-map.mjs`, then `tools/build-fill.mjs` |
 | `src/worker.js` | The small Cloudflare Worker behind votes and crowd numbers |
 | `migrations/` | The database tables the Worker uses |
 | `public/players.html` | New and active players per day, at mapetite.fun/players (needs the owner's key) |
