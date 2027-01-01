@@ -43,7 +43,7 @@ function tile(c, p, t) {
 /* tongue: shoots out, sticks to the food, pulls it in, then he chews. DON'T signs keep his mouth shut. */
 const tipAt = (x) => [540 + 254 * x, HIT + 20 * Math.abs(x)], TIP = { L: tipAt(-1), R: tipAt(1), O: tipAt(0) }, IN = [540, MOUTH[1] + 20];
 // Nothing to eat? Then the tongue hangs out and wags.
-const wag = (t) => [540 + 205 * Math.sin(t * 23), MOUTH[1] + 268 - 70 * Math.pow(Math.sin(t * 23), 2)];
+const wag = (t) => [540 + 205 * Math.sin(t * 23), MOUTH[1] + 290 - 70 * Math.pow(Math.sin(t * 23), 2)];
 function act(t) {
   const T = S.taps; let i = -1; while (i + 1 < T.length && T[i + 1].t <= t) i++; const a = T[i], b = T[i + 1], go = 0.15, back = 0.2, W = wag(t), A = { tip: W, out: 1, wag: 1, chew: 0, open: 0.6, food: null, foodK: 1, nope: 0, zoom: 0 };
   if (a && !a.nope) { const e = a.end + 0.05, from = a.hold ? tipAt(laneAt(a, Math.min(t, a.end))) : TIP[a.lane]; if (t <= e) return { ...A, wag: 0, tip: from, food: a.hold && t < a.end ? null : a.food, foodK: 0.9, zoom: a.hold ? clamp((t - a.t) / 0.3) : 0 };
