@@ -2,7 +2,7 @@
 
 **Caption**
 
-Tap with your TONGUE 👅 but DON'T lick the greens 🥦
+Move your TONGUE to the beat 👅 but DON'T touch the greens 🥦
 
 What's your order? 👇
 
