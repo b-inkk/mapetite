@@ -14,7 +14,7 @@ function road(c, w, t, g) {
   const s = scroll(t); c.fillStyle = w.line; for (const x of [-138, 130]) for (let k = Math.floor(s / 0.9); k * 0.9 < s + 12; k++) { const z1 = Math.max(0.42, 1 + k * 0.9 - s), z2 = Math.max(0.42, z1 + 0.5); if (z2 <= z1) continue; c.beginPath(); c.moveTo(px(x, z1), py(z1)); c.lineTo(px(x + 8, z1), py(z1)); c.lineTo(px(x + 8, z2), py(z2)); c.lineTo(px(x, z2), py(z2)); c.fill(); }
   for (let k = Math.floor(s / 1.7); k * 1.7 < s + 9; k++) { const z = 1 + k * 1.7 - s + hash(k) * 0.8; if (z < 0.5) continue; c.fillStyle = 'rgba(20,16,14,.28)'; c.beginPath(); c.ellipse(px(-330 + 660 * hash(k, 2), z), py(z), (40 + 50 * hash(k, 3)) / z, 13 / z, 0, 0, 7); c.fill(); }
 }
-const props = []; { let i = 0; for (let d = -2; d < (END + 5) * V; d += 1.25, i++) { const tm = d / V, side = i % 2 ? 1 : -1; if (S.gates.some((g) => Math.abs(g * V - d) < 0.9)) continue; const w = worldAt(tm); props.push({ d, side, w, n: PLACES[w].props[(i + (side > 0 ? 3 : 0) >> 1) % PLACES[w].props.length], x: side * (790 + 70 * hash(i, 4)) }); } for (const tm of [25, 32.5]) props.push({ d: tm * V, side: 1, w: worldAt(tm), n: 'npost', x: 640 }); props.sort((a, b) => b.d - a.d); }
+const props = []; { let i = 0; for (let d = -2; d < (END + 5) * V; d += 1.25, i++) { const tm = d / V, side = i % 2 ? 1 : -1; if (S.gates.some((g) => Math.abs(g * V - d) < 0.9)) continue; const w = worldAt(tm); props.push({ d, side, w, n: PLACES[w].props[(i + (side > 0 ? 3 : 0) >> 1) % PLACES[w].props.length], x: side * (790 + 70 * hash(i, 4)) }); } for (const tm of [33, 40.5]) props.push({ d: tm * V, side: 1, w: worldAt(tm), n: 'npost', x: 640 }); props.sort((a, b) => b.d - a.d); }
 function scenery(c, t, pick) { const s = scroll(t); for (const p of props) { const z = 1 + p.d - s; if (z > 12 || z < 0.42 || !pick(p)) continue; c.globalAlpha = clamp((12 - z) / 2); put(c, p.n, px(p.x, z), py(z) + 8, 1.05 / z); } c.globalAlpha = 1; }
 // Worlds change under an overhead road sign on a steel bridge.
 function gatePath(z) { const p = new Path2D(), w = 500 / z, y = py(z); p.rect(540 - w, y - 850 / z, 2 * w, 850 / z); return p; }
@@ -54,7 +54,7 @@ function act(t) {
   return A;
 }
 /* a city pigeon hops along, getting nosier */
-const GULL = [[4, 975, 760, 0.36], [S.gates[0] + 0.8, 965, 810, 0.52], [S.gates[1] + 0.8, 950, 850, 0.74]];
+const GULL = [[4, 975, 760, 0.36], [S.gates[0] + 0.8, 965, 810, 0.52], [S.gates[1] + 0.8, 950, 850, 0.74], [S.gates[2] + 0.8, 945, 870, 0.86]];
 function bird(c, x, y, s, t, o = {}) { pigeon(c, x, y, s, t, o); }
 function seagull(c, t) { let g = null, i = 0; for (; i < GULL.length && t >= GULL[i][0]; i++) g = GULL[i]; if (!g) return; const u = clamp((t - g[0]) / 0.45), hop = Math.abs(Math.sin(beatAt(t) * Math.PI)) * 14 * g[3], aw = S.gates.find((q) => q > g[0] && t > q - 0.5 && t < q), dx = aw ? 420 * ease.in(clamp((t - aw + 0.5) / 0.5)) : S.gates.some((q) => q > g[0] && t >= q) ? 900 : 0; bird(c, g[1] + (1 - ease.back(u)) * 260 + dx, g[2] - hop, g[3], t); }
 const FUN = { L: ['CRUNCH!', 'YUM!'], R: ['LICK!', 'MMM!'], O: ['AHHH!', 'BLEH!'] };
