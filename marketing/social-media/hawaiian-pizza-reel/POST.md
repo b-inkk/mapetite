@@ -2,15 +2,15 @@
 
 ## Caption (does not give the answer)
 
-As the story goes, a Greek-born diner owner opened a can of pineapple in 1962 and started an argument that never ended. 🍍🍕
+This pizza's name is a lie 🍍
 
-He named it after the can. He wasn't in Hawaii, and he wasn't in America either.
+It isn't from Hawaii. As the story goes, a Greek-born diner owner opened a can of pineapple in 1962, and when the pizza needed a name, he read it off the can.
 
-So which town was it? Drop your guess below 📍 The answer goes in the comments tomorrow.
+He wasn't even in America. So where was he? Guess the town 👇
 
-A new dish to find on the map every day: mapetite.fun
+I'll pin the answer tomorrow.
 
-#hawaiianpizza #pineappleonpizza #foodhistory #geography #mapetite
+#hawaiianpizza #pineappleonpizza #foodhistory #geography
 
 ## Pinned comment (post a day later)
 
@@ -20,4 +20,4 @@ Sam Panopoulos, born in Greece, ran the Satellite Restaurant there and tried tin
 
 Some people dispute it: a "Hawaiian" pizza with pineapple and papaya, but no ham, was sold in Portland, Oregon in 1957.
 
-How close was your pin? Play today's dish: mapetite.fun
+How close were you? (There's a new dish to place on the map every day at mapetite.fun)

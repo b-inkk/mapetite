@@ -25,33 +25,34 @@ function counter(c, y = 1110) {
 const kitchen = (c, t, z, x, mid, front) => cam(c, x ?? 540, 800, z, 0, () => { kitchenWall(c, t); mid && mid(); counter(c); front && front(); });
 
 /* ---------- scenes ---------- */
-function sHook(c, t, p) {
-  const z = 1.03 + tw(t, 0, 2, 0, 0.05, ease.lin) + tw(t, 2, 2.25, 0, -0.08, ease.out3) + tw(t, 2.75, 4.5, 0, 0.12, ease.io) + 0.012 * kick(t, 1, 6, 6);
-  cam(c, 540, 800, z, 0, () => {
-    const scared = p >= 2; bg(c, scared ? C.mint : C.mustardHi);
-    rays(c, 540, 640, 14, scared ? 'rgba(122,74,99,.28)' : 'rgba(255,246,214,.5)', t * 0.06);
-    const fallY = p < 0.3 ? 400 + Math.sin(p * 9) * 6 : (() => { const u = clamp((p - 0.3) / 0.68); return 400 - 700 * u + 1300 * u * u; })();
-    const landed = p >= EV.hookPlop;
-    const mouth = hold(p, [[0, 0], [1, 1], [2.1, 2], [2.8, 3]], 0.01);
-    cook(c, 540, 690 + (landed && p < 1.2 ? 8 : 0), 1.3, {
-      look: hold(p, [[0, [0.95, -0.5]], [0.5, [0.6, -0.9]], [0.7, [0.3, -0.1]], [0.85, [0, 1]], [1.5, [0, 0.15]], [2.15, [-0.9, 0.2]], [2.5, [0.9, 0.2]], [2.9, [-0.7, 0.3]], [3.3, [0.7, 0.4]], [3.8, [0, 0.6]]]),
-      eo: blink(p, 0.9, scared ? 1.22 : 1.08), pupil: scared ? 0.72 : 1.1, brow: scared ? 0.9 : hold(p, [[0, 1], [1, 0.6]]), tilt: scared ? 1 : -0.1,
-      mouth: mouth === 0 ? smile(0.75, 62) : mouth === 1 ? smile(0.5, 74) : mouth === 2 ? { w: 26, o: 0.5, c: 0 } : { w: 54, o: 0, c: -0.4, wavy: true }, sweat: scared ? p - 2 : 0,
-      hr: jit(p, 1) + (scared ? kick(p, 2.1, 5, 4) * 0.05 : 0.04), l: scared ? [-120, 190] : [-262, 210], r: hold(p, [[0, [252, -110]], [0.3, [270, -170]], [0.55, [262, -60]], [1.4, [262, 200]], [2.1, [120, 190]]], 0.14), bl: scared ? 120 : 70, br: scared ? 120 : 50,
-    });
-    // counter, giant pizza
-    rr(c, -320, 1110, 1720, 1200, 4, scared ? C.teal : C.tomato, { sh: 16 }); rr(c, -320, 1096, 1720, 40, 6, C.paper2, { sh: 10 });
-    const sq = landed ? 1 + 0.1 * kick(p, 1, 4, 6) : 1;
-    pizza(c, 540, 1040, 330 * (2 - sq), 0.34 * sq, { thick: 26, rings: landed ? [[0, -0.02, 1.28]] : [] });
-    if (landed) splat(c, 540, 1030, p - 1, 1.1); else ring(c, p < 0.3 ? 868 : lerp(868, 540, clamp((p - 0.3) / 0.68)), fallY, 142, -0.2 + p * 1.6, lerp(0.95, 0.34, clamp((p - 0.35) / 0.65)), { under: true, sh: 16 });
-    if (p >= 2) { // the crowd, seen from behind, and their forks
-      const up = (i) => tw(t, 2 + i * 0.05, 2.35 + i * 0.05, 560, 0, ease.back), sh = Math.sin(t * TAU * 2);
-      [[90, 1.2], [330, 1.35], [765, 1.3], [1000, 1.2]].forEach(([x, s], i) => fork(c, x + (i % 2 ? 1 : -1) * 14 * sh, 1260 + up(i), s * 1.05, (i < 2 ? -0.1 : 0.1) + 0.07 * sh * (i % 2 ? 1 : -1)));
-      const sg = up(2) ; at(c, 240, 1180 + sg, -0.09 + 0.05 * sh, 1, 1, () => { rr(c, -9, -330, 18, 420, 4, '#9a6a42', { sh: 6 }); rr(c, -105, -520, 210, 200, 10, C.paper, { sh: 12 }); pineapple(c, 0, -412, 0.62); strip(c, seg([-72, -492], [72, -348]), C.tomato, 17, { sh: 3 }); strip(c, seg([72, -492], [-72, -348]), C.tomato, 17, { sh: 3 }); });
-      at(c, 838, 1180 + sg, 0.08 - 0.05 * sh, 1, 1, () => { rr(c, -9, -330, 18, 420, 4, '#9a6a42', { sh: 6 }); rr(c, -112, -490, 224, 170, 10, C.paper, { sh: 12 }); text(c, 'WHY?', 0, -380, 74, { color: C.tomato, bold: 5, font: 'FellSC' }); });
-      [[-10, C.plum, '#3b2a26'], [235, C.mustard, '#a4502c'], [510, C.olive, '#2f2320'], [770, C.tomato, '#6b4a36'], [1050, C.plum, '#c9b896']].forEach(([x, coat, hair], i) => { const y = 1330 + up(i) + 10 * Math.abs(Math.sin(t * TAU + i)); blob(c, [[x - 160, y + 420], [x - 150, y + 170], [x, y + 90], [x + 150, y + 170], [x + 160, y + 420]], coat, { sh: 12 }); ell(c, x, y, 104, 112, hair, { sh: 12, seed: i }); });
-    }
+// The mystery first: a pizza wearing a name badge it has no right to, then two places it is not from.
+function sHook(c, t, p) { if (p < 2) return sBadge(c, t, p); return p < EV.italy ? sNot(c, t, 2, EV.hawaiiX, -157.3, 20.7, 58000, false) : sNot(c, t, EV.italy, EV.italyX, 12.6, 41.9, 15500, true); }
+function sBadge(c, t, p) {
+  const r = p >= EV.rip, k = kick(t, EV.rip, 6, 6);
+  cam(c, 540, 800, 1.1 - tw(t, 0, 0.5, 0, 0.08, ease.out3) + tw(t, 1, 2, 0, 0.1, ease.lin) + 0.03 * k, 0.01 * k, () => {
+    bg(c, r ? C.teal : C.mustardHi); rays(c, 510, 650, 16, r ? 'rgba(168,208,197,.32)' : 'rgba(255,246,214,.5)', t * 0.12);
+    ell(c, 510, 650, 440, 440, C.paper, { sh: 26 });
+    pizza(c, 510, 650, 402, 1, { sh: 10, rot: 0.02 * Math.sin(t * 5), rings: [[-0.55, -0.42, 1, 0.3], [0.56, -0.4, 1, 1], [0.02, -0.66, 1, 2], [-0.58, 0.3, 1, 0.8], [0.6, 0.3, 1, 1.7]] });
+    // guilty eyes
+    const lx = hold(p, [[0, 0], [0.35, -1], [0.7, 1], [1, 0], [1.3, -1], [1.6, 1]], 0.08), ly = r ? 0.15 : 0.1, e = p > 0.2 && p < 0.27 ? 0.1 : r ? 1.25 : 1;
+    for (const s of [-1, 1]) { const x = 510 + s * 92, y = 560; ell(c, x, y, 72, 84 * e, C.white, { sh: 8, seed: s + 3 }); if (e > 0.5) { c.save(); c.beginPath(); c.ellipse(x, y, 70, 82 * e, 0, 0, TAU); c.clip(); c.fillStyle = C.ink; c.beginPath(); c.arc(x + lx * 34, y + ly * 30, r ? 24 : 33, 0, TAU); c.fill(); c.fillStyle = '#fff'; c.beginPath(); c.arc(x + lx * 34 - 10, y + ly * 30 - 11, 9, 0, TAU); c.fill(); c.restore(); }
+      strip(c, curve([x - 58, 440 - (r ? 26 : 0) + s * -(r ? 20 : 5)], [x, 418 - (r ? 26 : 0)], [x + 58, 440 - (r ? 26 : 0) + s * (r ? 20 : 5)]), C.hair, 26, { sh: 5 }); }
+    if (r) { c.strokeStyle = C.ink; c.lineWidth = 15; c.lineCap = 'round'; c.beginPath(); for (let i = 0; i <= 30; i++) { const q = i / 30; c.lineTo(420 + q * 180, 735 + Math.sin(q * TAU * 2 + p * 12) * 12); } c.stroke(); for (const [x, o] of [[250, 0], [770, 0.5]]) { const u = (p * 1.3 + o) % 1; at(c, x, 470 + u * 190, 0, 1.7, 1.7, () => blob(c, [[0, -26], [15, 6], [0, 20], [-15, 6]], '#9fd3dd', { sh: 3 })); } }
+    // the badge, and its two halves once it rips
+    const face = () => { rr(c, -330, -165, 660, 330, 26, C.tomato, { sh: 0 }); rr(c, -306, -62, 612, 200, 10, C.white, { sh: 0 }); text(c, 'Hello, my name is', 0, -92, 72, { color: C.paper, bold: 1.5 }); text(c, 'Hawaiian', 0, 86, 158, { color: C.ink, bold: 5 }); };
+    const zig = [[20, -163], [-22, -100], [26, -40], [-16, 30], [30, 100], [-6, 163]];
+    if (!r) at(c, 510, 905, -0.05 + 0.02 * Math.sin(t * 9), 1, 1, () => { rr(c, -330, -165, 660, 330, 26, C.tomato, { sh: 20 }); face(); });
+    else for (const s of [-1, 1]) { const u = t - EV.rip; at(c, 510 + s * (40 + 420 * u), 905 - 260 * u + 2300 * u * u, -0.05 + s * u * 1.7, 1, 1, () => { const q = new Path2D(); zig.forEach((z, i) => (i ? q.lineTo(...z) : q.moveTo(...z))); q.lineTo(s * 400, 163); q.lineTo(s * 400, -163); q.closePath(); c.save(); c.clip(q); face(); c.restore(); c.strokeStyle = C.white; c.lineWidth = 9; c.stroke(seg(...zig)); }); }
   });
+}
+function sNot(c, t, t0, tx, lon, lat, px, italy) {
+  const k = kick(t, tx, 7, 7), z = px * lerp(0.45, 1, ease.out3(clamp((t - t0) / 0.4))) * (1 + 0.05 * (t - t0)), hit = t >= tx;
+  c.save(); c.translate(k * 16, k * 11);
+  mapView(c, lon, lat, z, 510, 700, { sh: 14, usa: (draw) => { c.save(); draw(); c.restore(); }, extra: italy ? (draw) => draw(MAP.italy, C.tomatoHi) : null });
+  // a little pizza tries to land there, and bounces off when it is crossed out
+  const fall = ease.bounce(clamp((t - t0 - 0.1) / 0.42)), u = hit ? t - tx : 0;
+  if (t > t0 + 0.1) at(c, 510 + u * 900, lerp(-200, 690, fall) - u * 900 + u * u * 2600, u * 9, 1, 1, () => pizza(c, 0, 0, italy ? 120 : 105, 1, { sh: 18, rings: [[-0.35, -0.3, 1.2], [0.4, -0.2, 1.2, 1], [0, 0.42, 1.2, 2]] }));
+  if (hit) cross(c, 510, 700, 230, t - tx); c.restore();
 }
 function splat(c, x, y, dt, s) { if (dt < 0 || dt > 0.6) return; for (let i = 0; i < 12; i++) { const a = (i / 12) * TAU + hash(i) * 0.4, v = 300 + hash(i, 2) * 260, r = (10 + hash(i, 4) * 13) * (1 - dt / 0.6); ell(c, x + Math.cos(a) * v * dt * s, y + (Math.sin(a) * v * 0.6 - 420) * dt * s + 1500 * dt * dt * s, r * s, r * s, i % 3 ? C.sauce : C.pine, { sh: 3, seed: i, amp: 1 }); } }
 
@@ -216,28 +217,22 @@ function sUsa(c, t, p) {
   c.restore();
 }
 function sWorld(c, t, p) {
-  const end = t >= SC.card, z = tw(t, 35.5, 36.2, 2300, 1190, ease.out3) + tw(t, 36.2, 42, 0, 60, ease.lin), lon = tw(t, 35.5, 36.2, -60, 4, ease.out3);
+  const end = t >= SC.peek, z = tw(t, 35.5, 36.2, 2300, 1190, ease.out3) + tw(t, 36.2, 42, 0, 60, ease.lin), lon = tw(t, 35.5, 36.2, -60, 4, ease.out3);
   const P = mapView(c, lon, 22, z, 540, 720, { sh: 5 });
   // the pin wanders, never landing: Greece, Brazil, India, southern Africa, then open ocean
   const stops = [[22, 39], [-55, -8], [79, 24], [25, -26], [-22, 12]], times = [35.6, 36.1, 36.6, 37.1, 37.6]; let q = [stops[0][0], stops[0][1]], air = 0;
   for (let i = 1; i < stops.length; i++) { const u = ease.io(clamp((t - times[i - 1] - 0.15) / 0.4)); q = [lerp(q[0], stops[i][0], u), lerp(q[1], stops[i][1], u)]; air += Math.sin(u * Math.PI) * 60; }
   const [x, y0] = P(...q), y = clamp(y0, 420, 1100), s = pop(t, 35.55, 0.35), rise = t > 38.2 ? ease.in(clamp((t - 38.2) / 0.3)) * 1500 : 0, bob = Math.sin(t * TAU * 1) * 16;
   if (s && !end) { c.save(); c.globalAlpha = 0.3; c.fillStyle = C.ink; c.beginPath(); c.ellipse(x + 10, y + 8, 54 - bob * 0.6, 17, 0, 0, TAU); c.fill(); c.restore(); pin(c, x, y - 60 - air - bob - rise, 4.6 * s, { rot: Math.sin(t * 7) * 0.05, sh: 16 }); }
-  if (end) sCard(c, t, p);
+  if (end) sPeek(c, t, p);
 }
-function sCard(c, t, p) {
-  c.fillStyle = `rgba(46,35,28,${0.45 * tw(t, 38.5, 38.9)})`; c.fillRect(0, 0, W, H);
-  const y = tw(t, 38.5, 38.95, 1500, 0, ease.out3), k = kick(t, EV.pinDrop, 5, 7);
-  at(c, 500, 810 + y, -0.012 + 0.01 * k, 1, 1, () => {
-    rr(c, -420, -560, 840, 1120, 10, C.paper, { sh: 30, amp: 3 });
-    c.strokeStyle = C.ink; c.lineWidth = 4; c.strokeRect(-392, -532, 784, 1064); c.lineWidth = 1.8; c.strokeRect(-381, -521, 762, 1042);
-    const w = tw(t, EV.word, EV.word + 0.25, 0, 1, ease.out3); c.save(); c.globalAlpha = w; text(c, 'Mapetite', 0, 76 + (1 - w) * 24, 178, { bold: 2 }); c.restore();
-    const l = tw(t, 39.4, 39.8, 0, 300, ease.out3); c.fillStyle = C.tomato; if (l > 2) { c.fillRect(-l, 156, l - 26, 4); c.fillRect(26, 156, l - 26, 4); at(c, 0, 158, Math.PI / 4, 1, 1, () => c.fillRect(-8, -8, 16, 16)); }
-    c.save(); c.globalAlpha = tw(t, 39.5, 39.8); text(c, 'A new dish to find every day', 0, 236, 60, { font: 'FellI', style: 'italic' }); c.restore();
-    const u = pop(t, EV.url, 0.35); if (u) at(c, 0, 350, 0, u, u, () => { rr(c, -330, -68, 660, 136, 68, C.tomato, { sh: 14 }); text(c, 'mapetite.fun', 0, 28, 98, { color: C.paper, bold: 2.5 }); });
-    c.save(); c.globalAlpha = tw(t, EV.comment, EV.comment + 0.25); text(c, 'Where was he? Comment your guess.', 0, 482, 50, { font: 'FellI', style: 'italic', color: C.tomato, bold: 1 }); c.restore();
-    const py = t < EV.pinDrop ? lerp(-1500, 0, ease.in(clamp((t - 38.72) / (EV.pinDrop - 38.72)))) : 0; if (t > 38.72) { if (t >= EV.pinDrop) { const r = clamp((t - EV.pinDrop) / 0.4); if (r < 1) { c.strokeStyle = `rgba(180,71,47,${0.6 * (1 - r)})`; c.lineWidth = 8; c.beginPath(); c.ellipse(0, -110, 40 + r * 220, 12 + r * 60, 0, 0, TAU); c.stroke(); } } pin(c, 0, -110 + py, 5.8, { sx: 1 + 0.16 * k, sy: 1 - 0.2 * k, crumbs: tw(t, EV.pinDrop, EV.pinDrop + 0.25, 0, 1, ease.out3), sh: t < EV.pinDrop ? 18 : 8 }); }
-  });
+// No logo card: the cook pops up in front of the map, the pin lands in his hat, and he keeps the secret.
+function sPeek(c, t, p) {
+  const up = tw(t, 38.5, 38.85, 1100, 0, ease.back), k = kick(t, EV.pinDrop, 4.5, 6), landed = t >= EV.pinDrop, bl = EV.blinks.some((a) => p >= a - 0.01 && p < a + 0.13), cx = 500, cy = 960 + up + 26 * Math.max(0, k), S0 = 1.5;
+  cook(c, cx, cy, S0, { lei: true, sy: 1 - 0.05 * k, look: hold(p, [[38.5, [0, 0]], [39, [0.1, -1]], [39.6, [-0.95, 0.1]], [40, [0.95, 0.1]], [40.4, [0, 0]]]), eo: bl ? 0 : landed && p < 39.5 ? 1.3 : 1.08, pupil: landed && p < 39.5 ? 0.75 : 1, brow: landed ? 0.9 : 0.5, browSkew: p > 40.9 ? 0.8 : 0, mouth: p < 39 ? smile(0.3, 54) : p < 39.5 ? { w: 24, o: 0.4, c: 0 } : p < 40.4 ? { w: 34, o: 0, c: 0 } : { w: 52, o: 0, c: 0.9 }, l: [-250, 330], r: [250, 330] });
+  if (t > 38.72) { const hx = cx + 10, hy = cy - 352 * S0 + 20, py = landed ? 0 : lerp(-1100, 0, ease.in(clamp((t - 38.72) / (EV.pinDrop - 38.72)))), sw = 0.05 + 0.1 * k + 0.02 * Math.sin(t * 5); at(c, hx, hy + py, sw, 1, 1, () => {
+    const g = pop(t, EV.tag, 0.35); if (g) at(c, 74, -128, 0.1 - sw + 0.08 * Math.sin((t - 40) * 6) * Math.exp(-(t - 40) * 1.6), g, g, () => { strip(c, curve([-60, -14], [-20, 22], [22, 18]), C.ink2, 5, { sh: 2 }); poly(c, [[10, 18], [38, -16], [306, -16], [306, 52], [38, 52]], C.paper, { sh: 9 }); ell(c, 34, 18, 6, 6, C.ink2, { sh: 0, edge: 0 }); text(c, 'mapetite.fun', 174, 33, 46, { color: C.ink2, bold: 1 }); });
+    pin(c, 0, 0, 3.7, { sx: 1 + 0.12 * k, sy: 1 - 0.14 * k, sh: 12 }); }); }
 }
 
 /* ---------- captions: ink on a strip of cream paper ---------- */
@@ -253,7 +248,7 @@ function captions(c, t) {
 }
 
 /* ---------- frame ---------- */
-const ORDER = [['hook', sHook], ['street', sStreet], ['cook', sCook], ['look', sLook], ['plop', sPlop], ['stare', sStare], ['proud', sProud], ['plate', sPlate], ['menu', sMenu], ['can', sCan], ['beach', sBeach], ['flop', sBeach], ['usa', sUsa], ['world', sWorld], ['card', sWorld]];
+const ORDER = [['hook', sHook], ['street', sStreet], ['cook', sCook], ['look', sLook], ['plop', sPlop], ['stare', sStare], ['proud', sProud], ['plate', sPlate], ['menu', sMenu], ['can', sCan], ['beach', sBeach], ['flop', sBeach], ['usa', sUsa], ['world', sWorld], ['peek', sWorld]];
 function drawFrame(c, t) {
   const p = Math.floor(t * 15 + 1e-6) / 15; let fn = sHook; for (const [n, f] of ORDER) if (t >= SC[n] - 1e-6) fn = f;
   c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.clearRect(0, 0, W, H); fn(c, t, Math.max(p, 0)); captions(c, t); c.drawImage(postCanvas, 0, 0);
