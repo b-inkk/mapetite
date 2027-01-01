@@ -18,6 +18,8 @@ The song is not in the repo. To rebuild, from this folder:
 
 Check frames with `SCALE=.45 node render.mjs sheet out/sheet.jpg 0 5 12.5`.
 
+Cover image: `COVER=pin GL=2 node render.mjs sheet out/cover.jpg 28.4` (`COVER=plain` leaves out the Mapetite pin).
+
 ## Facts
 
 - Hiding the cooking smoke is tradition, not documented fact, and the woman is a made-up character, so the opening says "as the story is told" ([Saveur](https://www.saveur.com/jamaican-jerk-guide/); [Wikipedia](https://en.wikipedia.org/wiki/Jerk_(cooking)) calls it speculation).

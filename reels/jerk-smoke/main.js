@@ -36,4 +36,4 @@ window.renderAt = t => {
 };
 window.frame = (t, ql = .94) => { renderAt(t); return cv.toDataURL('image/jpeg', ql); };
 await loadCast(); await Promise.all(['100px Anton', '600 38px BC', '100px Fell'].map(f => document.fonts.load(f)));
-const mod = await import('./shots.js'); shots = await mod.default(); window.DUR = DUR; window.ready = 1;
+const mod = await import(q.get('cover') ? './cover.js' : './shots.js'); shots = await mod.default(); window.DUR = DUR; window.ready = 1;
