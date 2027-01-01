@@ -3,7 +3,7 @@
 // node render.mjs video [workers]         -> out/video.mp4 (silent)
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { spawn, execFileSync } from 'node:child_process'; import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url); const { chromium } = require('playwright'); const S = require('./src/score.js');
-const here = path.dirname(new URL(import.meta.url).pathname), repo = path.resolve(here, '../..'), out = path.join(here, 'out'); fs.mkdirSync(path.join(out, 'stills'), { recursive: true });
+const here = path.dirname(new URL(import.meta.url).pathname), repo = path.resolve(here, '../../..'), out = path.join(here, 'out'); fs.mkdirSync(path.join(out, 'stills'), { recursive: true });
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.woff2': 'font/woff2' };
 const srv = http.createServer((q, r) => { const f = path.join(repo, decodeURIComponent(q.url.split('?')[0])); if (!f.startsWith(repo) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': types[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
 await new Promise((d) => srv.listen(0, '127.0.0.1', d)); const url = `http://127.0.0.1:${srv.address().port}/${path.relative(repo, here)}/src/index.html`;

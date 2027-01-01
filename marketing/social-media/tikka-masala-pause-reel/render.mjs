@@ -1,7 +1,7 @@
 // node render.mjs <out dir> [frame,frame,...]   Paints every frame (or just the ones named) as PNG.
 import http from "http"; import fs from "fs"; import path from "path"; import { createRequire } from "module"; import { fileURLToPath } from "url";
 const { chromium } = createRequire(import.meta.url)("playwright");
-const here = path.dirname(fileURLToPath(import.meta.url)), root = path.resolve(here, "../.."), out = process.argv[2];
+const here = path.dirname(fileURLToPath(import.meta.url)), root = path.resolve(here, "../../.."), out = process.argv[2];
 const list = process.argv[3] ? process.argv[3].split(",").map(Number) : Array.from({ length: 360 }, (_, i) => i);
 const T = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".jpg": "image/jpeg", ".woff2": "font/woff2" };
 const srv = http.createServer((q, r) => { const f = path.join(root, path.normalize(decodeURIComponent(q.url.split("?")[0]))); fs.readFile(f, (e, b) => { r.writeHead(e ? 404 : 200, { "content-type": T[path.extname(f)] || "application/octet-stream" }); r.end(b); }); });

@@ -4,11 +4,12 @@ Everything that promotes Mapetite: videos, post text and where to post it. Nothi
 
 | Folder | What it is |
 | --- | --- |
-| `hawaiian-pizza-reel/` | 42-second story video that ends as a round of the game |
-| `tikka-masala-pause-reel/` | 12-second loop where every pause is a guess |
-| `jerk-pork-reel/` | 54-second animated story |
+| `social-media/hawaiian-pizza-reel/` | 42-second story video that ends as a round of the game |
+| `social-media/tikka-masala-pause-reel/` | 12-second loop where every pause is a guess |
+| `social-media/jerk-pork-reel/` | 54-second animated story |
+| `social-media/profiles/` | Profile pictures, banner, highlight covers and bios for Instagram, TikTok and YouTube |
 | `reddit/` | Feedback posts, and which subreddits allow them |
 
 Each reel has a `README.md` with build steps. Finished videos go in its `out/` folder, which git ignores. Ready post text is in `POST.md`; the jerk pork reel doesn't have one yet.
 
-Put new marketing work in its own folder here.
+Put each new reel in its own folder under `social-media/`, and other marketing work in its own folder here.
