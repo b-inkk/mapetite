@@ -13,7 +13,7 @@ The song is not in the repo. To rebuild, from this folder:
     python3 sculpt.py
     node -e "import('./score.js').then(s=>require('fs').writeFileSync('out/score.json',JSON.stringify(s)))"
     python3 audio.py SONG.mp3 out/score.json out/mix.wav
-    GL=.85 node render.mjs video out/video.mp4
+    GL=1 node render.mjs video out/video.mp4
     ffmpeg -i out/video.mp4 -i out/mix.wav -c:v libx264 -crf 18 -pix_fmt yuv420p -af volume=-1.8dB -c:a aac -b:a 256k -movflags +faststart -shortest out/reel.mp4
 
 Check frames with `SCALE=.45 node render.mjs sheet out/sheet.jpg 0 5 12.5`.
