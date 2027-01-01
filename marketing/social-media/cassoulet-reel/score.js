@@ -37,7 +37,7 @@ export const CAPS = [
   { a: T(14), b: STOP, l: [['One stew', T(14)], ['saved the town!', T(14, 1), 1]] },
   { a: T(14, 3.3), b: T(16), l: [['It never', T(14, 3.3)], ['happened.', T(15), 1]], y: .47 },
   { a: T(16), b: T(17), l: [['There was no siege.', T(16)], ['No feast.', T(16, 2), 1]] },
-  { a: T(17), b: T(18), l: [['The army burned the town', T(17)], ['and killed its people.', T(17, 1.5), 1]] },
+  { a: T(17), b: T(18), l: [['The army burned the town', T(17)], ['and killed many people.', T(17, 1.5), 1]] },
   { a: T(18), b: T(19), l: [['Ten years later,', T(18)], ['they rebuilt the walls.', T(18, 1.5), 1]] },
   { a: T(19), b: T(20), l: [["Now it's famous for", T(19)], ['cassoulet.', T(19, 2), 1]] },
   { a: T(20), b: T(22), l: [['People still', T(20)], ['follow the steam.', T(20, 2), 1]] },
