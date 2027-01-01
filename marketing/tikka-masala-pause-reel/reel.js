@@ -171,7 +171,7 @@
     text(g, l.name, cx, y + (win ? 100 : 111), `${win ? 84 : 112}px ${SC}`, l.ink, "center", w - 70);
     if (win) {
       text(g, "Glasgow, Scotland", cx, y + 218, `72px ${FELL}`, INK, "center");
-      text(g, "or so the story goes. It's disputed!", cx, y + 266, `italic 36px ${FELL}`, INK2, "center");
+      text(g, "Did that surprise you?", cx, y + 268, `italic 42px ${FELL}`, INK2, "center");
       text(g, "Comment 🟢 if you got it", cx, y + 334, `42px ${FELL}`, TOMATO, "center");
     } else {
       for (let i = 0; i < 5; i++) chilli(g, cx - 116 + i * 56, y + 183, 0.9, i < l.hot);
