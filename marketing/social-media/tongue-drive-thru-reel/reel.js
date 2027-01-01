@@ -1,5 +1,5 @@
 // The city version: food comes down the street, he grabs it with his tongue and eats it, all cut to the song. Everything is a pure function of time.
-const V = 3.3, HIT = 1196, K = HIT - HZ, LX = { L: -268, O: 0, R: 268, X: 0 }, LC = { L: '#2f6690', O: '#d99a18', R: '#d23c2e', X: '#b3261e' }, LN = { L: 'LEFT', O: 'OUT', R: 'RIGHT', X: "DON'T!" };
+const V = 3.7, HIT = 1196, K = HIT - HZ, LX = { L: -268, O: 0, R: 268, X: 0 }, LC = { L: '#2f6690', O: '#d99a18', R: '#d23c2e', X: '#b3261e' }, LN = { L: 'LEFT', O: 'OUT', R: 'RIGHT', X: "DON'T!" };
 const px = (X, z) => 540 + X / z, py = (z) => HZ + K / z, END = S.end;
 const scroll = (t) => (t < END ? t : END + (1 - Math.exp(-(t - END) * 1.8)) / 1.8) * V, zAt = (te, t) => 1 + te * V - scroll(t);
 const worldAt = (t) => S.gates.filter((g) => t >= g).length, beatAt = (t) => (t + S.A0 - 48.14) / S.B, cv = document.getElementById('cv'), ctx = cv.getContext('2d');
@@ -34,7 +34,7 @@ function act(t) {
   if (i < 0 && t < 0.6) { A.tip = [540 + Math.cos(t * 16) * 230, 1236]; A.out = 1; return A; }
   if (a && !a.nope) { const e = a.end + 0.05, from = TIP[a.lane]; if (t <= e) return { ...A, tip: from, out: 1, food: a.hold ? null : a.food, foodK: 0.8 }; const u = clamp((t - e) / back); if (u < 1) { const v = ease.in(u); return { ...A, tip: [lerp(from[0], IN[0], v), lerp(from[1], IN[1], v)], out: 1, food: a.hold ? null : a.food, foodK: lerp(0.8, 0.34, v) }; } A.chew = clamp(1 - (t - e - back - 0.35) / 0.3); A.open = 0.06 + 0.12 * Math.abs(Math.sin(t * 15)); if (A.chew <= 0) A.open = 0.25 + 0.3 * Math.abs(Math.sin(t * 9)); }
   const near = a?.nope && t < a.t + 0.45 ? 1 : b?.nope && t > b.t - 0.6 ? 1 : 0; if (near) { A.nope = 1; A.open = 0; A.chew = 0; }
-  if (b && !b.nope && t > b.t - go) { const u = ease.out3(clamp((t - b.t + go) / (go - 0.015))), q = TIP[b.lane]; A.tip = [lerp(IN[0], q[0], u), lerp(IN[1], q[1], u)]; A.out = 1; A.chew = 0; }
+  if (b && !b.nope && t > b.t - go) { const u = ease.out3(clamp((t - b.t + go) / (go - 0.015))), q = TIP[b.lane]; A.tip = [lerp(IN[0], q[0], u), lerp(IN[1], q[1], u)]; A.out = 1; A.chew = 0; A.nope = 0; }
   if (t > S.total[1][0]) { const u = ease.back(clamp((t - S.total[1][0]) / 0.35)); return { ...A, tip: [540 + 26 * Math.sin(t * 6), lerp(1560, 1772, u)], out: 1, open: 1, shock: 1 }; }
   if (t > END) { A.open = 0.05; A.chew = clamp(1 - (t - END) / 1.2); }
   return A;
