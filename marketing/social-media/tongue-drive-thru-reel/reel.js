@@ -14,7 +14,7 @@ function road(c, w, t, g) {
   const s = scroll(t); c.fillStyle = w.line; for (const x of [-138, 130]) for (let k = Math.floor(s / 0.9); k * 0.9 < s + 12; k++) { const z1 = Math.max(0.42, 1 + k * 0.9 - s), z2 = Math.max(0.42, z1 + 0.5); if (z2 <= z1) continue; c.beginPath(); c.moveTo(px(x, z1), py(z1)); c.lineTo(px(x + 8, z1), py(z1)); c.lineTo(px(x + 8, z2), py(z2)); c.lineTo(px(x, z2), py(z2)); c.fill(); }
   for (let k = Math.floor(s / 1.7); k * 1.7 < s + 9; k++) { const z = 1 + k * 1.7 - s + hash(k) * 0.8; if (z < 0.5) continue; c.fillStyle = 'rgba(20,16,14,.28)'; c.beginPath(); c.ellipse(px(-330 + 660 * hash(k, 2), z), py(z), (40 + 50 * hash(k, 3)) / z, 13 / z, 0, 0, 7); c.fill(); }
 }
-const props = []; { let i = 0; for (let d = -2; d < (END + 5) * V; d += 1.25, i++) { const tm = d / V, side = i % 2 ? 1 : -1; if (S.gates.some((g) => Math.abs(g * V - d) < 0.9)) continue; const w = worldAt(tm); props.push({ d, side, w, n: PLACES[w].props[(i + (side > 0 ? 3 : 0) >> 1) % PLACES[w].props.length], x: side * (790 + 70 * hash(i, 4)) }); } for (const tm of [5.5, 15, 24, 32]) props.push({ d: tm * V, side: 1, w: worldAt(tm), n: 'npost', x: 640 }); props.sort((a, b) => b.d - a.d); }
+const props = []; { let i = 0; for (let d = -2; d < (END + 5) * V; d += 1.25, i++) { const tm = d / V, side = i % 2 ? 1 : -1; if (S.gates.some((g) => Math.abs(g * V - d) < 0.9)) continue; const w = worldAt(tm); props.push({ d, side, w, n: PLACES[w].props[(i + (side > 0 ? 3 : 0) >> 1) % PLACES[w].props.length], x: side * (790 + 70 * hash(i, 4)) }); } for (const tm of [5.5, 15, 25, 32.5]) props.push({ d: tm * V, side: 1, w: worldAt(tm), n: 'npost', x: 640 }); props.sort((a, b) => b.d - a.d); }
 function scenery(c, t, pick) { const s = scroll(t); for (const p of props) { const z = 1 + p.d - s; if (z > 12 || z < 0.42 || !pick(p)) continue; c.globalAlpha = clamp((12 - z) / 2); put(c, p.n, px(p.x, z), py(z) + 8, 1.05 / z); } c.globalAlpha = 1; }
 // Worlds change under an overhead road sign on a steel bridge.
 function gatePath(z) { const p = new Path2D(), w = 500 / z, y = py(z); p.rect(540 - w, y - 850 / z, 2 * w, 850 / z); return p; }
@@ -61,7 +61,8 @@ const FUN = { L: ['CRUNCH!', 'YUM!'], R: ['LICK!', 'MMM!'], O: ['AHHH!', 'BLEH!'
 function frame(c, t) {
   const wi = worldAt(t), w = PLACES[wi], gi = S.gates.findIndex((g) => g >= t), gz = gi >= 0 ? zAt(S.gates[gi], t) : 99, has = gz < 10, nx = PLACES[wi + 1], after = t >= END, g = { L: 0, O: 0, R: 0 };
   for (const p of S.taps) if (!p.nope && t >= p.t) { const k = p.hold ? 'LOR'[Math.round(laneAt(p, t)) + 1] : p.lane; g[k] = Math.max(g[k], t < p.end ? 1 : Math.exp(-(t - p.end) * 7)); }
-  c.setTransform(1, 0, 0, 1, 0, 0); groundAndSky(c, w, t); if (has) { c.save(); c.clip(gatePath(gz)); groundAndSky(c, nx, t); scenery(c, t, (p) => p.w === wi + 1); c.restore(); }
+  c.setTransform(1, 0, 0, 1, 0, 0); const cut = t >= S.selfie; if (cut) selfie(c, t, t - S.selfie); else {
+  groundAndSky(c, w, t); if (has) { c.save(); c.clip(gatePath(gz)); groundAndSky(c, nx, t); scenery(c, t, (p) => p.w === wi + 1); c.restore(); }
   road(c, w, t, g); scenery(c, t, (p) => p.w === wi && (!has || p.d < S.gates[gi] * V));
   for (const k of 'LOR') at(c, px(LX[k], 1), HIT, 0, 1, 1, () => { const q = new Path2D('M-102-84H102L126 20H-126Z'); c.globalAlpha = 0.25 + 0.65 * g[k]; c.fillStyle = LC[k]; c.fill(q); c.globalAlpha = 1; c.strokeStyle = INK; c.lineWidth = 15; c.lineJoin = 'round'; c.stroke(q); c.strokeStyle = CITY.cream; c.lineWidth = 8; c.stroke(q); });
   let drawn = !has; for (const p of S.taps.filter((q) => zAt(q.t, t) < 11 && t < q.end + 0.01).reverse()) { if (!drawn && zAt(p.t, t) < gz) { gateFrame(c, gz, nx); drawn = true; } tile(c, p, t); } if (!drawn) gateFrame(c, gz, nx);
@@ -73,6 +74,7 @@ function frame(c, t) {
     if (p.hold && t < p.end) { const [hx, hy] = tipAt(laneAt(p, t)); for (let k = 0; k < 8; k++) { const u = (t * 3 + k / 8) % 1, a = k * 0.8 + 3.3; c.globalAlpha = 1 - u; c.fillStyle = GOO[p.trail][k % 2]; c.beginPath(); c.arc(hx + Math.cos(a) * u * 150, hy - 30 - Math.abs(Math.sin(a)) * u * 120, 11, 0, 7); c.fill(); } c.globalAlpha = 1; }
     if (!p.hold && d < 0.42) { const u = d / 0.42; for (let k = 0; k < 10; k++) { const a = Math.PI + ((k + 0.5) / 10) * Math.PI, r = 60 + 170 * ease.out(u); c.globalAlpha = 1 - u; c.fillStyle = ['#f2c230', '#d98a32', LC[p.lane]][k % 3]; c.beginPath(); c.arc(x + Math.cos(a) * r, y - 30 + Math.sin(a) * r * 0.8 + u * u * 100, 13 * (1 - u * 0.5), 0, 7); c.fill(); } c.globalAlpha = 1; }
     if ((p.hold || i % 4 === 2) && d < 0.6) { const k = ease.back(clamp(d / 0.16)); c.globalAlpha = clamp((0.6 - d) / 0.2); at(c, lerp(x, 560, 0.55), 850 - d * 50, (x - 540) * 0.0004, k, k, () => shout(c, p.hold ? (p.trail === 'soda' ? 'SLUUURP…' : p.slide ? 'SLIIIDE!' : 'HOOOLD…') : FUN[p.lane][(i >> 2) % 2], 88, { L: '#9cc8e0', O: '#f2b81f', R: '#ff8a70' }[p.lane])); c.globalAlpha = 1; } });
+  }
   const hit = S.taps.filter((p) => !p.nope && t >= p.t), n = hit.length, bump = n ? Math.exp(-(t - hit[n - 1].t) * 12) : 0;
   const board = (w, y, h, col) => { rr(c, 540 - w / 2, y, w, h, 14, col, { sh: 9, amp: 0.6 }); c.strokeStyle = CITY.cream; c.lineWidth = 6; c.beginPath(); c.roundRect(540 - w / 2 + 13, y + 13, w - 26, h - 26, 8); c.stroke(); };
   // Everything starts below y = 270, clear of Instagram's back arrow and top bar.
