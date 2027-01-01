@@ -7,6 +7,7 @@ Everything that promotes Mapetite: videos, post text and where to post it. Nothi
 | `social-media/hawaiian-pizza-reel/` | 42-second story video that ends as a round of the game |
 | `social-media/tikka-masala-pause-reel/` | 12-second loop where every pause is a guess |
 | `social-media/jerk-pork-reel/` | 54-second animated story |
+| `social-media/tongue-rhythm-reel/` | 45-second rhythm game played with your tongue, made for reach |
 | `social-media/profiles/` | Profile pictures, banner, highlight covers and bios for Instagram, TikTok and YouTube |
 | `reddit/` | Feedback posts, and which subreddits allow them |
 
