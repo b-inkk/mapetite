@@ -48,7 +48,7 @@ function act(t) {
   const T = S.taps; let i = -1; while (i + 1 < T.length && T[i + 1].t <= t) i++; const a = T[i], b = T[i + 1], go = 0.15, back = 0.2, W = wag(t), A = { tip: W, out: 1, wag: 1, chew: 0, open: 0.6, food: null, foodK: 1, nope: 0, zoom: 0 };
   if (a && !a.nope) { const e = a.end + 0.05, from = a.hold ? tipAt(laneAt(a, Math.min(t, a.end))) : TIP[a.lane]; if (t <= e) return { ...A, wag: 0, tip: from, food: a.hold && t < a.end ? null : a.food, foodK: 0.9, zoom: a.hold ? clamp((t - a.t) / 0.3) : 0 };
     const u = clamp((t - e) / back); if (u < 1) { const v = ease.in(u); return { ...A, wag: 0, tip: [lerp(from[0], IN[0], v), lerp(from[1], IN[1], v)], food: a.food, foodK: lerp(0.9, 0.42, v), zoom: a.hold ? 1 - u : 0 }; }
-    const q = t - e - back; if (q < 0.17) { A.out = 0; A.wag = 0; A.chew = 1; A.open = 0.06 + 0.12 * Math.abs(Math.sin(t * 15)); A.tip = IN; } else { const v = ease.out(clamp((q - 0.17) / 0.1)); A.zoom = 1.9 * ease.io(clamp((q - 0.25) / 0.45)) * (b ? 1 - ease.in(clamp((t - b.t + 0.3) / 0.2)) : 1); A.tip = [lerp(IN[0], W[0], v), lerp(IN[1], W[1], v)]; } }
+    const q = t - e - back; if (q < 0.17) { A.out = 0; A.wag = 0; A.chew = 1; A.open = 0.06 + 0.12 * Math.abs(Math.sin(t * 15)); A.tip = IN; } else { const v = ease.out(clamp((q - 0.17) / 0.1)); A.wag = v >= 1 ? 1 : 0; A.zoom = 1.9 * ease.io(clamp((q - 0.25) / 0.45)) * (b ? 1 - ease.in(clamp((t - b.t + 0.3) / 0.2)) : 1); A.tip = [lerp(IN[0], W[0], v), lerp(IN[1], W[1], v)]; } }
   const hush = (a?.nope && t < a.t + 0.4) || (b?.nope && t > b.t - 0.5); if (hush) { A.nope = 1; A.out = 0; A.wag = 0; A.open = 0; A.chew = 0; }
   if (b && !b.nope && t > b.t - go) { const u = ease.out3(clamp((t - b.t + go) / (go - 0.015))), q = TIP[b.lane], s = A.out ? A.tip : IN; A.tip = [lerp(s[0], q[0], u), lerp(s[1], q[1], u)]; A.out = 1; A.wag = 0; A.chew = 0; A.nope = 0; A.open = 0.6; }
   return A;
@@ -79,7 +79,6 @@ function frame(c, t) {
   const board = (w, y, h, col) => { rr(c, 540 - w / 2, y, w, h, 14, col, { sh: 9, amp: 0.6 }); c.strokeStyle = CITY.cream; c.lineWidth = 6; c.beginPath(); c.roundRect(540 - w / 2 + 13, y + 13, w - 26, h - 26, 8); c.stroke(); };
   // Everything starts below y = 270, clear of Instagram's back arrow and top bar.
   if (t < S.card) { board(880, 270, 130, CITY.green); sign(c, 'Move your TONGUE 👅', 540, 360, 70); if (!after) { c.fillStyle = INK; c.fillRect(124, 412, 700, 20); c.fillStyle = CITY.cream; c.fillRect(128, 416, 692, 12); c.fillStyle = CITY.red; c.fillRect(128, 416, 692 * clamp(t / END), 12); at(c, 906, 456, -0.04, 1 + bump * 0.25, 1 + bump * 0.25, () => shout(c, `${n}x`, 58, CITY.yellow)); } }
-  else { const k = pop(t, S.card); at(c, 540, 335, 0, k, k, () => { c.translate(-540, -335); board(940, 264, 142, CITY.green); sign(c, "What's YOUR order? 👇", 540, 361, 72); }); }
   // newsprint grain that jumps about eight times a second, like a hand-printed film
   const gk = Math.floor(t * 8); c.save(); c.globalAlpha = 0.38; c.translate(-hash(gk, 1) * 512, -hash(gk, 2) * 512); c.fillStyle = grainPat; c.fillRect(0, 0, W + 512, H + 512); c.restore();
 }
