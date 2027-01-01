@@ -2,8 +2,8 @@ const fs=require('fs'),http=require('http'),path=require('path'),{chromium}=requ
 const P=path.join(__dirname,'../../../public'),O=__dirname;
 const R='#b4472f',C='#f8f1e2',I='#3a2c22';
 const pin=(f,h)=>`<path d="M31.3 61 C25.5 52 11 41 11 26 A20 20 0 0 1 23.41 7.5 A13 13 0 0 0 41.24 11.1 A13 13 0 0 0 50.99 26.45 A20 20 0 0 1 51 26 C51 41 36.5 52 31.3 61Z" fill="${f}"/><circle cx="30.6" cy="26.3" r="6.4" fill="${h}"/><g fill="${f}"><circle cx="55.6" cy="11.8" r="2.2"/><circle cx="58" cy="19.6" r="1.5"/><circle cx="51.4" cy="5.6" r="1.2"/></g>`;
-// centre of mark ~ (34.5,32.7); pad so it sits inside the circular crop
-const pic=(bg,f)=>`<body style="margin:0;background:${bg}"><svg width="1080" height="1080" viewBox="-7.5 -9.5 84 84">${pin(f,bg)}</svg>`;
+// centred on the hole in the pin (x = 30.6); pad so the crumbs stay inside the circular crop
+const pic=(bg,f)=>`<body style="margin:0;background:${bg}"><svg width="1080" height="1080" viewBox="-11.4 -9.5 84 84">${pin(f,bg)}</svg>`;
 const mark=(s,f=R,h=C)=>`<svg width="${s}" height="${s}" viewBox="5 3.5 59 59">${pin(f,h)}</svg>`;
 const ic={
  play:`<g transform="translate(-29.5 -33) ">${pin(R,C)}</g>`,
