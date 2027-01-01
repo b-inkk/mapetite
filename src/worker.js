@@ -6,9 +6,11 @@
 //   GET  /api/dish/:id/stats                                                 -> dish stats
 //   POST /api/restore       {pid}  -> {pid, results: [{dish, day, daily, solved, guesses: [{cc, km}]}],
 //                                      votes: [{dish, vote}]}
+//   POST /api/play          {pid, day}  the day's first pin                  -> {ok}
+//   GET  /api/players       owner only: new and active players per day (shown at /players)
 //
 // What is stored, and what isn't, is spelled out in public/privacy.html. In short: the random
-// player id, the vote, and each pin's country code and distance. Never an IP address, name,
+// player id, the days it played, the vote, and each pin's country code and distance. Never an IP address, name,
 // email or map coordinates. The IP is used only, hashed, as the key of the in-memory rate limiter.
 // The player id is the only key to a player's rows: /api/restore gives them to whoever sends it.
 
@@ -21,8 +23,12 @@ const STATS_TTL = 60;            // seconds the stats may be cached
 const PID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 const SLUG = /^[a-z0-9-]{1,60}$/;
 const CC = /^[A-Za-z0-9-]{1,6}$/;
+const DAY = /^\d{4}-\d{2}-\d{2}$/;
 
-const today = () => new Date().toISOString().slice(0, 10);
+const dayFrom = (n) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
+const today = () => dayFrom(0);
+// A player's own calendar date: never more than a day away from the UTC one.
+const localDay = (s) => typeof s === "string" && DAY.test(s) && s >= dayFrom(-1) && s <= dayFrom(1);
 const json = (body, status = 200, headers = {}) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...headers } });
 const fail = (status, error) => json({ error }, status);
@@ -151,6 +157,39 @@ async function postRestore(request, env) {
   });
 }
 
+// The first pin a player drops on a day. Repeats change nothing, so the game may send it again.
+async function postPlay(request, env) {
+  const b = await readBody(request);
+  if (!b) return fail(400, "bad body");
+  const { pid, day } = b;
+  if (typeof pid !== "string" || !PID.test(pid)) return fail(400, "bad pid");
+  if (!localDay(day)) return fail(400, "bad day");
+  await env.DB.prepare(`INSERT OR IGNORE INTO play_days (pid, day, fresh)
+    SELECT ?1, ?2, NOT EXISTS (SELECT 1 FROM play_days WHERE pid = ?1)`).bind(pid, day).run();
+  return json({ ok: true });
+}
+
+// The numbers behind /players. Only for the owner: the key is the Worker secret STATS_KEY, and
+// without that secret the address doesn't exist. Counts only, never a player id.
+async function getPlayers(request, env, url) {
+  if (!env.STATS_KEY) return fail(404, "not found");
+  const hash = async (s) => new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)));
+  const [a, b] = await Promise.all([hash(request.headers.get("authorization") || ""), hash("Bearer " + env.STATS_KEY)]);
+  if (a.reduce((d, x, i) => d | (x ^ b[i]), 0)) return fail(401, "wrong key");
+  const day = localDay(url.searchParams.get("day")) ? url.searchParams.get("day") : today();
+  const back = (n) => new Date(Date.parse(day) - n * 864e5).toISOString().slice(0, 10);
+  const range = "SELECT COUNT(DISTINCT pid) AS n FROM play_days WHERE day BETWEEN ?1 AND ?2";
+  const [days, week, month, all] = await env.DB.batch([
+    env.DB.prepare(`SELECT day, SUM(active) AS active, SUM(fresh) AS fresh FROM (
+        SELECT day, COUNT(*) AS active, SUM(fresh) AS fresh FROM play_days GROUP BY day
+        UNION ALL SELECT day, active, fresh FROM day_totals) GROUP BY day ORDER BY day`),
+    env.DB.prepare(range).bind(back(6), day),
+    env.DB.prepare(range).bind(back(29), day),
+    env.DB.prepare("SELECT (SELECT COALESCE(SUM(fresh), 0) FROM play_days) + (SELECT COALESCE(SUM(fresh), 0) FROM day_totals) AS n")
+  ]);
+  return json({ day, days: days.results, week: week.results[0].n, month: month.results[0].n, all: all.results[0].n });
+}
+
 async function getStats(request, env, ctx, dish) {
   if (!(await knownDish(env, dish))) return fail(404, "unknown dish");
   // Everyone sees the same totals, so they can be cached at the edge for a minute.
@@ -163,7 +202,7 @@ async function getStats(request, env, ctx, dish) {
   return res;
 }
 
-// Nightly: fold rows older than KEEP_MONTHS into per-dish totals (no player id), then delete them.
+// Nightly: fold rows older than KEEP_MONTHS into per-dish and per-day totals (no player id), then delete them.
 async function foldOldRows(env) {
   const cutoff = new Date();
   cutoff.setUTCMonth(cutoff.getUTCMonth() - KEEP_MONTHS);
@@ -186,7 +225,11 @@ async function foldOldRows(env) {
       ON CONFLICT (dish) DO UPDATE SET plays = plays + excluded.plays, solved = solved + excluded.solved,
         won1 = won1 + excluded.won1, won2 = won2 + excluded.won2, won3 = won3 + excluded.won3,
         won4 = won4 + excluded.won4, won5 = won5 + excluded.won5`).bind(c),
-    env.DB.prepare("DELETE FROM results WHERE day < ?1").bind(c)
+    env.DB.prepare("DELETE FROM results WHERE day < ?1").bind(c),
+    env.DB.prepare(`INSERT INTO day_totals (day, active, fresh)
+        SELECT day, COUNT(*), SUM(fresh) FROM play_days WHERE day < ?1 GROUP BY day
+      ON CONFLICT (day) DO UPDATE SET active = active + excluded.active, fresh = fresh + excluded.fresh`).bind(c),
+    env.DB.prepare("DELETE FROM play_days WHERE day < ?1").bind(c)
   ]);
 }
 
@@ -197,7 +240,8 @@ export default {
     try {
       const stats = url.pathname.match(/^\/api\/dish\/([^/]+)\/stats$/);
       if (stats) return request.method === "GET" ? await getStats(request, env, ctx, stats[1]) : fail(405, "method");
-      const route = { "/api/vote": postVote, "/api/result": postResult, "/api/restore": postRestore }[url.pathname];
+      if (url.pathname === "/api/players") return request.method === "GET" ? await getPlayers(request, env, url) : fail(405, "method");
+      const route = { "/api/vote": postVote, "/api/result": postResult, "/api/restore": postRestore, "/api/play": postPlay }[url.pathname];
       if (!route) return fail(404, "not found");
       if (request.method !== "POST") return fail(405, "method");
       // Only the game's own pages may write, or ask for a player's rows.

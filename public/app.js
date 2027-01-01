@@ -8,7 +8,7 @@
   const PROFILE = new URLSearchParams(location.search).get("profile") || "";
   const KEY = "miseenmap.v2" + PROFILE;
   // The random player id sent with Tasty/Bleh votes and finished results (see privacy.html).
-  // Made the first time it's needed, linked to nothing else, and deleted by Reset progress.
+  // Made when the first pin drops, linked to nothing else, and deleted by Reset progress.
   // It is also the key that Restore from a player id (Options) uses to fetch that player's rows.
   const PID_KEY = "miseenmap.pid" + PROFILE;
   // Launch day: Dish No. 1 is released on this date and one new dish follows every day after.
@@ -40,7 +40,7 @@
   const todayLabel = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long" });
 
   /* ---------- Saved state ---------- */
-  const blank = () => ({ results: {}, favs: [], taste: {}, cooked: {}, prefs: { labels: true, sound: true, seenHow: false, seenData: false }, streak: { count: 0, best: 0, last: null } });
+  const blank = () => ({ results: {}, favs: [], taste: {}, cooked: {}, prefs: { labels: true, sound: true, seenHow: false, seenData: false, seenDays: false }, streak: { count: 0, best: 0, last: null } });
   let state = blank();
   try {
     const s = JSON.parse(localStorage.getItem(KEY));
@@ -157,6 +157,16 @@
   }
   function sendVote(id) {
     api("/api/vote", { pid: playerId(true), dish: id, vote: (state.taste || {})[id] || null }).then((s) => s && refreshCrowd(id));
+  }
+  // The first pin of each day tells the server this player id played today, which is how new and
+  // active players are counted. If it doesn't get through, the next pin tries again. Test saves
+  // (?profile=) and browsers the owner has marked as theirs on /players are left out.
+  function sendPlay() {
+    const day = dateKey();
+    let mine = false;
+    try { mine = !!localStorage.getItem("miseenmap.mine"); } catch (e) {}
+    if (PROFILE || mine || state.played === day) return;
+    api("/api/play", { pid: playerId(true), day }).then((s) => { if (s) { state.played = day; save(); } });
   }
   // A finished dish is sent once. Dishes finished before this existed have no country codes
   // on their pins and are never sent. Returns true while a send is under way.
@@ -598,6 +608,7 @@
       if (curIdx === todayIdx) updateStreak(res.won);
     }
     save();
+    sendPlay();
     clearDraft();
     sfx.thunk();
     if (res.done) (res.won ? sfx.win : sfx.lose)();
@@ -980,11 +991,16 @@
   // as privacy.html's Changes section promises.
   const DATA_NOTE = `<h2>A note from the kitchen</h2>
     <p>Mapetite now counts Tasty and Bleh votes, and how each dish was played: how many pins it took, which country each pin landed in and how far it was from the hometown. It's all kept under a random id that isn't linked to you, and it's what lets you see things like "82% tasty". No names, emails, map coordinates or IP addresses are stored.</p>
+    <p>It also notes which days that id played, to count how many people play.</p>
     <p>That id is shown in Options. Pasted into another browser, it brings your finished dishes and votes along, so keep it to yourself.</p>
     <p>We also count visits with Cloudflare Web Analytics, which uses no cookies.</p>
     <p>The <a href="privacy.html">privacy page</a> has the details, including how to have your data deleted.</p>
     <div class="actions"><button class="btn primary" data-action="close">Got it</button></div>`;
-
+  // The same promise, for players who have already seen the note above.
+  const DAYS_NOTE = `<h2>A note from the kitchen</h2>
+    <p>Mapetite now counts how many people play each day. When you drop your first pin of the day, the game sends the date and your random player id. Nothing else goes with it, and the id isn't linked to you.</p>
+    <p>The <a href="privacy.html">privacy page</a> has the details, including how to have your data deleted.</p>
+    <div class="actions"><button class="btn primary" data-action="close">Got it</button></div>`;
 
   function shareText() {
     const res = resOf(cur);
@@ -1192,7 +1208,7 @@
       ${playerId(false) ? `<p>Votes and results already sent stay on our server under the old id until they're folded into totals after 12 months. If you copy your player id from Options first, you can bring them back later with Restore from a player id, or email it to <a href="mailto:support@mapetite.fun">support@mapetite.fun</a> to have them deleted now.</p>` : ""}
       <p class="sheetbtns"><button class="btn primary" data-action="reset-yes">Yes, reset</button><button class="btn" data-action="close">Keep my progress</button></p>`);
     else if (a === "reset-yes") {
-      state = blank(); state.prefs.seenHow = true; state.prefs.seenData = true;
+      state = blank(); state.prefs.seenHow = state.prefs.seenData = state.prefs.seenDays = true;
       try { localStorage.removeItem(KEY); localStorage.removeItem(PID_KEY); } catch (e) {}
       pidMem = null;
       save(); syncOptions(); setTiles(); clearDraft();
@@ -1205,7 +1221,7 @@
   function syncOptions() {
     st.checked = state.prefs.sound !== false; lt.checked = state.prefs.labels !== false;
     const id = playerId(false);
-    $("#pidText").textContent = id || "None yet. One is made the first time you vote or finish a dish.";
+    $("#pidText").textContent = id || "None yet. One is made when you drop your first pin.";
     $("#pidText").classList.toggle("pid", !!id);
     $("#pidCopy").hidden = !id;
     $("#pidKeep").hidden = !id;
@@ -1374,8 +1390,9 @@
   // Reloaded with a sheet open: the sheet is gone, so step back off its entry.
   if (onSheet()) { backing = true; history.back(); }
   route(); // today's dish, or wherever the address points (#stats, #dish-12)
-  if (!state.prefs.seenHow) { openSheet(howHTML()); state.prefs.seenHow = true; state.prefs.seenData = true; save(); }
-  else if (!state.prefs.seenData) { openSheet(DATA_NOTE); state.prefs.seenData = true; save(); }
+  if (!state.prefs.seenHow) { openSheet(howHTML()); state.prefs.seenHow = state.prefs.seenData = state.prefs.seenDays = true; save(); }
+  else if (!state.prefs.seenData) { openSheet(DATA_NOTE); state.prefs.seenData = state.prefs.seenDays = true; save(); }
+  else if (!state.prefs.seenDays) { openSheet(DAYS_NOTE); state.prefs.seenDays = true; save(); }
   // Results finished while offline (or while the server was down) go out on the next visit.
   OUT.forEach((d) => { if (d !== cur) sendResult(d); });
 })();
