@@ -12,7 +12,7 @@ What's your order? 👇
 
 **Pinned comment**
 
-How far did you get before your tongue gave up? 😭👅
+Who does he remind you of? 😭👅
 
 **Notes**
 

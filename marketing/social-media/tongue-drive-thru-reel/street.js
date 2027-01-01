@@ -117,6 +117,8 @@ function selfie(c, t, u) {
   const wire = curve([-40, 150], [540, 300], [1120, 130]); strip(c, wire, '#2b2a2a', 5, { sh: 0 }); for (let k = 0; k < 9; k++) { const v = (k + 0.5) / 9, x = -40 + 1160 * v, y = (1 - v) * (1 - v) * 150 + 2 * v * (1 - v) * 300 + v * v * 130; ell(c, x, y + 24, 17, 22, (k + Math.floor(t * 6)) % 3 ? '#ffe08a' : '#fff6d0', { sh: 5 }); }
   for (const [x, f] of [[96, 1], [984, -1]]) { for (let k = 0; k < 9; k++) { const a = -Math.PI / 2 + (k - 4) * 0.27 + 0.04 * Math.sin(t * 3 + k), L = 400 + 130 * hash(k, f); at(c, x, 1330, a + Math.PI / 2, 1, 1, () => blob(c, [[0, 0], [-34, -L * 0.45], [0, -L], [34, -L * 0.45]], k % 2 ? '#3f7a4a' : '#55945a', { sh: 6 })); } rr(c, x - 120, 1310, 240, 300, 6, '#33363a', { sh: 9 }); }
   const k = lerp(1.36, 1.66, ease.out(clamp(u / 2.2))), y = 1175; c.save(); c.translate(540, y); c.scale(k, k); c.translate(-540, -MOUTH[1]); const q = [540 + 205 * Math.sin(t * 23), MOUTH[1] + 268 - 70 * Math.pow(Math.sin(t * 23), 2)]; guy(c, q[0], q[1], { t, beat: (t + 0) / 0.508, out: 1, wag: 1, open: 0.6, lidUp: 1 }); c.restore();
+  // the sign holder photobombs him
+  if (u > 0.45) { const p = ease.back(clamp((u - 0.45) / 0.3)); at(c, 196, 1560 + (1 - p) * 700, 0, 1.25, 1.25, () => mascot(c, 0, 0, t, t / 0.508, { text: "I DON'T\nKNOW HIM", u: 1 }, true)); }
   // phone-camera corners
   c.restore(); c.strokeStyle = 'rgba(255,250,240,.9)'; c.lineWidth = 7; c.lineCap = 'round'; for (const [x, yy, a, b] of [[60, 480, 1, 1], [1020, 480, -1, 1], [60, 1560, 1, -1], [1020, 1560, -1, -1]]) { c.beginPath(); c.moveTo(x + a * 60, yy); c.lineTo(x, yy); c.lineTo(x, yy + b * 60); c.stroke(); }
 }
