@@ -13,6 +13,6 @@
   list(1, [T('cheese', 'mac', [35.5, 'L'], [36, 'L'], [37, 'R'], [37.5, 'R']), [38.5, 'O', 'mash'], T('gravy', 'mash', [39.5, 'R'], [40.5, 'R']), [41.5, 'X', 'greens'], [42.5, 'R', 'chicken'], [44, 'O', 'piece'], [45, 'L', 'fries'], [46.5, 'R', 'chicken'], [47.5, 'L', 'piece'], [49.5, 'X', 'wings'], [51, 'L', 'fries'], [52, 'R', 'biscuit'], T('soda', 'soda', [53.5, 'O'], [54.2, 'O'], [55.1, 'L'], [56.5, 'R'], [57.4, 'O'])]);
   list(2, [[59, 'R', 'fries'], [60, 'L', 'chicken'], [61, 'L', 'fries'], [62, 'R', 'biscuit'], [63, 'L', 'chicken'], [64.5, 'O', 'combo']]);
   const S = { FPS: 60, A0, OUT, B, at, taps, quiet: [sung(65.67), sung(81.47)], gates: [sung(65.62), at(58.2)], selfie: sung(81.53), end: sung(81.53), card: sung(81.53), DURATION: OUT - A0 + 0.3,
-    signs: [[0, 'mapetite.fun', 1], [at(8), 'WHO IS\nTHIS GUY??'], [at(20), 'SOMEBODY\nFEED HIM'], [sung(65.62), 'AND THE\nSIDES?'], [at(41.5) - 0.5, 'NO\nGREENS!'], [at(45), 'WHY IS HE\nSTARING 😭'], [at(53), 'DIET??'], [at(58.2), 'BRO\nCHILL 😭']] };
+    signs: [[0, 'WHO IS\nTHIS GUY??'], [at(10), 'SOMEBODY\nFEED HIM'], [at(22), 'BRO\nCHILL 😭'], [sung(65.62), 'AND THE\nSIDES?'], [at(41.5) - 0.5, 'NO\nGREENS!'], [at(45), 'WHY IS HE\nSTARING 😭'], [at(53), 'DIET??'], [at(58.2), 'mapetite.fun', 1]] };
   if (typeof module !== 'undefined') module.exports = S; else globalThis.S = S;
 })();
