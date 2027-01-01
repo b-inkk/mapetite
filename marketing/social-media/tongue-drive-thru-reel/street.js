@@ -50,7 +50,6 @@ const PLACES = [
   { name: 'THE BLOCK', sky: '#dfe3d4', ground: ['#b9b0a0', '#aea594'], road: '#4b4a4a', line: CITY.cream, props: ['walk1', 'taxi', 'deli', 'hydrant', 'walk2', 'signal'] },
   { name: 'ORDER HERE', sky: '#efe6d2', ground: ['#efe8d8', '#2f2d2c'], road: '#8d3327', line: CITY.yellow, props: ['fryer', 'stack'], tiles: 1 },
   { name: 'DRIVE-THRU', sky: '#eda65a', ground: ['#a99a86', '#9d8e7b'], road: '#454040', line: CITY.yellow, props: ['taxi', 'walk2', 'signal', 'deli', 'bags', 'walk1'] },
-  { name: 'PAY HERE', sky: '#c9d3cf', ground: ['#a8a294', '#9d9789'], road: '#4b4a4a', line: CITY.cream, props: ['hydrant', 'walk1', 'bags', 'walk1'] },
 ];
 function tower(c, x, y, s) { at(c, x, y, 0, s, s, () => { for (const k of [-34, 0, 34]) strip(c, seg([k, 0], [k * 0.8, -60]), '#4d3b30', 7, { sh: 5 }); rr(c, -44, -130, 88, 72, 2, '#8a5a3a', { sh: 6 }); for (const q of [-110, -90, -72]) strip(c, seg([-42, q], [42, q]), 'rgba(30,15,8,.5)', 3, { sh: 0 }); poly(c, [[-54, -128], [54, -128], [0, -172]], '#5d4a3c', { sh: 6 }); }); }
 function makePlaces() {
@@ -77,33 +76,36 @@ function pigeon(c, x, y, s, t, { mouth = 0, look = -1 } = {}) {
     strip(c, new Path2D('M-112-242C-112-312-14-312-10-242'), '#2b2a2a', 10, { sh: 0 }); ell(c, -22, -232, 19, 25, '#2b2a2a', { sh: 4 }); strip(c, curve([-26, -212], [-60, -176], [-116, -182]), '#2b2a2a', 7, { sh: 0 }); poly(c, [[-110, -274], [-98, -316], [-26, -316], [-12, -274]], CITY.red, { sh: 6 }); rr(c, -144, -281, 92, 15, 6, CITY.red, { sh: 5 });
   });
 }
-// The singer: our own invented character. (tx, ty) is the tip of his tongue; food rides on it back into his mouth.
-const MOUTH = [540, 1548];
-function guy(c, tx, ty, { t = 0, beat = 0, out = 1, open = 0.3, chew = 0, shock = 0, food = null, foodK = 1, behind = false } = {}) {
-  const st = Math.floor(t * 12) / 12, nod = Math.abs(Math.sin(beat * Math.PI)) * 9 * (1 - shock), skin = '#8a5636', dark = '#6d4129', lite = '#a56d47';
-  const jaw = chew * 7 * Math.sin(t * 30) + shock * 26, [mx, my0] = MOUTH, my = my0 + nod;
-  c.save(); c.translate(0, nod);
-  // hoodie, hood and chain
-  blob(c, [[40, 2000], [70, 1800], [230, 1704], [400, 1676], [680, 1676], [850, 1704], [1010, 1800], [1040, 2000]], '#2f5d4a', { sh: 8 }); blob(c, [[352, 1716], [400, 1640], [540, 1622], [680, 1640], [728, 1716], [640, 1772], [540, 1786], [440, 1772]], '#24493a', { sh: 7 });
-  blob(c, [[462, 1600], [618, 1600], [634, 1700], [540, 1744], [446, 1700]], dark, { sh: 6 }); for (const k of [-1, 1]) { strip(c, curve([540 + k * 84, 1744], [540 + k * 92, 1820], [540 + k * 84, 1888]), CITY.cream, 9, { sh: 5 }); }
-  const ch = new Path2D('M436 1716C460 1812 620 1812 644 1716'); strip(c, ch, CITY.yellow, 13, { sh: 6 }); c.save(); c.setLineDash([3, 15]); c.strokeStyle = '#a87410'; c.lineWidth = 13; c.stroke(ch); c.restore();
-  // ears, head, beard, fade
+// The singer: our own invented character, shot like a front-camera close-up: heavy lids, one eyebrow up, tongue everywhere.
+// (tx, ty) is the tip of his tongue; food rides on it back into his mouth.
+const MOUTH = [540, 1560], FACE = 1.42;
+function guy(c, tx, ty, { t = 0, beat = 0, out = 1, open = 0.3, chew = 0, food = null, foodK = 1, wag = 0, nope = 0, zoom = 0 } = {}) {
+  const nod = Math.abs(Math.sin(beat * Math.PI)) * 9, skin = '#8a5636', dark = '#6d4129', lite = '#a56d47', hair = '#241a16', jaw = chew * 7 * Math.sin(t * 30) + (out ? 12 : 0), k0 = FACE * (1 + 0.07 * zoom), my = MOUTH[1] + nod;
+  const mw = nope ? 50 : 66 + 14 * out, mh = nope ? 5 : 8 + 44 * Math.max(open * 0.7, out * 0.62);
+  c.save(); c.translate(540, my); c.rotate(0.045 * Math.sin(beat * Math.PI) * (nope ? 0 : 1)); c.scale(k0, k0); c.translate(-540, -1548);
+  blob(c, [[-40, 2000], [20, 1800], [230, 1712], [400, 1680], [680, 1680], [850, 1712], [1060, 1800], [1120, 2000]], '#2f5d4a', { sh: 7 }); blob(c, [[352, 1722], [400, 1646], [540, 1628], [680, 1646], [728, 1722], [640, 1778], [540, 1792], [440, 1778]], '#24493a', { sh: 6 });
+  blob(c, [[462, 1600], [618, 1600], [634, 1706], [540, 1750], [446, 1706]], dark, { sh: 6 }); const ch = new Path2D('M436 1722C460 1812 620 1812 644 1722'); strip(c, ch, CITY.yellow, 13, { sh: 6 });
   for (const k of [-1, 1]) { ell(c, 540 + k * 168, 1466, 27, 42, skin, { sh: 7 }); strip(c, curve([540 + k * 160, 1448], [540 + k * 178, 1462], [540 + k * 164, 1482]), dark, 5, { sh: 0 }); }
-  blob(c, [[376, 1400], [392, 1316], [460, 1282], [540, 1274], [620, 1282], [688, 1316], [704, 1400], [700, 1510], [662, 1606 + jaw], [596, 1656 + jaw], [540, 1668 + jaw], [484, 1656 + jaw], [418, 1606 + jaw], [380, 1510]], skin, { sh: 8 });
-  blob(c, [[378, 1478], [396, 1520], [440, 1540], [474, 1500], [540, 1490], [606, 1500], [640, 1540], [684, 1520], [702, 1478], [698, 1560], [660, 1618 + jaw], [596, 1666 + jaw], [540, 1680 + jaw], [484, 1666 + jaw], [420, 1618 + jaw], [382, 1560]], '#241a16', { sh: 0 });
-  blob(c, [[372, 1420], [374, 1330], [392, 1236], [470, 1204], [540, 1196], [610, 1204], [688, 1236], [706, 1330], [708, 1420], [690, 1400], [676, 1330], [610, 1312], [540, 1308], [470, 1312], [404, 1330], [390, 1400]], '#241a16', { sh: 7 }); dots(c, 26, 21, (a, b) => strip(c, curve([408 + a * 250, 1232 + b * 62], [418 + a * 250, 1222 + b * 62], [428 + a * 250, 1234 + b * 62]), 'rgba(140,110,90,.5)', 4, { sh: 0 }));
-  // eyes follow the tongue
-  const ex = clamp((tx - 540) / 260, -1, 1) * 11, ey = ty < 1400 ? -7 : 3, blink = (st * 0.37 + 0.4) % 1 < 0.05 && !shock ? 0.15 : 1;
-  for (const k of [-1, 1]) { const x = 540 + k * 74; ell(c, x, 1408, 37, (shock ? 36 : 25) * blink, '#fffaf0', { sh: 4 }); if (blink > 0.5) { ell(c, x + ex, 1408 + ey, 15, 16, '#2a1a12', { sh: 0, edge: 0, grain: false }); ell(c, x + ex - 5, 1402 + ey, 5, 5, '#fff', { sh: 0, edge: 0, grain: false }); } if (!shock) strip(c, curve([x - 38, 1398], [x, 1378], [x + 38, 1398]), dark, 9, { sh: 0 }); strip(c, curve([x - 42, 1362 - shock * 26 + (k < 0 ? 4 : -4)], [x, 1340 - shock * 34], [x + 42, 1362 - shock * 26]), '#241a16', 15, { sh: 0 }); }
-  strip(c, curve([508, 1478], [540, 1500], [572, 1478]), dark, 9, { sh: 0 }); strip(c, curve([524, 1410], [516, 1452], [504, 1474]), 'rgba(80,42,24,.45)', 6, { sh: 0 }); ell(c, 540, 1462, 15, 11, lite, { sh: 0, edge: 0 });
-  for (const k of [-1, 1]) ell(c, 540 + k * (112 + chew * 8), 1490, 30 + chew * 14, 23 + chew * 11, `rgba(176,104,68,${0.28 + chew * 0.22})`, { sh: 0, edge: 0, grain: false }), chew > 0.3 && strip(c, curve([540 + k * 148, 1464], [540 + k * 170, 1494], [540 + k * 146, 1522]), dark, 6, { sh: 0 });
-  // mouth
-  const o = Math.max(open, out * 0.72), mw = 64 + 10 * o, mh = 6 + 46 * o + shock * 16; ell(c, mx, my0 + 8 + jaw * 0.5, mw + 13, mh + 13, '#9c5f4c', { sh: 5 }); const hole = toPath(ellPts(mx, my0 + 8 + jaw * 0.5, mw, mh), 3, 1); c.fillStyle = '#3a1213'; c.fill(hole); if (o > 0.15) { c.save(); c.clip(hole); rr(c, mx - 48, my0 - mh - 2, 96, 24, 7, '#fffaf0', { sh: 3 }); c.restore(); }
+  blob(c, [[376, 1400], [392, 1316], [460, 1282], [540, 1274], [620, 1282], [688, 1316], [704, 1400], [702, 1510], [668, 1606 + jaw], [600, 1660 + jaw], [540, 1672 + jaw], [480, 1660 + jaw], [412, 1606 + jaw], [378, 1510]], skin, { sh: 8 });
+  blob(c, [[378, 1478], [394, 1524], [436, 1546], [466, 1506], [540, 1494], [614, 1506], [644, 1546], [686, 1524], [702, 1478], [700, 1560], [664, 1620 + jaw], [600, 1670 + jaw], [540, 1684 + jaw], [480, 1670 + jaw], [416, 1620 + jaw], [380, 1560]], hair, { sh: 0 });
+  blob(c, [[372, 1420], [374, 1330], [392, 1246], [470, 1214], [540, 1206], [610, 1214], [688, 1246], [706, 1330], [708, 1420], [690, 1400], [676, 1330], [610, 1312], [540, 1308], [470, 1312], [404, 1330], [390, 1400]], hair, { sh: 7 }); dots(c, 26, 21, (a, b) => strip(c, curve([408 + a * 250, 1240 + b * 58], [418 + a * 250, 1230 + b * 58], [428 + a * 250, 1242 + b * 58]), 'rgba(140,110,90,.5)', 4, { sh: 0 }));
+  // front-camera shine
+  c.fillStyle = 'rgba(255,226,196,.30)'; for (const [x, y, rx, ry, a] of [[500, 1342, 62, 15, -0.08], [442, 1464, 30, 15, 0.4], [638, 1464, 30, 15, -0.4]]) { c.beginPath(); c.ellipse(x, y, rx, ry, a, 0, 7); c.fill(); }
+  // sleepy, smug eyes that follow the tongue
+  const ex = clamp((tx - 540) / 260, -1, 1) * 11 * (wag ? 0 : 1), lid = nope ? 0.3 : wag ? 0.56 : 0.44 - zoom * 0.1;
+  for (const k of [-1, 1]) { const x = 540 + k * 74, up = k > 0 ? 14 : 0; ell(c, x, 1408, 38, 25, '#fffaf0', { sh: 4 }); ell(c, x + ex, 1410, 16, 17, '#2a1a12', { sh: 0, edge: 0, grain: false }); ell(c, x + ex - 5, 1414, 5, 5, '#fff', { sh: 0, edge: 0, grain: false });
+    c.save(); c.beginPath(); c.ellipse(x, 1408, 40, 27, 0, 0, 7); c.clip(); c.fillStyle = dark; c.fillRect(x - 46, 1376, 92, 8 + 54 * lid); c.restore(); strip(c, curve([x - 38, 1384 + 50 * lid - 2], [x, 1384 + 50 * lid + 7], [x + 38, 1384 + 50 * lid - 2]), INK, 6, { sh: 0 }); 
+    strip(c, curve([x - 42, 1364 - up * (k > 0 ? 0.6 : 1)], [x + k * 6, 1342 - up * 1.5], [x + 42, 1362 - up * 0.6]), hair, 16, { sh: 0 }); }
+  blob(c, [[500, 1478], [512, 1452], [540, 1442], [568, 1452], [580, 1478], [562, 1490], [540, 1486], [518, 1490]], skin, { sh: 0, edge: 0 }); strip(c, curve([500, 1474], [504, 1496], [524, 1488]), dark, 7, { sh: 0 }); strip(c, curve([580, 1474], [576, 1496], [556, 1488]), dark, 7, { sh: 0 }); strip(c, curve([524, 1490], [540, 1498], [556, 1490]), dark, 7, { sh: 0 }); ell(c, 536, 1462, 15, 10, 'rgba(255,226,196,.55)', { sh: 0, edge: 0, grain: false });
+  for (const k of [-1, 1]) { ell(c, 540 + k * (112 + chew * 8), 1492, 30 + chew * 14, 23 + chew * 11, `rgba(176,104,68,${0.28 + chew * 0.22})`, { sh: 0, edge: 0, grain: false }); }
+  ell(c, 540, 1556 + jaw * 0.4, mw + 13, mh + 13, '#9c5f4c', { sh: 5 }); const hole = toPath(ellPts(540, 1556 + jaw * 0.4, mw, mh), 3, 1); c.fillStyle = '#3a1213'; c.fill(hole); if (mh > 16) { c.save(); c.clip(hole); rr(c, 490, 1556 - mh - 4, 100, 24, 7, '#fffaf0', { sh: 3 }); c.restore(); } if (nope) strip(c, seg([492 + 5 * Math.sin(t * 40), 1556], [588 + 5 * Math.sin(t * 40), 1556]), '#4a2318', 9, { sh: 0 });
   c.restore();
-  if (out > 0.02) { // tongue: out of the mouth, then a curve to the food
-    const by = my + mh * 0.55, n = 26, up = ty < by, side = clamp(Math.abs(tx - mx) / 250), cx1 = lerp(mx, mx + (tx - mx) * 0.95, side), cy1 = up ? lerp(lerp(by, ty, 0.5), by - 40, side) : lerp(by, ty, 0.4), L = [], R = [], mid = [], q = (u) => [(1 - u) * (1 - u) * mx + 2 * u * (1 - u) * cx1 + u * u * tx, (1 - u) * (1 - u) * by + 2 * u * (1 - u) * cy1 + u * u * ty];
-    for (let i = 0; i <= n; i++) { const u = i / n, [x, y] = q(u), [x2, y2] = q(Math.min(1, u + 0.01)), [x0, y0] = q(Math.max(0, u - 0.01)), a = Math.atan2(y2 - y0, x2 - x0), w = Math.sqrt(clamp(u / 0.1 + 0.02)) * (u < 0.82 ? lerp(40, 47, u) : 47 * Math.sqrt(Math.max(0, 1 - Math.pow((u - 0.82) / 0.18, 2) * 0.97))); L.push([x + Math.sin(a) * w, y - Math.cos(a) * w]); R.unshift([x - Math.sin(a) * w, y + Math.cos(a) * w]); if (u > 0.08 && u < 0.86) mid.push([x, y]); }
-    piece(c, [...L, ...R], '#e8808a', { sh: 7, amp: 0.8 }); strip(c, seg(...mid), 'rgba(160,50,65,.55)', 6, { sh: 0 }); if (food) { const f = SPR[food], k = foodK; c.drawImage(f, tx - (f.width * k) / 2, ty + 30 - f.height * k, f.width * k, f.height * k); }
-  }
-  if (chew > 0.2) for (let k = 0; k < 6; k++) { const u = (t * 2.4 + k / 6) % 1; c.globalAlpha = (1 - u) * chew; c.fillStyle = ['#e0a04a', '#f2c230', '#8a5636'][k % 3]; c.beginPath(); c.arc(540 + (hash(k, 3) - 0.5) * 200 * (0.4 + u), my + 10 + u * 120, 7, 0, 7); c.fill(); c.globalAlpha = 1; }
+  if (out) { const by = my + mh * 0.45 * k0, draw = (x1, y1, a) => { const n = 26, up = y1 < by, side = clamp(Math.abs(x1 - 540) / 250), cx1 = lerp(540, 540 + (x1 - 540) * 0.95, side), cy1 = up ? lerp(lerp(by, y1, 0.5), by - 40, side) : lerp(by, y1, 0.35), L = [], R = [], mid = [], q = (u) => [(1 - u) * (1 - u) * 540 + 2 * u * (1 - u) * (up ? cx1 : 540) + u * u * x1, (1 - u) * (1 - u) * by + 2 * u * (1 - u) * cy1 + u * u * y1];
+      for (let i = 0; i <= n; i++) { const u = i / n, [x, y] = q(u), [x2, y2] = q(Math.min(1, u + 0.01)), [x0, y0] = q(Math.max(0, u - 0.01)), g = Math.atan2(y2 - y0, x2 - x0), fat = up ? 1 : 1.3, w = fat * Math.sqrt(clamp(u / 0.1 + 0.1)) * (u < 0.8 ? lerp(62, 72, u) : 71 * Math.sqrt(Math.max(0, 1 - Math.pow((u - 0.8) / 0.2, 2) * 0.97))); L.push([x + Math.sin(g) * w, y - Math.cos(g) * w]); R.unshift([x - Math.sin(g) * w, y + Math.cos(g) * w]); if (u > 0.08 && u < 0.84) mid.push([x, y]); }
+      c.globalAlpha = a; piece(c, [...L, ...R], '#e8808a', { sh: a < 1 ? 0 : 8, amp: 0.8 }); if (a === 1) { strip(c, seg(...mid), 'rgba(160,50,65,.55)', 8, { sh: 0 }); strip(c, seg(...mid.slice(6).map(([x, y]) => [x - 30, y - 2])), 'rgba(255,232,232,.65)', 11, { sh: 0 }); } c.globalAlpha = 1; };
+    if (wag) for (const d of [0.05, 0.034, 0.017]) draw(540 + 205 * Math.sin((t - d) * 23), MOUTH[1] + 268 - 70 * Math.pow(Math.sin((t - d) * 23), 2), 0.3);
+    draw(tx, ty, 1);
+    if (wag) for (let k = 0; k < 7; k++) { const u = (t * 2.2 + k / 7) % 1, s = hash(k, 5) > 0.5 ? 1 : -1; c.globalAlpha = 1 - u; c.fillStyle = '#bfe3ee'; c.strokeStyle = INK; c.lineWidth = 3; c.beginPath(); c.arc(540 + s * (130 + u * 230), my + 130 - 150 * u + 260 * u * u + hash(k) * 40, 9, 0, 7); c.fill(); c.stroke(); c.globalAlpha = 1; }
+    if (food) { const f = SPR[food], k = foodK; c.drawImage(f, tx - (f.width * k) / 2, ty + 34 - f.height * k, f.width * k, f.height * k); } }
+  if (chew > 0.2) for (let k = 0; k < 7; k++) { const u = (t * 2.4 + k / 7) % 1; c.globalAlpha = (1 - u) * chew; c.fillStyle = ['#e0a04a', '#f2c230', '#b8661f'][k % 3]; c.beginPath(); c.arc(540 + (hash(k, 3) - 0.5) * 280 * (0.4 + u), my + 20 + u * 140, 9, 0, 7); c.fill(); c.globalAlpha = 1; }
 }

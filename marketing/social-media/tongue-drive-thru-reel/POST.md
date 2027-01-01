@@ -12,7 +12,7 @@ What's your order? 👇
 
 **Pinned comment**
 
-$1,500,349 for fries and chicken. Who's paying? 😭
+How far did you get before your tongue gave up? 😭👅
 
 **Notes**
 
