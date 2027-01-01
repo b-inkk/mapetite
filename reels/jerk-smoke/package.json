@@ -1,0 +1,1 @@
+{ "name": "jerk-smoke-reel", "private": true, "type": "module", "dependencies": { "@fontsource/anton": "^5", "@fontsource/barlow-condensed": "^5", "three": "0.188.0" } }
