@@ -30,7 +30,7 @@ for beat in range(24):
     if q == 2: put(t + .75 * B, drum(150, 66, .25, .04), .36)
     for s, v in ((0, .10), (.5, .16), (.25, .05), (.75, .07)): put(t + s * B, shaker(), v, .35)
     for s, v in ((.5, .20), (.75, .12)) if q % 2 == 0 else ((0, .30), (.5, .14)): put(t + s * B, drum(420, 330, .13, .12), v, -.3)
-# The pin is over India at 0, 4, 8 s and passes Glasgow at frames 50 and 70 of each 120.
+# The pin is over India at 0, 4, 8 s and passes Glasgow at frames 51-52 and 68-69 of each 120.
 phr = [(50, 0), (57, .5), (62, 1), (66, 1.5), (69, 2), (67, 2.5), (66, 3), (62, 3.5)]
 alt = [(50, 0), (57, .5), (62, 1), (69, 1.5), (72, 2), (69, 2.5), (67, 3), (66, 3.5)]
 for c in range(3):
@@ -39,6 +39,6 @@ for c in range(3):
     for n, b in ((62, 4), (69, 5), (66, 6), (62, 7)): put(t0 + b * B, pluck(n, .8), .30, -.15)
     put(t0 + 1.35, reed(50, 1.3), .09); put(t0 + 1.35, reed(57, 1.3), .07)
     for n, s, d in ((69, 1.5, .24), (71, 1.75, .12), (74, 1.875, .36), (71, 2.25, .24), (69, 2.5, .2)): put(t0 + s, reed(n, d), .10, .15)
-    for fr, n in ((50, 86), (70, 90)): put(t0 + fr / 30, bell(n), .20, .1)
+    for fr, n in ((51, 86), (68, 90)): put(t0 + fr / 30, bell(n), .20, .1)
 mix = np.tanh(mix * 1.15); mix *= 10 ** (-3 / 20) / np.abs(mix).max()
 w = wave.open(sys.argv[1], "wb"); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype("<i2").tobytes()); w.close()

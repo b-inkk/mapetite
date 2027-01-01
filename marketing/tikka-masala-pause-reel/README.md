@@ -9,6 +9,6 @@ A 12-second looping vertical video (1080x1920, 30 fps) for Reels, TikTok and Sho
 | `reel.js` | The route, the levels and the drawing. Distances, distance bands and pin colours follow the game's. |
 | `music.py` | The music, synthesised from scratch |
 
-To make another dish: change `HOME`, `STOPS`, `LEVELS`, the title, the winning card and the photo in `reel.js`, then check `out/frames/states.json` still has a few `win` frames.
+To make another dish: change `HOME`, `STOPS`, `LEVELS`, the title, the winning card and the photo in `reel.js`, then check `out/frames/states.json` still has a few `win` frames and eight zones on the target bar.
 
 Photo: "Chicken tikka masala (cropped)" by Michael Hays, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Chicken_tikka_masala_(cropped).jpg

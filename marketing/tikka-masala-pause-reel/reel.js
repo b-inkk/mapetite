@@ -11,7 +11,7 @@
     h3: { name: "MADRAS", say: "Getting warmer.", fill: "#e88a62", edge: "#fff8ea", ink: INK, hot: 2 },
     h4: { name: "VINDALOO", say: "You're sweating now.", fill: "#d24a32", edge: "#fff8ea", ink: "#fff8ea", hot: 3 },
     h5: { name: "PHAAL", say: "So close it burns.", fill: "#a01d14", edge: "#fff8ea", ink: "#fff8ea", hot: 4 },
-    win: { name: "MAPETITE FULFILLED!", fill: "#2f8a3a", edge: "#f3d06a", ink: "#fff8ea", hot: 5 },
+    win: { name: "YOU FOUND IT!", fill: "#2f8a3a", edge: "#f3d06a", ink: "#fff8ea", hot: 5 },
   };
   const rad = (d) => (d * Math.PI) / 180;
   const km = (a, b, c, d) => { const x = Math.sin(rad(c - a) / 2) ** 2 + Math.cos(rad(a)) * Math.cos(rad(c)) * Math.sin(rad(d - b) / 2) ** 2; return 12742 * Math.asin(Math.sqrt(x)); };
@@ -25,7 +25,7 @@
   const unY = (y) => (Math.atan(Math.sinh(rad((Y0 - y) / S))) * 180) / Math.PI, unX = (x) => x / S + LON0;
 
   /* ---------- The pin's route: India to just past Scotland ---------- */
-  const STOPS = [[25, 80], [28.6, 74], [33, 60], [38, 42], [42, 27], [47.5, 16], [51, 6.5], [HOME.lat, HOME.lng], [57.6, -11]];
+  const STOPS = [[25, 80], [28.6, 74], [33, 60], [38, 42], [42, 27], [47.5, 16], [51, 6.5], [HOME.lat, HOME.lng], [57, -8.7]];
   const pts = STOPS.map(([a, b]) => [X(b), Y(a)]);
   const route = [];
   for (let i = 0; i < pts.length - 1; i++) {
@@ -40,8 +40,18 @@
   const along = (u) => { const L = u * len[len.length - 1]; let i = 1; while (i < len.length - 1 && len[i] < L) i++; const t = (L - len[i - 1]) / (len[i] - len[i - 1] || 1); return [0, 1].map((k) => route[i - 1][k] + (route[i][k] - route[i - 1][k]) * t); };
   const uAt = (f) => (1 - Math.cos((Math.PI * f) / PASS)) / 2;
 
+  /* ---------- The target bar ---------- */
+  // One zone per stretch of the route at the same heat. Zone widths are set by eye so green is easy to see.
+  const BAR = { x: 92, y: 544, w: 896, h: 46, zones: [] };
+  for (let i = 0; i <= 4000; i++) {
+    const u = i / 4000, [x, y] = along(u), h = heat(km(unY(y), unX(x), HOME.lat, HOME.lng)), z = BAR.zones[BAR.zones.length - 1];
+    if (!z || z.h !== h) BAR.zones.push({ h, u0: u, u1: u }); else z.u1 = u;
+  }
+  [248, 190, 130, 96, 56, 72, 50, 54].reduce((x, w, i) => { const z = BAR.zones[i]; z.x0 = x; return (z.x1 = x + w); }, BAR.x);
+  const barX = (u) => { const z = BAR.zones.find((q) => u <= q.u1) || BAR.zones[BAR.zones.length - 1]; let t = Math.max(0, Math.min(1, (u - z.u0) / (z.u1 - z.u0))); if (z.h === "win") t = 0.5 + (t - 0.5) * 0.3; return z.x0 + (z.x1 - z.x0) * t; };
+
   /* ---------- Countries ---------- */
-  let feats = [], base, photo, brand;
+  let feats = [], base, photo;
   const inRing = (x, y, r) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) if (r[i][1] > y !== r[j][1] > y && x < ((r[j][0] - r[i][0]) * (y - r[i][1])) / (r[j][1] - r[i][1]) + r[i][0]) c = !c; return c; };
   const polys = (g) => (g.type === "Polygon" ? [g.coordinates] : g.coordinates);
   const exact = (x, y) => feats.find((f) => polys(f.geometry).some((p) => inRing(x, y, p[0]) && !p.slice(1).some((h) => inRing(x, y, h))));
@@ -57,7 +67,7 @@
     f = ((f % FRAMES) + FRAMES) % FRAMES;
     const [x, y] = along(uAt(f)), lng = unX(x), lat = unY(y), k = km(lat, lng, HOME.lat, HOME.lng), h = heat(k);
     const c = countryAt(lng, lat);
-    return { f, x, y, k, h, where: c ? NICE[c] || c : lng > 25 ? "The Black Sea" : lng > -2 ? "The North Sea" : "The Atlantic" };
+    return { f, x, y, k, h, bx: barX(uAt(f)), where: c ? NICE[c] || c : lng > 25 ? "The Black Sea" : lng > -2 ? "The North Sea" : "The Atlantic" };
   }
 
   /* ---------- Drawing ---------- */
@@ -120,24 +130,27 @@
     c.letterSpacing = "0px";
     const v = c.createRadialGradient(W / 2, 960, 500, W / 2, 960, 1150); v.addColorStop(0, "rgba(46,35,28,0)"); v.addColorStop(1, "rgba(46,35,28,.62)"); c.fillStyle = v; c.fillRect(0, 0, W, H);
     // Title sheet, clear of Instagram's own top bar.
-    sheet(c, 50, 206, 980, 392, 11);
-    text(c, "PAUSE", 92, 372, `172px ${FELL}`, TOMATO);
-    text(c, "to drop your pin", 98, 444, `68px ${FELL}`, INK, "left", 560);
-    c.fillStyle = "#dccdb0"; c.fillRect(98, 472, 550, 3);
-    text(c, "Where was chicken tikka", 98, 519, `italic 47px ${FELL}`, INK, "left", 560);
-    text(c, "masala born?", 98, 567, `italic 47px ${FELL}`, INK);
-    c.save(); c.translate(838, 396); c.rotate(0.05); c.shadowColor = "rgba(40,24,12,.4)"; c.shadowBlur = 16; c.shadowOffsetY = 6; c.fillStyle = "#fffdf7"; c.fillRect(-158, -166, 316, 336); c.shadowColor = "transparent";
+    sheet(c, 50, 196, 980, 420, 11);
+    text(c, "PAUSE ON", 92, 298, `112px ${FELL}`, INK, "left", 620);
+    text(c, "GREEN", 88, 418, `146px ${FELL}`, LEVELS.win.fill);
+    text(c, "Where was chicken tikka masala born?", 94, 468, `italic 45px ${FELL}`, INK, "left", 890);
+    // The target bar: the same heat colours as the pin, with one green place to stop.
+    BAR.zones.forEach((z) => { c.fillStyle = LEVELS[z.h].fill; c.fillRect(z.x0, BAR.y, z.x1 - z.x0 + 1, BAR.h); });
+    c.strokeStyle = INK; c.lineWidth = 5; c.strokeRect(BAR.x, BAR.y, BAR.w, BAR.h);
+    const t = BAR.zones.find((z) => z.h === "win"), m = (t.x0 + t.x1) / 2, n = BAR.y + BAR.h / 2;
+    c.lineWidth = 6; c.strokeRect(t.x0, BAR.y - 7, t.x1 - t.x0, BAR.h + 14); c.fillStyle = t && LEVELS.win.fill; c.fillRect(t.x0, BAR.y - 7, t.x1 - t.x0, BAR.h + 14);
+    c.strokeStyle = "#fff8ea"; c.lineWidth = 7; c.lineCap = "round"; c.beginPath(); c.moveTo(m - 13, n + 1); c.lineTo(m - 3, n + 11); c.lineTo(m + 14, n - 11); c.stroke();
+    c.save(); c.translate(872, 316); c.rotate(0.05); c.scale(0.72, 0.72); c.shadowColor = "rgba(40,24,12,.4)"; c.shadowBlur = 16; c.shadowOffsetY = 6; c.fillStyle = "#fffdf7"; c.fillRect(-158, -166, 316, 336); c.shadowColor = "transparent";
     c.drawImage(photo, 0, 60, 960, 900, -144, -152, 288, 280);
-    text(c, "Photo: Michael Hays, CC BY 2.0", 0, 154, `400 15px ${COUR}`, INK2, "center"); c.restore();
-    tape(c, 838, 228, 130, -0.06);
+    c.restore();
+    tape(c, 868, 200, 110, -0.06);
   }
 
-  const rounded = (c, x, y, w, h, r) => { c.beginPath(); c.roundRect(x, y, w, h, r); };
   window.draw = (f) => {
     const s = stateAt(f), l = LEVELS[s.h], win = s.h === "win";
     g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(base, 0, 0);
     if (win) { // rays from the hometown, kept off the title sheet
-      g.save(); g.beginPath(); g.rect(0, 604, W, H); g.clip(); g.translate(s.x, s.y);
+      g.save(); g.beginPath(); g.rect(0, 610, W, H); g.clip(); g.translate(s.x, s.y);
       for (let i = 0; i < 18; i++) { g.rotate(Math.PI / 9); g.beginPath(); g.moveTo(0, 0); g.lineTo(1500, -118); g.lineTo(1500, 118); g.closePath(); g.fillStyle = i % 2 ? "rgba(243,208,106,.62)" : "rgba(207,154,43,.3)"; g.fill(); }
       g.restore();
     }
@@ -147,6 +160,10 @@
     const v = stateAt(f + 1).x - stateAt(f - 1).x;
     pin(g, s.x, s.y, win ? 3.5 : 2.7, l, win ? 0 : Math.max(-0.3, Math.min(0.3, v * 0.006)));
 
+    // Marker on the target bar, always touching the zone it is in.
+    g.fillStyle = INK; if (!win) g.fillRect(s.bx - 4, BAR.y - 8, 8, BAR.h + 16);
+    pin(g, s.bx, BAR.y - (win ? 6 : 2), win ? 1.5 : 1.15, l, 0);
+
     // Result card: left of Instagram's buttons, above its caption.
     const x = 50, y = 1226, w = 880, h = 366, cx = x + w / 2;
     sheet(g, x, y, w, h, 23);
@@ -155,26 +172,23 @@
     if (win) {
       text(g, "Glasgow, Scotland", cx, y + 218, `72px ${FELL}`, INK, "center");
       text(g, "or so the story goes. It's disputed!", cx, y + 266, `italic 36px ${FELL}`, INK2, "center");
-      g.fillStyle = TOMATO; rounded(g, x + 90, y + 287, w - 180, 58, 29); g.fill();
-      text(g, "Today's mystery dish: link in bio", cx, y + 326, `36px ${FELL}`, "#fff8ea", "center");
+      text(g, "Comment 🟢 if you got it", cx, y + 334, `42px ${FELL}`, TOMATO, "center");
     } else {
       for (let i = 0; i < 5; i++) chilli(g, cx - 116 + i * 56, y + 183, 0.9, i < l.hot);
       text(g, `${s.where} · ${aboutKm(s.k)}`, cx, y + 256, `700 39px ${COUR}`, INK, "center", w - 70);
       text(g, l.say, cx, y + 300, `italic 38px ${FELL}`, INK2, "center");
       text(g, "Comment what you got", cx, y + 345, `42px ${FELL}`, TOMATO, "center");
     }
-    // Brand line.
-    g.fillStyle = "#2e231c"; rounded(g, 50, 1604, 376, 62, 31); g.fill();
-    g.drawImage(brand, 64, 1609, 52, 52);
-    text(g, "mapetite.fun", 126, 1647, `40px ${FELL}`, PAPER);
+    // A quiet signature, not a badge.
+    g.globalAlpha = 0.8; text(g, "mapetite.fun", 62, 1634, `italic 32px ${FELL}`, INK); g.globalAlpha = 1;
   };
   window.states = () => Array.from({ length: FRAMES }, (_, i) => stateAt(i));
 
   const img = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
   window.ready = (async () => {
-    const [w, p, b] = await Promise.all([fetch("/public/map/countries-50m.json").then((r) => r.json()), img("assets/tikka-masala.jpg"), img("/public/brand/logo.svg"),
+    const [w, p] = await Promise.all([fetch("/public/map/countries-50m.json").then((r) => r.json()), img("assets/tikka-masala.jpg"),
       ...[`20px ${FELL}`, `italic 20px ${FELL}`, `20px ${SC}`, `20px ${COUR}`, `700 20px ${COUR}`, '700 20px "PT Sans"'].map((q) => document.fonts.load(q, "Aü"))]);
-    photo = p; brand = b;
+    photo = p;
     const o = w.objects.countries;
     feats = topojson.feature(w, o).features.filter((q) => q.geometry);
     const flat = (m) => m.coordinates;

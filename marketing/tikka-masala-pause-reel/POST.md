@@ -2,17 +2,15 @@
 
 **Caption**
 
-Pause to drop your pin 📍 Where was chicken tikka masala born?
+Everyone thinks they know this one. Stop the pin on green 🟢
 
-Comment what you got: plain rice, korma, madras, vindaloo, phaal… or Mapetite fulfilled.
-
-New mystery dish every day. Free, no account. Link in bio.
+What did you get? Plain rice, korma, madras, vindaloo, phaal… or green?
 
 Photo: Michael Hays, CC BY 2.0, via Wikimedia Commons (cropped)
 
 **Pinned comment**
 
-Landed on green? Don't say the city, just comment 🟢. Which dish should we do next?
+Got green? Don't say the city 🤫 just comment 🟢. Which dish should we do next?
 
 **After a day, reply to the pinned comment with the story**
 
@@ -21,5 +19,6 @@ The best-known story says a Glasgow restaurant, the Shish Mahal, improvised the 
 **Notes**
 
 - Cover: the first frame.
+- The photo credit has to stay in the caption: the licence requires it and it is not in the video.
 - Turn the reel's own sound on. The music was made in code for this video, so it needs no licence.
 - It is Dish No. 39 (3 December 2026), so it gives away nothing current.
