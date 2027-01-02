@@ -24,7 +24,9 @@
   "ratelimits": [
     { "name": "WRITE_LIMIT", "namespace_id": "1001", "simple": { "limit": 30, "period": 60 } }
   ],
-  // Nightly at 03:17 UTC: fold rows older than 12 months into per-dish totals and delete them.
+  // Nightly at 03:17 UTC: fold rows older than 12 months into per-dish and per-day totals and
+  // delete them.
+  // Secret STATS_KEY (set in Cloudflare, not here) opens /players, the owner's player counts.
   "triggers": { "crons": ["17 3 * * *"] },
   // Served only at mapetite.fun (set up in the Cloudflare dashboard). Keep the old
   // *.workers.dev addresses off, or every deploy would switch them back on.

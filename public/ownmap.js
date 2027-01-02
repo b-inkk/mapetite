@@ -102,7 +102,7 @@
   });
 
   /* ---------- Place names ---------- */
-  let LABELS = null, CORE = null, loading = null;
+  let LABELS = null, CORE = null, FILL = null, loading = null, fillAsked = false;
   const cells = new Map(); // "x_y" -> array of towns, or true while loading
   const json = (url) => fetch(url).then((r) => r.json());
   function loadNames() {
@@ -112,6 +112,13 @@
       const seen = {};
       for (const p of CORE) p[6] = seen[p[5]] = (seen[p[5]] || 0) + 1;
     }));
+  }
+  // Smaller towns for the empty parts of the map (see tools/build-fill.mjs). Only fetched once the
+  // player zooms in; until it arrives, or if it fails, the map simply shows fewer towns.
+  function loadFill(done) {
+    if (fillAsked) return;
+    fillAsked = true;
+    json("map/places-fill.json").then((f) => { FILL = f.towns; CORE.forEach((p, i) => { p[7] = f.core[i]; }); done(); }).catch(() => { fillAsked = false; });
   }
   // Every name on the map is lettered in the one typeface; countries, regions and water are
   // told apart by capitals, spacing, size and colour rather than by a different font.
@@ -126,6 +133,10 @@
   // Every country also gets its own biggest towns named, however small they are worldwide, so a
   // country isn't just its capital: this many at the zoom where its towns first appear, then more.
   const COUNTRY_TOP = [5, 8, 12];
+  // Where there are few towns, smaller ones are named too, so that a lone name doesn't give the
+  // answer away: any town with fewer than FILL_KEEP bigger towns within FILL_REACH px. Up to zoom 7
+  // that is worked out beforehand by tools/build-fill.mjs (keep its REACH and KEEP the same).
+  const FILL_ZOOM = 4, FILL_REACH = 60, FILL_KEEP = 3, FILL_MINPOP = 200;
   const ROOM = 4; // clear space kept around every town name, so they don't crowd together
   const DISTRICT_ZOOM = 10; // districts of a city are named once you are this far in
   const HALO = "rgba(252,247,236,.9)";
@@ -241,8 +252,13 @@
         if (z < f) continue;
         const own = p[6] <= COUNTRY_TOP[Math.min(z - f, COUNTRY_TOP.length - 1)];
         if (own) top.add(p);
-        if (own || eff(p) >= min) towns.push(p);
+        if (own || eff(p) >= min || (z >= FILL_ZOOM && p[7] <= z)) towns.push(p);
       }
+      if (z >= FILL_ZOOM) {
+        if (!FILL) loadFill(() => this._draw());
+        else if (z < 8) for (const p of FILL) if (p[5] <= z) towns.push(p);
+      }
+      const small = []; // towns under this zoom's size limit
       const districts = [];
       if (z >= 8) {
         const west = ((ox - 40) / world) * 360 - 180, east = ((ox + W + 40) / world) * 360 - 180;
@@ -252,11 +268,29 @@
           else if (got !== true) for (const p of got) {
             if (p[4] === 3) { if (z >= DISTRICT_ZOOM) districts.push(p); }
             else if (p[3] >= min) towns.push(p);
+            else if (p[3] >= FILL_MINPOP) small.push(p);
           }
         }
-        towns.sort((a, b) => eff(b) - eff(a));
+        // Largest first, keep the small towns that stand in an empty part of the map.
+        const R = FILL_REACH, cols = Math.ceil(W / R) + 4, seen = [];
+        const wx = (lng) => { const x = X(lng); return x - Math.floor((x + R) / world) * world; }; // the copy of the world in view
+        const roomy = (x, y) => {
+          if (x < -R || x > W + R || y < -R || y > H + R) return false;
+          const at = (Math.floor(y / R) + 2) * cols + Math.floor(x / R) + 2;
+          let n = 0;
+          for (let row = -cols; row <= cols && n < FILL_KEEP; row += cols) for (let col = -1; col <= 1; col++) {
+            const list = seen[at + row + col];
+            if (list) for (const q of list) if ((q[0] - x) * (q[0] - x) + (q[1] - y) * (q[1] - y) < R * R && ++n >= FILL_KEEP) break;
+          }
+          (seen[at] || (seen[at] = [])).push([x, y]);
+          return n < FILL_KEEP;
+        };
+        for (const p of towns) roomy(wx(p[2]), Y(p[1]));
+        small.sort((a, b) => b[3] - a[3]);
+        for (const p of small) if (roomy(wx(p[2]), Y(p[1]))) towns.push(p);
         districts.sort((a, b) => b[3] - a[3]);
       }
+      towns.sort((a, b) => eff(b) - eff(a));
       // Towns share one lettering, sized by population; capitals also get a ringed dot.
       const placeTown = (p, x, y) => {
         const cap = p[4] === 1, px = townPx(p[3], cap), r = cap ? 3.4 : 2.3;

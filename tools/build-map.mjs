@@ -6,6 +6,7 @@
 //     ne_10m_rivers_lake_centerlines, ne_10m_lakes, ne_10m_populated_places_simple
 //   https://download.geonames.org/export/dump/cities1000.zip (unzipped to cities1000.txt)
 // usage: node build.mjs <download dir> <public/map dir> [data.js to check dish hometowns against]
+// Afterwards run build-fill.mjs, which picks the smaller towns for the empty parts of the map.
 import fs from "fs";
 const [D, OUT] = process.argv.slice(2);
 const readJ = (f) => JSON.parse(fs.readFileSync(`${D}/${f}`, "utf8"));

@@ -10,7 +10,7 @@ Everything that promotes Mapetite: videos, post text and where to post it. Nothi
 | `social-media/cassoulet-reel/` | 59-second animated legend with a twist, for Dish No. 31 (shelved: the twist fell flat) |
 | `social-media/food-history-reels/` | A series of 59-second true stories with shock hooks, built from one shared kit |
 | `social-media/tongue-rhythm-reel/` | 45-second rhythm game played with your tongue, made for reach |
-| `social-media/tongue-drive-thru-reel/` | 60-second city version with a singer who eats his order, cut to a parody song |
+| `social-media/tongue-drive-thru-reel/` | 49-second looping city version with a singer who eats his order, cut to a parody song |
 | `social-media/profiles/` | Profile pictures, banner, highlight covers and bios for Instagram, TikTok and YouTube |
 | `reddit/` | Feedback posts, and which subreddits allow them |
 

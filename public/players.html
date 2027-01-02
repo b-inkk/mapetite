@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Players — Mapetite</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* The owner's page: how many people play. Nothing links here, and the numbers need a key. */
+  .pl-desk.desk { max-width: 980px; padding-left: 20px; padding-right: 20px; }
+  .pl-desk { --new: #b4472f; --back: #1f6ea6; }
+  .masthead a { color: inherit; text-decoration: none; }
+  .masthead a.pl-game { font-size: 15px; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+  .pl { border-radius: 4px; padding: 30px 40px 36px; }
+  .pl h3 { font-size: 24px; margin: 0; }
+  .pl .tiles { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-bottom: 28px; }
+  .pl .tile { padding: 12px 14px; border-top-color: var(--rule); }
+  .pl .tile .v { font-family: var(--body); font-weight: 700; font-size: 36px; }
+  .pl .tile .k { font-size: 14px; letter-spacing: .04em; text-transform: none; }
+  .pl-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-bottom: 14px; }
+  .pl-row .filters { margin: 0 0 0 auto; }
+  .pl-key { display: inline-flex; align-items: center; gap: 7px; font-size: 15px; color: var(--ink-2); }
+  .pl-key i { width: 12px; height: 12px; border-radius: 3px; }
+  .plot { position: relative; margin-left: 34px; }
+  .pl-bars { position: relative; display: flex; height: 220px; border-bottom: 1px solid var(--ink-3); }
+  .grid { position: absolute; left: 0; right: 0; height: 1px; background: var(--rule); }
+  .grid span { position: absolute; right: calc(100% + 8px); top: -.7em; font-size: 14px; color: var(--ink-2); }
+  .day { position: relative; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding: 0 1px; outline: none; }
+  .day:hover, .day:focus-visible { background: rgba(58,44,34,.09); }
+  .day u { display: block; width: 100%; max-width: 24px; }
+  .day u:first-of-type { border-radius: 4px 4px 0 0; }
+  .day u + u { margin-top: 2px; }
+  .day b { font-size: 14px; line-height: 1.3; color: var(--ink); }
+  .axis { position: relative; height: 24px; font-size: 14px; color: var(--ink-2); }
+  .axis span { position: absolute; top: 4px; transform: translateX(-50%); white-space: nowrap; }
+  .tip { position: absolute; z-index: 2; bottom: calc(100% - 70px); pointer-events: none; background: #fffaf0; border: 1px solid var(--rule); border-radius: 4px; box-shadow: 0 6px 16px rgba(46,35,28,.2); padding: 8px 12px; font-size: 15px; white-space: nowrap; }
+  .tip div { display: flex; align-items: center; gap: 8px; }
+  .tip i { width: 12px; height: 3px; }
+  .tip em { color: var(--ink-2); font-style: normal; }
+  .pl table { width: 100%; border-collapse: collapse; font-size: 16px; margin-top: 8px; font-variant-numeric: tabular-nums; }
+  .pl th, .pl td { text-align: right; padding: 5px 8px; border-bottom: 1px solid var(--rule); }
+  .pl th:first-child, .pl td:first-child { text-align: left; padding-left: 0; }
+  .pl th { color: var(--ink-2); font-weight: 400; }
+  .pl details { margin: 24px 0; }
+  .pl summary { cursor: pointer; }
+  .pl p, .pl li { font-size: 16px; }
+  .pl ul { padding-left: 20px; }
+  .pl label.mine { display: flex; gap: 10px; align-items: flex-start; font-size: 16px; }
+  .pl label.mine input { margin: 5px 0 0; width: 17px; height: 17px; accent-color: var(--tomato); flex: none; }
+  .pl label small { display: block; color: var(--ink-2); font-size: 15px; }
+  .pl form { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .pl form input { font: inherit; font-size: 16px; padding: 7px 12px; border: 1.5px solid var(--ink-3); border-radius: 4px; background: #fffaf0; flex: 1 1 220px; min-width: 0; }
+  .pl [hidden] { display: none; }
+  @media (max-width: 900px) {
+    .pl-desk.desk { padding: 10px 8px 28px; }
+    .pl { padding: 20px 16px 24px; }
+    .pl .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .pl .tile:last-child { grid-column: 1 / -1; }
+    .pl .tile .v { font-size: 30px; }
+    .pl-row .filters { margin-left: 0; }
+    .plot { margin-left: 26px; }
+  }
+</style>
+</head>
+<body>
+<div class="desk pl-desk">
+  <header class="masthead">
+    <h1><a href="/"><img class="brandmark" src="brand/logo.svg" alt=""> Mapetite</a></h1>
+    <a class="pl-game" href="/">Open the game</a>
+  </header>
+  <div class="book">
+    <article class="page pl">
+      <header class="pagehead"><h2>Players</h2><p id="when">How many people play each day</p></header>
+
+      <form id="ask" hidden>
+        <label for="key">Key</label>
+        <input id="key" type="password" autocomplete="current-password" required>
+        <button class="btn primary">Show players</button>
+      </form>
+      <p id="msg" role="status" hidden></p>
+
+      <div id="out" hidden>
+        <div class="tiles" id="tiles"></div>
+        <div class="pl-row">
+          <h3>Players per day</h3>
+          <span class="pl-key"><i style="background:var(--new)"></i>New</span>
+          <span class="pl-key"><i style="background:var(--back)"></i>Returning</span>
+          <div class="filters" role="group" aria-label="Days shown">
+            <button class="chip on" data-n="30">30 days</button><button class="chip" data-n="90">90 days</button>
+          </div>
+        </div>
+        <div class="plot"><div class="pl-bars" id="bars"></div><div class="axis" id="axis" aria-hidden="true"></div><div class="tip" id="tip" hidden></div></div>
+        <details><summary>The same numbers as a table</summary>
+          <table><thead><tr><th>Day</th><th>Active</th><th>New</th><th>Returning</th></tr></thead><tbody id="rows"></tbody></table>
+        </details>
+        <label class="mine"><input type="checkbox" id="mine"><span>This browser is mine, don't count it<small>From now on, playing here won't add to these numbers. Days already counted stay.</small></span></label>
+        <details><summary>What counts as a player</summary>
+          <ul>
+            <li>One browser that dropped at least one pin that day. Someone who only looks at the page isn't counted.</li>
+            <li>New means that browser's first day ever. Returning means it has played on an earlier day.</li>
+            <li>The same person on a phone and a laptop counts as two, unless they restore their player id. So does someone who clears their browser data or plays in a private window.</li>
+            <li>Up to 1 January 2027 the numbers come from finished dishes, so anyone who gave up partway is missing. From then on every first pin counts.</li>
+          </ul>
+        </details>
+      </div>
+    </article>
+  </div>
+</div>
+<script>
+(function () {
+  "use strict";
+  const $ = (s) => document.querySelector(s);
+  const KEY = "miseenmap.statskey", MINE = "miseenmap.mine";
+  const store = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) {} } };
+  const pad = (n) => String(n).padStart(2, "0");
+  const keyOf = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const dateOf = (k) => { const [y, m, d] = k.split("-"); return new Date(y, m - 1, d); };
+  const nice = (k, o) => dateOf(k).toLocaleDateString("en-GB", { day: "numeric", month: "short", ...o });
+  const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+  let data = null, shown = 30;
+
+  function say(text) { $("#msg").textContent = text || ""; $("#msg").hidden = !text; }
+  async function load(key) {
+    say("Loading…");
+    let r;
+    try { r = await fetch("/api/players?day=" + keyOf(new Date()), { headers: { authorization: "Bearer " + key } }); }
+    catch (e) { say("Couldn't reach the server. Check your connection and reload."); return; }
+    if (r.status === 401) { store.set(KEY, ""); $("#ask").hidden = false; say("That key didn't work."); return; }
+    if (!r.ok) { say(r.status === 404 ? "No key is set for this page yet." : "The server had a problem. Try again in a minute."); return; }
+    data = await r.json();
+    store.set(KEY, key);
+    $("#ask").hidden = true; $("#out").hidden = false; say("");
+    draw();
+  }
+
+  // Every day of the range, quiet ones included.
+  function series(n) {
+    const by = new Map(data.days.map((d) => [d.day, d])), out = [], end = dateOf(data.day);
+    for (let i = n - 1; i >= 0; i--) {
+      const k = keyOf(new Date(end.getFullYear(), end.getMonth(), end.getDate() - i)), d = by.get(k) || { active: 0, fresh: 0 };
+      out.push({ day: k, active: d.active, fresh: d.fresh, back: d.active - d.fresh });
+    }
+    return out;
+  }
+  function draw() {
+    const days = series(shown), now = series(1)[0], max = Math.max(...days.map((d) => d.active), 1);
+    $("#when").textContent = "Up to " + nice(data.day, { year: "numeric" });
+    $("#tiles").replaceChildren(...[[now.active, "Active today"], [now.fresh, "New today"], [data.week, "Active, last 7 days"], [data.month, "Active, last 30 days"], [data.all, "Players ever"]]
+      .map(([v, k]) => el("div", { className: "tile" }, el("div", { className: "v", textContent: v.toLocaleString("en-US") }), el("div", { className: "k", textContent: k }))));
+
+    const step = [1, 2, 5].flatMap((s) => [0, 1, 2, 3, 4].map((p) => s * 10 ** p)).sort((a, b) => a - b).find((s) => max / s <= 5);
+    const top = Math.max(Math.ceil((max * 1.08) / step) * step, step), peak = days.reduce((a, d, i) => (d.active > days[a].active ? i : a), 0);
+    const bars = $("#bars"); bars.replaceChildren();
+    for (let v = step; v <= top; v += step) { const g = el("div", { className: "grid" }, el("span", { textContent: v.toLocaleString("en-US") })); g.style.bottom = (v / top) * 100 + "%"; bars.append(g); }
+    days.forEach((d, i) => {
+      const c = el("div", { className: "day", tabIndex: 0 });
+      c.setAttribute("role", "img");
+      c.setAttribute("aria-label", `${nice(d.day)}: ${d.active} active, ${d.fresh} new, ${d.back} returning`);
+      if (i === peak && d.active) c.append(el("b", { textContent: d.active }));
+      const both = d.fresh && d.back;
+      for (const [v, col] of [[d.fresh, "--new"], [d.back, "--back"]]) if (v) {
+        const u = el("u"); u.style.height = `calc(${(v / top) * 100}% - ${both && col === "--new" ? 2 : 0}px)`; u.style.background = `var(${col})`; c.append(u);
+      }
+      const show = () => tip(c, d), hide = () => { $("#tip").hidden = true; };
+      c.onpointerenter = c.onfocus = c.onclick = show; c.onpointerleave = c.onblur = hide;
+      bars.append(c);
+    });
+    const marks = innerWidth < 600 ? 3 : 6, every = Math.round(days.length / marks);
+    $("#axis").replaceChildren(...days.map((d, i) => [d, i]).filter(([, i]) => (days.length - 1 - i) % every === 0).map(([d, i]) => {
+      const s = el("span", { textContent: nice(d.day) }); s.style.left = ((i + 0.5) / days.length) * 100 + "%";
+      if (i === days.length - 1) s.style.transform = "translateX(-85%)";
+      return s;
+    }));
+    $("#rows").replaceChildren(...days.slice().reverse().map((d) => el("tr", {}, el("td", { textContent: nice(d.day, { weekday: "short" }) }), ...[d.active, d.fresh, d.back].map((v) => el("td", { textContent: v })))));
+  }
+  function tip(c, d) {
+    const t = $("#tip"), line = (v, k, col) => { const i = el("i"); if (col) i.style.background = `var(${col})`; else i.hidden = true; return el("div", {}, i, el("b", { textContent: v }), el("em", { textContent: k })); };
+    t.replaceChildren(el("em", { textContent: nice(d.day, { weekday: "short" }) }), line(d.active, "active"), line(d.fresh, "new", "--new"), line(d.back, "returning", "--back"));
+    t.hidden = false;
+    const w = t.offsetWidth, W = $(".plot").clientWidth, x = c.offsetLeft + c.offsetWidth / 2;
+    t.style.left = (x + 14 + w > W ? Math.max(0, x - 14 - w) : x + 14) + "px";
+  }
+
+  document.querySelectorAll(".chip").forEach((b) => { b.onclick = () => { shown = +b.dataset.n; document.querySelectorAll(".chip").forEach((x) => x.classList.toggle("on", x === b)); draw(); }; });
+  $("#mine").checked = !!store.get(MINE);
+  $("#mine").onchange = (e) => store.set(MINE, e.target.checked ? "1" : "");
+  $("#ask").onsubmit = (e) => { e.preventDefault(); load($("#key").value.trim()); };
+  // The key can arrive once in the address, after a #, which browsers never send to a server.
+  // It is then kept in this browser and taken out of the address.
+  const given = decodeURIComponent(location.hash.slice(1));
+  if (given) history.replaceState(null, "", location.pathname);
+  const key = given || store.get(KEY);
+  if (key) load(key); else $("#ask").hidden = false;
+})();
+</script>
+</body>
+</html>
