@@ -7,6 +7,7 @@
 | `leiden/` | A starving city drowns its own land to beat an army, 1574 | hutspot |
 | `kungpao/` | A governor beheads the Empress's favorite, 1869 | kung pao chicken |
 | `hanoi/` | A widow keeps her rebel restaurant open | chả cá (Dish No. 76) |
+| `haiti/` | A general loses his horse to a cannon and keeps charging, 1803 | soup joumou |
 
 `kit/` holds the cast sculptor, rigs, scenery, props, camera and sound tools. Each story has `score.js` (the single timeline for picture, captions and sound), `shots.js`, `spots.py` (sound effects), `cover.js` and `POST.md`.
 
@@ -19,7 +20,7 @@ To build a story (`leiden` here; the song is not in the repo):
     STORY=leiden GL=1 node render.mjs video leiden/out/video.mp4
     ffmpeg -i leiden/out/video.mp4 -i leiden/out/mix.wav -c:v libx264 -crf 18 -maxrate 20M -bufsize 40M -pix_fmt yuv420p -af volume=-1.5dB -c:a aac -b:a 320k -movflags +faststart -shortest leiden/out/reel.mp4
 
-Casts for the others: `kungpao sol ding an anp emp exe vil vil2` and `hanoi fre her him reb vn vil2 kid`. The soldier always comes first.
+Casts for the others: `kungpao sol ding an anp emp exe vil vil2` `hanoi fre her him reb vn vil2 kid` and `haiti nap cap capb rebm reb2 mam boy own`. The soldier always comes first.
 
 Violence is carried by timing, light and sound. Nothing graphic is shown.
 
@@ -40,3 +41,9 @@ Violence is carried by timing, light and sound. Nothing graphic is shown.
 - The Doan family opened the restaurant in 1871 to hide a rebel meeting place. After two decades the French arrested Doan Phuc and cut off his head. His wife, Bi Van, kept it running. This comes from the family's own account.
 - How he was executed is not recorded. The guillotine is our staging, based on the 1908 executions.
 - On 27 June 1908 other cooks drugged nearly 200 French troops. None died of it. One cook confessed to a priest, and 13 plotters were guillotined.
+
+**Haiti.** [Battle of Vertières](https://en.wikipedia.org/wiki/Battle_of_Verti%C3%A8res), [Soup joumou](https://en.wikipedia.org/wiki/Soup_joumou), [Smithsonian](https://www.smithsonianmag.com/travel/haitis-beloved-soup-joumou-serves-up-freedom-in-every-bowl-180981378/)
+- The battle was on 18 November 1803. Independence was declared on 1 January 1804.
+- Capois losing his horse, shouting "Forward!" and being saluted by the French is a famous account told in Haitian history. We did not find a first-hand record, so the post text calls it tradition.
+- That enslaved people were kept from eating the soup is the widely told history behind the dish. UNESCO listed it in 2021.
+- The blue and red flag is the one from 1803.

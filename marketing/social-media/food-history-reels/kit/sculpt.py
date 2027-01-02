@@ -105,7 +105,11 @@ def body(kind, C, step=.0082):
         B = C['bot']
         for s in 'LR': c.add(cap(p, J['up' + s], J['lo' + s], .066, .056), T, .02); c.add(cap(p, J['lo' + s], J['ha' + s], .054, .043), T, .02); c.add(cap(p, J['th' + s], J['sh' + s], .086, .066), B, .02); c.add(cap(p, J['sh' + s], J['ft' + s], .064, .05), C['black'], .01); f = J['ft' + s]; c.add(cap(p, f + V(0, -.04, -.035), f + V(0, -.05, .15), .046, .04), C['black'], .012); c.paint((np.linalg.norm(p - J['ha' + s], axis=-1) < .05), C.get('trim', T))
         c.add(ell(p, V(0, 1.27, 0), (.17, .2, .118)), T, .012); skirt(1.04, .74, .152, .19, 6, .005, T); belt(1.01, .162, .012, .022, C['black']); c.add(np.maximum(ell(p, V(0, 1.44, -.005), (.09, .07, .085)), 1.43 - y), C.get('trim', T), .006); fr = (c.best > -.05) & (y > 1.03) & (y < 1.43)
-        c.paint(fr & (np.abs(y - 1.24 + x * 1.1) < .024) & (np.hypot(x, z) > .07), C['black'])
+        c.paint(fr & (np.abs(y - 1.24 + x * 1.1) < .024) & (np.hypot(x, z) > .07), C.get('xb', C['black']))
+        if 'xb' in C: c.paint(fr & (np.abs(y - 1.24 - x * 1.1) < .024) & (np.hypot(x, z) > .07), C['xb'])
+        if 'sash' in C: c.add(np.maximum(np.abs(np.hypot(x / .166, z / .129) - 1) * .12 - .016, np.abs(y - 1.04) - .045), C['sash'], .008)
+        if 'ep' in C:
+            for s in 'LR': c.add(ell(p, J['up' + s] + V(0, .05, 0), (.075, .022, .06)) - .004 * np.sin(np.arctan2(x - J['up' + s][0], z) * 14), C['ep'], .004)
         for k in range(5): c.add(sph(p, V(0, 1.08 + k * .07, .118 - .012 * abs(k - 2)), .0085), C['brass'], .001)
     if kind == 'eng':
         M = C['mail']; W = C['white']; X = C['cross']
@@ -158,6 +162,12 @@ def head(kind, C, step=.0046):
             hair(C['hair'], .05); qh = np.hypot(x, z + .02); c.add(np.maximum(np.abs(y - .395 + qh * .74) - .006, qh - .29) * .8 - .0008 * np.sin(qh * 190), C['hood'], .003); c.add(np.maximum(np.abs(np.hypot(x, z + .01) - .112) - .003, np.maximum(np.abs(y - .07) - .09, -.02 - z)), C['strap'], .001)
         if st == 9: # sun helmet
             hair(C['hair'], .05); S = C['hood']; c.add(np.maximum(ell(p, V(0, .2, -.02), (.135, .155, .155)), .19 - y), S, .004); e2 = np.hypot(x / .17, (z + .03) / .225); c.add(np.maximum(np.abs(y - .195 + .22 * np.clip(e2 - .72, 0, 1)) - .009, (e2 - 1) * .18), S, .008); q3 = np.hypot(x / .138, (z + .02) / .158); c.add(np.maximum(np.abs(q3 - 1) * .14 - .006, np.abs(y - .222) - .014), S * .6, .002); c.add(sph(p, V(0, .357, -.02), .016), S * .7, .003)
+        if st == 11: # bicorne, worn across, with a cockade
+            hair(C['hair'], .05); H = C['hood']; hy = .215 + .175 * np.sqrt(np.clip(1 - (x / .235) ** 2, 0, 1)) * 1.0 - .02 * np.cos(x * 9); w = np.maximum(np.abs(z + .02) - (.15 * np.clip(1 - (y - .2) / .26, .12, 1)), np.maximum(y - hy, .2 - y + .25 * np.abs(x) ** 1.5)); w = np.maximum(w, np.abs(x) - .225); c.add(w * .75, H, .008); c.add(ell(p, V(.0, .32, .085), (.028, .028, .012)), C['cock'], .002); c.add(cap(p, V(0, .34, .06), V(.0, .47, .04), .018, .026) - .004 * np.sin(y * 120), C['plume'], .004)
+        if st == 12: # shako
+            hair(C['hair'], .05); H = C['hood']; rr = np.hypot(x / 1., (z + .02) / 1.1); c.add(np.maximum(rr - (.116 + .06 * (y - .2)), np.maximum(.19 - y, y - .4)) * .9, H, .004); c.add(np.maximum(np.abs(y - .2 + .3 * np.clip(z - .1, 0, .1)) - .008, np.maximum(np.hypot(x / .12, (z - .06) / .135) * .12 - .12, .02 - z)), H * .8, .004); c.add(ell(p, V(0, .29, .125), (.032, .036, .012)), C['brass'], .002); c.add(cap(p, V(0, .4, .09), V(0, .5, .09), .016, .02), C['plume'], .003)
+        if st == 13: # knotted headcloth
+            hair(C['hair'], .05); H = C['hood']; w = np.maximum(ell(p, V(0, .185, -.03), (.123, .135, .14)) - .0035 * np.sin(y * 75 + x * 22), .2 - y + .28 * np.clip(-z, -.1, .2)); c.add(w, H, .004); c.add(sph(p, V(.02, .2, -.175), .026), H, .01); c.add(cap(p, V(.03, .19, -.18), V(.07, .1, -.2), .018, .008), H, .006)
         if C.get('mus'): c.add(ell(q, V(.022, .068, .118), (.026, .0085, .011)) - .0012 * np.sin(x * 240), C['hair'], .002)
         if st in (3, 4): c.add(cap(p, V(0, .2, -.13), V(0, .0, -.165), .024, .02) - .003 * np.sin(y * 150), C['hair'], .012)
         if st == 4: w = np.maximum(ell(p, V(0, .165, -.03), (.117, .13, .135)) + hz, np.maximum(z + .045 - .1 * (y - .2), .03 - y)); c.add(w, C['hair'], .004)
@@ -202,6 +212,15 @@ PEOPLE = {
  'vn': ('town', dict(skin=hexc('d0a078'), lip=hexc('a8685a'), top=hexc('3c4c5c'), bot=hexc('a8a090'), strap=hexc('2e2118'), hood=hexc('2c3844'), hair=hexc('16120f'), brow=hexc('1c1714'), style=5, nose=1., lips=.78)),
  'reb': ('town', dict(skin=hexc('c89268'), lip=hexc('a0604e'), top=hexc('4a3424'), bot=hexc('2a2422'), strap=hexc('2a1c12'), hood=hexc('b89a5c'), hair=hexc('16120f'), brow=hexc('1c1714'), style=8, nose=1.05, lips=.78)),
  'fre': ('uni', dict(skin=hexc('dcae8c'), lip=hexc('b0756a'), top=hexc('b8ab8a'), bot=hexc('b8ab8a'), strap=hexc('2e2118'), black=hexc('241c18'), brass=hexc('c09a44'), trim=hexc('7c2420'), hood=hexc('c8bc9c'), hair=hexc('5a3c22'), brow=hexc('4a3220'), mus=1, style=9, nose=1.1, lips=.7)),
+# the Caribbean, 1791-1804
+ 'cap': ('uni', dict(skin=hexc('7a4a30'), lip=hexc('83493a'), top=hexc('24386c'), bot=hexc('c4bca6'), strap=hexc('2e2118'), black=hexc('1c1816'), brass=hexc('d0a448'), trim=hexc('a0281e'), sash=hexc('a8241c'), ep=hexc('d0a448'), hood=hexc('1a1a22'), cock=hexc('b02a20'), plume=hexc('c0322a'), hair=hexc('16110e'), brow=hexc('1c1310'), style=11, nose=1.12, lips=.86)),
+ 'capb': ('uni', dict(skin=hexc('7a4a30'), lip=hexc('83493a'), top=hexc('24386c'), bot=hexc('c4bca6'), strap=hexc('2e2118'), black=hexc('1c1816'), brass=hexc('d0a448'), trim=hexc('a0281e'), sash=hexc('a8241c'), ep=hexc('d0a448'), hood=hexc('1a1a22'), cock=hexc('b02a20'), plume=hexc('c0322a'), hair=hexc('16110e'), brow=hexc('1c1310'), style=5, nose=1.12, lips=.86)),
+ 'rebm': ('town', dict(skin=hexc('6e4229'), lip=hexc('7a4436'), top=hexc('b0a284'), bot=hexc('5c5344'), strap=hexc('3a2617'), hood=hexc('a8342a'), hair=hexc('16110e'), brow=hexc('1a120e'), beard=1, style=13, bare='L', nose=1.12, lips=.86)),
+ 'reb2': ('uni', dict(skin=hexc('82522f'), lip=hexc('884c3c'), top=hexc('2c4476'), bot=hexc('b8ae96'), strap=hexc('2e2118'), black=hexc('1c1816'), brass=hexc('c09a44'), trim=hexc('a0281e'), hood=hexc('c8b27c'), hair=hexc('16110e'), brow=hexc('1a120e'), style=13, nose=1.08, lips=.84)),
+ 'mam': ('cook', dict(skin=hexc('7c4c30'), lip=hexc('8a4a3c'), top=hexc('c09238'), bot=hexc('8c3a24'), strap=hexc('3a2617'), apron=hexc('d8ceb8'), hood=hexc('b8402c'), hair=hexc('16110e'), brow=hexc('1a120e'), style=10, nose=1.05, lips=.84)),
+ 'boy': ('town', dict(skin=hexc('84543a'), lip=hexc('8e5042'), top=hexc('5c7c5c'), bot=hexc('5c5344'), strap=hexc('3a2617'), hood=hexc('7c9c74'), hair=hexc('16110e'), brow=hexc('1a120e'), style=5, nose=.98, lips=.84)),
+ 'nap': ('uni', dict(skin=hexc('dcae8c'), lip=hexc('b0756a'), top=hexc('2c3a62'), bot=hexc('cfc8b6'), strap=hexc('2e2118'), black=hexc('1c1816'), xb=hexc('ded8c8'), brass=hexc('c8a04a'), trim=hexc('a0281e'), hood=hexc('1c1c22'), plume=hexc('b02a20'), hair=hexc('5a3c22'), brow=hexc('4a3220'), mus=1, style=12, nose=1.08, lips=.7)),
+ 'own': ('uni', dict(skin=hexc('e0b898'), lip=hexc('b87868'), top=hexc('b8a88c'), bot=hexc('d4ccb8'), strap=hexc('2e2118'), black=hexc('4a3424'), brass=hexc('c8a04a'), trim=hexc('e0dac8'), hair=hexc('d8d0c0'), brow=hexc('8c7c68'), style=0, nose=1.1, lips=.7)),
  'an': ('robe', dict(skin=hexc('e0b692'), lip=hexc('b87066'), top=hexc('8a5a18'), bot=hexc('8a5a18'), strap=hexc('1c1a1c'), trim=hexc('d8b45c'), badge=hexc('2c4c6c'), silk=hexc('b02a1c'), hood=hexc('1a1a1e'), hair=hexc('1c1714'), brow=hexc('1c1714'), style=3, nose=.92, lips=.8)),
  'anp': ('robe', dict(skin=hexc('e0b692'), lip=hexc('b87066'), top=hexc('5f7482'), bot=hexc('55656f'), strap=hexc('8c7448'), rope=hexc('b09060'), trim=hexc('3c4a54'), hair=hexc('1c1714'), brow=hexc('1c1714'), style=4, nose=.92, lips=.8)),
  'emp': ('robe', dict(skin=hexc('e4bc9a'), lip=hexc('a83a34'), top=hexc('6c2430'), bot=hexc('6c2430'), strap=hexc('1c1a1c'), trim=hexc('d8b45c'), badge=hexc('24506c'), silk=hexc('c8404c'), hair=hexc('15110f'), brow=hexc('1c1714'), style=7, nose=.85, lips=.78)),
