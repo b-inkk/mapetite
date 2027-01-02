@@ -15,6 +15,6 @@
   // Eyes shut four times. The first three end on a ding that means "open". The last one never does: it runs until the reel starts again.
   const blind = taps.filter((p) => p.blind), darks = blind.map((p, i) => [p.t + 0.04, i === blind.length - 1 ? LOOP : p.end - 0.05]);
   const S = { FPS: 60, A0, B, LOOP, at, taps, darks, gates: [at(31), at(66.6), LOOP], end: LOOP, DURATION: LOOP,
-    signs: [[0, 'WHOSE CAT\nIS THIS??'], [at(7), 'IT\'S RAINING\nWHAT???'], [at(12.5), 'mapetite.fun', 1], [at(18.5), 'CLOSE YOUR\nEYES 🙈'], [at(28), 'SIR THIS IS\nA GARAGE'], [at(31), 'NOT THE\nSTREET 😭'], [at(35), 'NOT THE\nCUCUMBER'], [at(41.5), 'AGAIN?? 🙈'], [at(48), 'HE ATE\nTHE TRUCK'], [at(55), 'EYES.\nCLOSED.'], [at(61), 'WHY HE LICK\nLIKE THAT'], [at(66.6), 'WHERE\nARE WE??'], [at(77), 'mapetite.fun', 1], [at(85.5), "DON'T OPEN\nTHEM 😭"]] };
+    signs: [[0, 'WHOSE CAT\nIS THIS??'], [at(7), 'IT\'S RAINING\nWHAT???'], [at(12.5), 'mapetite.fun', 1], [at(18.5), 'CLOSE YOUR\nEYES 🙈'], [at(28), 'SIR THIS IS\nA GARAGE'], [at(31), 'WELCOME TO\nMEXICO!', 2], [at(37.5), 'TACOS WERE\nBORN HERE', 2], [at(48), 'BIRTHPLACE\nOF THE TACO', 2], [at(55), 'AGAIN?? 🙈'], [at(61), 'VIVA\nTACOS!', 2], [at(66.6), 'WHERE\nARE WE??'], [at(77), 'mapetite.fun', 1], [at(85.5), "DON'T OPEN\nTHEM 😭"]] };
   if (typeof module !== 'undefined') module.exports = S; else globalThis.S = S;
 })();
