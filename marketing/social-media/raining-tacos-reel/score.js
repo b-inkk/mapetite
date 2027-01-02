@@ -15,6 +15,6 @@
   // Eyes shut four times. The first three are safe and end on a ding, which teaches people to open on the ding. After the last one: him.
   const scare = at(94.8), darks = taps.filter((p) => p.blind).map((p) => [p.t + 0.04, p.end === scare ? scare : p.end - 0.05]);
   const S = { FPS: 60, A0, B, LOOP, at, taps, darks, scare, gates: [at(31), at(66.6), LOOP], end: LOOP, DURATION: LOOP,
-    signs: [[0, 'WHOSE CAT\nIS THIS??'], [at(11), 'IT\'S RAINING\nWHAT???'], [at(18.5), 'CLOSE YOUR\nEYES 🙈'], [at(28), 'SIR THIS IS\nA GARAGE'], [at(31), 'NOT THE\nSTREET 😭'], [at(35), 'NOT THE\nCUCUMBER'], [at(41.5), 'AGAIN?? 🙈'], [at(48), 'HE ATE\nTHE TRUCK'], [at(55), 'EYES.\nCLOSED.'], [at(61), 'WHY HE LICK\nLIKE THAT'], [at(66.6), 'WHERE\nARE WE??'], [at(77), 'mapetite.fun', 1], [at(85.5), "DON'T OPEN\nTHEM 😭"]] };
+    signs: [[0, 'WHOSE CAT\nIS THIS??'], [at(7), 'IT\'S RAINING\nWHAT???'], [at(12.5), 'mapetite.fun', 1], [at(18.5), 'CLOSE YOUR\nEYES 🙈'], [at(28), 'SIR THIS IS\nA GARAGE'], [at(31), 'NOT THE\nSTREET 😭'], [at(35), 'NOT THE\nCUCUMBER'], [at(41.5), 'AGAIN?? 🙈'], [at(48), 'HE ATE\nTHE TRUCK'], [at(55), 'EYES.\nCLOSED.'], [at(61), 'WHY HE LICK\nLIKE THAT'], [at(66.6), 'WHERE\nARE WE??'], [at(77), 'mapetite.fun', 1], [at(85.5), "DON'T OPEN\nTHEM 😭"]] };
   if (typeof module !== 'undefined') module.exports = S; else globalThis.S = S;
 })();
