@@ -1,7 +1,7 @@
-// Every time in the reel. n counts beats of the song from 0:02.368 (138 bpm). The reel is a loop of 100 beats: verse and "yum yum" chorus,
-// whose last chord leads back to the first "It's raining tacos".
+// Every time in the reel. n counts beats of the song from 0:02.368 (138 bpm). The reel is a loop of 104 beats: the song's 4-beat opening
+// riff, where he just shows off, then the verse and "yum yum" chorus, whose last chord leads back to the riff.
 (function () {
-  const B = 60 / 138, P0 = 2.368, A0 = P0 - B, LOOP = Math.round(100 * B * 60) / 60;
+  const B = 60 / 138, P0 = 2.368, A0 = P0 - 5 * B, LOOP = Math.round(104 * B * 60) / 60;
   const at = (n) => P0 + n * B - A0;
   // A tap is [n, lane, food]. A trail is { trail, at: [[n, lane], ...], food at its end }: same lane = hold, changing lanes = slide.
   const LANE = { L: -1, O: 0, R: 1 }, taps = [], list = (w, xs) => xs.forEach((q) => {

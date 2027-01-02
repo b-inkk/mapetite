@@ -58,6 +58,8 @@ const tipAt = (x) => [540 + 254 * x, HIT + 20 * Math.abs(x)], TIP = { L: tipAt(-
 const wag = (t) => [540 + 205 * Math.sin(t * WAG), MOUTH[1] + 290 - 70 * Math.pow(Math.sin(t * WAG), 2)];
 function act(t) {
   const T = S.taps; let i = -1; while (i + 1 < T.length && T[i + 1].t <= t) i++; const a = T[i], b = T[i + 1], go = 0.15, back = 0.2, W = wag(t), A = { tip: W, out: 1, wag: 1, chew: 0, open: 0.6, food: null, foodK: 1, nope: 0, zoom: 0 };
+  if (i < 0) { // the opening riff: wag, one enormous lick round his own face, wag
+    const u = t / S.B, m = clamp((u - 1.7) / 2), th = Math.PI / 2 + 2 * Math.PI * ease.io(m); if (m > 0 && m < 1) { A.tip = [540 + 330 * Math.cos(th), 1415 + 400 * Math.sin(th)]; A.wag = 0; } }
   if (a && !a.nope) { const e = a.end + 0.05, from = a.hold ? tipAt(laneAt(a, Math.min(t, a.end))) : TIP[a.lane]; if (t <= e) return { ...A, wag: 0, tip: from, food: a.hold && t < a.end ? null : a.food, foodK: 0.9, zoom: a.hold ? clamp((t - a.t) / 0.3) : 0 };
     const u = clamp((t - e) / back); if (u < 1) { const v = ease.in(u); return { ...A, wag: 0, tip: [lerp(from[0], IN[0], v), lerp(from[1], IN[1], v)], food: a.food, foodK: lerp(0.9, 0.42, v), zoom: a.hold ? 1 - u : 0 }; }
     const q = t - e - back; if (q < 0.17) { A.out = 0; A.wag = 0; A.chew = 1; A.open = 0.06 + 0.12 * Math.abs(Math.sin(t * 15)); A.tip = IN; } else { const v = ease.out(clamp((q - 0.17) / 0.1)); A.wag = v >= 1 ? 1 : 0; A.tip = [lerp(IN[0], W[0], v), lerp(IN[1], W[1], v)]; } }
@@ -83,7 +85,9 @@ function frame(c, t) {
   // "close your eyes": lights out
   const di = S.darks.findIndex(([a, b]) => t >= a && t < b + 0.6), D = S.darks[di] || [1e9, 1e9], last = di === S.darks.length - 1, dark = clamp((t - D[0]) / 0.12) * clamp((D[1] - t) / (last ? 0.001 : 0.12));
   const sg = S.signs.filter((q) => t >= q[0]).at(-1); mascot(c, 158, 946, t * SWAY, beatAt(t), { text: sg[1], ad: sg[2] === 1, plain: true, u: sg[0] ? ease.back(clamp((t - sg[0]) / 0.3)) : 1 }, /(😭|\?)/.test(sg[1]));
-  const a = act(t); cat(c, a.tip[0], a.tip[1], { ...a, t, beat: beatAt(t), shut: dark > 0.5 });
+  const a = act(t); const near = 1 - ease.io(clamp((t - 2.6 * S.B) / (1.9 * S.B))); // he starts far too close to the camera
+  c.save(); c.translate(540, 1500); c.scale(1 + 0.42 * near, 1 + 0.42 * near); c.translate(-540, -1500 - 60 * near); cat(c, a.tip[0], a.tip[1], { ...a, t, beat: beatAt(t), shut: dark > 0.5 }); c.restore();
+  for (const [b, x, y, k] of [[0.15, 250, 760, -0.14], [1, 800, 690, 0.1], [2, 300, 640, -0.08], [3, 760, 760, 0.12]]) { const d = t - b * S.B; if (d > 0 && d < 0.55) { const s = ease.back(clamp(d / 0.14)); c.globalAlpha = clamp((0.55 - d) / 0.15); at(c, x, y - 40 * d, k, s, s, () => shout(c, b === 2 ? 'BLEEEH' : 'MLEM', b === 2 ? 130 : 108, [CITY.yellow, '#ff8a70', '#9cc8e0', CITY.yellow][Math.floor(b)])); c.globalAlpha = 1; } }
   S.taps.forEach((p, i) => { const d = t - p.t; if (d < 0 || d > 2.5) return; const [x] = TIP[p.lane] || TIP.O, y = HIT;
     if (p.nope) { if (d < 0.7) { const k = ease.back(clamp(d / 0.16)); c.globalAlpha = clamp((0.7 - d) / 0.2); at(c, 540, 850 - d * 40, -0.05, k, k, () => shout(c, 'NO CUCUMBERS!', 88, '#f6ecd6')); c.globalAlpha = 1; } return; }
     if (p.hold && t < p.end) { const [hx, hy] = tipAt(laneAt(p, t)); for (let k = 0; k < 8; k++) { const u = (t * 3 + k / 8) % 1, a = k * 0.8 + 3.3; c.globalAlpha = 1 - u; c.fillStyle = GOO[p.trail][k % 2]; c.beginPath(); c.arc(hx + Math.cos(a) * u * 150, hy - 30 - Math.abs(Math.sin(a)) * u * 120, 11, 0, 7); c.fill(); } c.globalAlpha = 1; }

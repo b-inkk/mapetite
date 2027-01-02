@@ -11,7 +11,7 @@ Everything that promotes Mapetite: videos, post text and where to post it. Nothi
 | `social-media/food-history-reels/` | A series of 59-second true stories with shock hooks, built from one shared kit |
 | `social-media/tongue-rhythm-reel/` | 45-second rhythm game played with your tongue, made for reach |
 | `social-media/tongue-drive-thru-reel/` | 49-second looping city version with a singer who eats his order, cut to a parody song |
-| `social-media/raining-tacos-reel/` | 43-second looping tongue game starring a cat, cut to "It's Raining Tacos" |
+| `social-media/raining-tacos-reel/` | 45-second looping tongue game starring a cat, cut to "It's Raining Tacos" |
 | `social-media/profiles/` | Profile pictures, banner, highlight covers and bios for Instagram, TikTok and YouTube |
 | `reddit/` | Feedback posts, and which subreddits allow them |
 
