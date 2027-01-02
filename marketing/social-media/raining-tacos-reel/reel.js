@@ -17,7 +17,7 @@ function road(c, w, t, g) {
 }
 TOWNS[S.gates.length] = TOWNS[0]; // round again
 const NEXT = S.taps.filter((p) => p.t < 4).map((p) => ({ ...p, t: p.t + S.LOOP, end: p.end + S.LOOP }));
-const props = []; { let i = 0; for (let d = 0; d < S.LOOP * V; d += 1.25, i++) { const tm = d / V, side = i % 2 ? 1 : -1; if (d < 0.9 || S.gates.some((g) => Math.abs(g * V - d) < 0.9)) continue; const w = worldAt(tm); props.push({ d, side, w, n: TOWNS[w].props[(i + (side > 0 ? 3 : 0) >> 1) % TOWNS[w].props.length], x: side * (790 + 70 * hash(i, 4)) }); } for (const tm of [23, 36]) props.push({ d: tm * V, side: 1, w: worldAt(tm), n: 'npost', x: 640 }); for (const p of props.filter((q) => q.d < 16)) props.push({ ...p, d: p.d + S.LOOP * V, w: S.gates.length }); props.sort((a, b) => b.d - a.d); }
+const props = []; { let i = 0; for (let d = 0; d < S.LOOP * V; d += 1.25, i++) { const tm = d / V, side = i % 2 ? 1 : -1; if (d < 0.9 || S.gates.some((g) => Math.abs(g * V - d) < 0.9)) continue; const w = worldAt(tm); props.push({ d, side, w, n: TOWNS[w].props[(i + (side > 0 ? 3 : 0) >> 1) % TOWNS[w].props.length], x: side * (790 + 70 * hash(i, 4)) }); } for (const tm of []) props.push({ d: tm * V, side: 1, w: worldAt(tm), n: 'npost', x: 640 }); for (const p of props.filter((q) => q.d < 16)) props.push({ ...p, d: p.d + S.LOOP * V, w: S.gates.length }); props.sort((a, b) => b.d - a.d); }
 function scenery(c, t, pick) { const s = scroll(t); for (const p of props) { const z = 1 + p.d - s; if (z > 12 || z < 0.42 || !pick(p)) continue; c.globalAlpha = clamp((12 - z) / 2); put(c, p.n, px(p.x, z), py(z) + 8, 1.05 / z); } c.globalAlpha = 1; }
 // Worlds change under an overhead road sign on a steel bridge.
 function gatePath(z) { const p = new Path2D(), w = 500 / z, y = py(z); p.rect(540 - w, y - 850 / z, 2 * w, 850 / z); return p; }
@@ -82,7 +82,7 @@ function frame(c, t) {
   bystander(c, t);
   // "close your eyes": lights out
   const di = S.darks.findIndex(([a, b]) => t >= a && t < b + 0.6), D = S.darks[di] || [1e9, 1e9], last = di === S.darks.length - 1, dark = clamp((t - D[0]) / 0.12) * clamp((D[1] - t) / (last ? 0.001 : 0.12));
-  const sg = S.signs.filter((q) => t >= q[0]).at(-1); mascot(c, 158, 946, t * SWAY, beatAt(t), { text: sg[1], ad: sg[2], plain: t < S.gates[0], u: sg[0] ? ease.back(clamp((t - sg[0]) / 0.3)) : 1 }, /(😭|\?)/.test(sg[1]));
+  const sg = S.signs.filter((q) => t >= q[0]).at(-1); mascot(c, 158, 946, t * SWAY, beatAt(t), { text: sg[1], ad: sg[2], plain: true, u: sg[0] ? ease.back(clamp((t - sg[0]) / 0.3)) : 1 }, /(😭|\?)/.test(sg[1]));
   const a = act(t); cat(c, a.tip[0], a.tip[1], { ...a, t, beat: beatAt(t), shut: dark > 0.5 });
   S.taps.forEach((p, i) => { const d = t - p.t; if (d < 0 || d > 2.5) return; const [x] = TIP[p.lane] || TIP.O, y = HIT;
     if (p.nope) { if (d < 0.7) { const k = ease.back(clamp(d / 0.16)); c.globalAlpha = clamp((0.7 - d) / 0.2); at(c, 540, 850 - d * 40, -0.05, k, k, () => shout(c, 'NO CUCUMBERS!', 88, '#f6ecd6')); c.globalAlpha = 1; } return; }
