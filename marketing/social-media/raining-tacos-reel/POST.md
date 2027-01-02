@@ -20,4 +20,6 @@ did you peek?? 😭
 - Made for reach, so the caption doesn't mention the game. mapetite.fun shows on the cardboard sign twice, at about 0:06 and 0:34.
 - The last eyes-closed part runs to the end and the reel starts again, so people with their eyes shut let it play on.
 - The video loops, so keep its own sound and don't trim it.
-- Cover: `cover.png`.
+- Cover: `cover.png`, a taco on his tongue in Mexico.
+- If someone asks where exactly tacos were born: Mexico, but nobody knows the exact town. A popular theory links them to silver miners in the 1700s; others think they are much older.
+- After a day, reply under the pinned comment: "fun fact: he drove through Mexico because that's where tacos were born 🌮🇲🇽"
