@@ -46,7 +46,7 @@ function mouse(c, x, y, s, t, scared) { at(c, x, y, 0.03 * Math.sin(t * 2.4), s,
 // Proportions follow the meme: one thick column of cat with no chin, a flat crown, ears pointing out, eyes tilted up at their outer
 // corners, a big pink nose, a wide lifted smile and a pale tongue with hot pink edges. Same arguments as the singer: (tx, ty) is the
 // tongue's tip, food rides on it.
-function cat(c, tx, ty, { t = 0, beat = 0, out = 1, open = 0.3, chew = 0, food = null, foodK = 1, wag = 0, nope = 0, shut = 0, zoom = 0 } = {}) {
+function cat(c, tx, ty, { t = 0, beat = 0, out = 1, open = 0.3, chew = 0, food = null, foodK = 1, wag = 0, nope = 0, shut = 0, zoom = 0, scare = 0 } = {}) {
   const nod = Math.abs(Math.sin(beat * Math.PI)) * 10, white = '#f8f4ea', cream = '#ecdcc2', peach = '#eac48f', k0 = 1.62 * (1 + 0.04 * zoom), my = MOUTH[1] + nod, up = out && ty < my, jaw = chew * 6 * Math.sin(t * 30), w = Math.sin(beat * Math.PI * 2), X = (k, x) => 540 + k * x;
   c.save(); c.translate(540, my); c.rotate(0.045 * Math.sin(beat * Math.PI) * (nope ? 0 : 1)); c.scale(k0, k0); c.translate(-540, -1552);
   // ears: wide apart, leaning out, blunt tips, pink right through
@@ -59,7 +59,7 @@ function cat(c, tx, ty, { t = 0, beat = 0, out = 1, open = 0.3, chew = 0, food =
     for (const [x, y, r, a] of [[150, 1600, 120, 0.75], [210, 1700, 130, 0.5], [70, 1640, 80, 0.4]]) { const gr = c.createRadialGradient(X(k, x), y, 4, X(k, x), y, r); gr.addColorStop(0, `rgba(214,176,140,${a})`); gr.addColorStop(1, 'rgba(214,176,140,0)'); c.fillStyle = gr; c.fillRect(X(k, x) - r, y - r, 2 * r, 2 * r); } }
   for (const [x, y, s] of [[470, 1742, 1], [548, 1770, 1.1], [612, 1736, 1], [506, 1806, 1], [586, 1816, 1]]) strip(c, curve([x - 22 * s, y], [x, y + 24 * s], [x + 22 * s, y]), cream, 7, { sh: 0 }); c.restore();
   // eyes
-  for (const k of [-1, 1]) { const ex = X(k, 100), ey = 1421; if (nope) { ell(c, ex, ey - 4, 41, 44, '#c9cf9a', { sh: 6 }); ell(c, ex + 4 * Math.sin(t * 40), ey - 4, 30, 34, INK, { sh: 0, edge: 0, grain: false }); ell(c, ex - 10, ey - 18, 9, 10, '#fff', { sh: 0, edge: 0, grain: false }); } else if (chew > 0.3 || shut) strip(c, curve([ex - k * 42, ey + 16], [ex + k * 4, ey - 24], [ex + k * 46, ey - 2]), INK, 10, { sh: 0 });
+  for (const k of [-1, 1]) { const ex = X(k, 100), ey = 1421; if (scare) { ell(c, ex, ey - 4, 47, 50, '#d9dca4', { sh: 7 }); ell(c, ex, ey - 2, 37, 41, INK, { sh: 0, edge: 0, grain: false }); ell(c, ex - 12, ey - 20, 10, 11, '#fff', { sh: 0, edge: 0, grain: false }); ell(c, ex + 13, ey + 12, 5, 5, '#fff', { sh: 0, edge: 0, grain: false }); } else if (nope) { ell(c, ex, ey - 4, 41, 44, '#c9cf9a', { sh: 6 }); ell(c, ex + 4 * Math.sin(t * 40), ey - 4, 30, 34, INK, { sh: 0, edge: 0, grain: false }); ell(c, ex - 10, ey - 18, 9, 10, '#fff', { sh: 0, edge: 0, grain: false }); } else if (chew > 0.3 || shut) strip(c, curve([ex - k * 42, ey + 16], [ex + k * 4, ey - 24], [ex + k * 46, ey - 2]), INK, 10, { sh: 0 });
     else { // inner corner low, outer corner high
       const I = [ex - k * 43, ey + 13], O = [ex + k * 46, ey - 11], p = new Path2D(`M${I}Q${ex - k * 14} ${ey - 21} ${O}Q${ex + k * 12} ${ey + 23} ${I}Z`), lk = clamp((tx - 540) / 260, -1, 1) * 15 * (wag ? 0 : 1); c.fillStyle = '#9da287'; c.fill(p); c.save(); c.clip(p); c.fillStyle = '#7d836b'; c.fillRect(ex - 60, ey - 30, 120, 22); ell(c, ex + lk, ey, 15, 21, '#23211d', { sh: 0, edge: 0, grain: false }); ell(c, ex + lk - 6, ey - 4, 4.5, 4.5, '#fff', { sh: 0, edge: 0, grain: false }); c.restore(); c.strokeStyle = INK; c.lineWidth = 5; c.lineJoin = 'round'; c.stroke(p); strip(c, new Path2D(`M${I}Q${ex - k * 14} ${ey - 21} ${O}L${O[0] + k * 13} ${O[1] - 6}`), INK, 9, { sh: 0 }); strip(c, seg(I, [I[0] - k * 7, I[1] + 8]), INK, 6, { sh: 0 }); strip(c, curve([ex - k * 26, ey + 32], [ex + k * 12, ey + 34], [ex + k * 46, ey + 12]), cream, 6, { sh: 0 }); } }
   // mouth, then the smiling muzzle over it
@@ -77,4 +77,10 @@ function cat(c, tx, ty, { t = 0, beat = 0, out = 1, open = 0.3, chew = 0, food =
     if (wag) for (const d of [0.05, 0.034, 0.017]) draw(540 + 205 * Math.sin((t - d) * WAG), MOUTH[1] + 290 - 70 * Math.pow(Math.sin((t - d) * WAG), 2), 0.3); draw(tx, ty, 1);
     if (food) { const f = SPR[food], k = foodK; c.drawImage(f, tx - (f.width * k) / 2, ty + 34 - f.height * k, f.width * k, f.height * k); } }
   if (chew > 0.2) for (let k = 0; k < 8; k++) { const u = (t * 2.4 + k / 8) % 1; c.globalAlpha = (1 - u) * chew; c.fillStyle = ['#f0b646', '#7fbf4d', CITY.red, '#8a4a28'][k % 4]; c.beginPath(); c.arc(540 + (hash(k, 3) - 0.5) * 300 * (0.4 + u), my + 40 + u * 140, 10, 0, 7); c.fill(); c.globalAlpha = 1; }
+}
+
+// The jump scare: nothing but his face, far too close, on plain white. He stares. Then, slowly, blep.
+function hello(c, t, u) {
+  c.fillStyle = '#f4f2ee'; c.fillRect(0, 0, W, H); const k = 1.72 + 0.16 * u + 0.5 * Math.exp(-u * 16), sh = 26 * Math.exp(-u * 9), x = sh * Math.sin(t * 90), y = sh * Math.cos(t * 77), b = ease.back(clamp((u - 1.05) / 0.3));
+  c.save(); c.translate(540 + x, 1215 + y); c.scale(k, k); c.translate(-540, -1500); cat(c, 540, MOUTH[1] + 20 + 150 * b, { t, beat: 0, out: b > 0.02 ? 1 : 0, open: 0, scare: 1 }); c.restore();
 }
