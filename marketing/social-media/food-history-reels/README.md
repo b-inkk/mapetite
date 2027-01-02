@@ -1,0 +1,42 @@
+# Food history reels
+
+59-second animated stories (1080x1920, 30 fps) about real events behind a dish. One shared kit, one folder per story.
+
+| Folder | Story | Dish |
+| --- | --- | --- |
+| `leiden/` | A starving city drowns its own land to beat an army, 1574 | hutspot |
+| `kungpao/` | A governor beheads the Empress's favorite, 1869 | kung pao chicken |
+| `hanoi/` | A widow keeps her rebel restaurant open | chả cá (Dish No. 76) |
+
+`kit/` holds the cast sculptor, rigs, scenery, props, camera and sound tools. Each story has `score.js` (the single timeline for picture, captions and sound), `shots.js`, `spots.py` (sound effects), `cover.js` and `POST.md`.
+
+To build a story (`leiden` here; the song is not in the repo):
+
+    npm install && pip install numpy scipy scikit-image soundfile
+    python3 kit/sculpt.py leiden spa mayor cook man1 man2 kid sea
+    mkdir -p leiden/out && node -e "import('./leiden/score.js').then(s=>require('fs').writeFileSync('leiden/out/score.json',JSON.stringify(s)))"
+    python3 kit/audio.py SONG.mp3 leiden/out/score.json leiden/out/mix.wav leiden/spots.py
+    STORY=leiden GL=1 node render.mjs video leiden/out/video.mp4
+    ffmpeg -i leiden/out/video.mp4 -i leiden/out/mix.wav -c:v libx264 -crf 18 -maxrate 20M -bufsize 40M -pix_fmt yuv420p -af volume=-1.5dB -c:a aac -b:a 320k -movflags +faststart -shortest leiden/out/reel.mp4
+
+Casts for the others: `kungpao sol ding an anp emp exe vil vil2` and `hanoi fre her him reb vn vil2 kid`. The soldier always comes first.
+
+Violence is carried by timing, light and sound. Nothing graphic is shown.
+
+## Facts
+
+**Leiden.** [Siege of Leiden](https://en.wikipedia.org/wiki/Siege_of_Leiden), [Earth Magazine](https://www.earthmagazine.org/article/benchmarks-october-2-1574-dutch-unleash-ocean-weapon-war/), [Hutspot](https://en.wikipedia.org/wiki/Hutspot)
+- The mayor telling people they could eat his arm is a famous account, not a transcript. The caption is a paraphrase.
+- The dikes were broken on 3 August 1574. More than 200 flat-bottomed boats sailed over the land and ran aground when the wind turned. Wind and rain around 1 October raised the water, and the army left on the night of 2 October.
+- The second siege ran from 26 May to 3 October, a little over four months. Thousands died of hunger and plague.
+- The boy and the pot are a legend, and the reel says so.
+
+**Kung pao.** [An Dehai](https://en.wikipedia.org/wiki/An_Dehai), [China Daily](https://www.chinadaily.com.cn/cndy/2016-06/18/content_25753886.htm), [Kung Pao chicken](https://en.wikipedia.org/wiki/Kung_Pao_chicken)
+- Palace eunuchs could not leave the capital without permission, on pain of death. Governor Ding Baozhen reported An Dehai, and the Grand Council ordered the execution (12 September 1869).
+- The Empress Dowager's envoy arriving too late is told by China Daily. Wikipedia says she did not step in.
+- The dish is believed to be named after Ding's title, Gongbao ("Palace Guardian"). Its birthplace is disputed between Sichuan, Guizhou and Shandong.
+
+**Hanoi.** [VnExpress](https://e.vnexpress.net/interactive/2016/hanoi-bang-bang/part5.html), [Hanoi Poison Plot](https://en.wikipedia.org/wiki/Hanoi_Poison_Plot)
+- The Doan family opened the restaurant in 1871 to hide a rebel meeting place. After two decades the French arrested Doan Phuc and cut off his head. His wife, Bi Van, kept it running. This comes from the family's own account.
+- How he was executed is not recorded. The guillotine is our staging, based on the 1908 executions.
+- On 27 June 1908 other cooks drugged nearly 200 French troops. None died of it. One cook confessed to a priest, and 13 plotters were guillotined.
