@@ -75,6 +75,7 @@ def gong(t, g=.5, d=4.): metal(t, (98, 147.3, 211, 286, 373, 505, 689, 941), d, 
 def hoof(t, g=.5): 
     for k, d in enumerate((0, .07, .15)): x = tt(.12); put(boom(150, 62, .16, 20, .2) * .9, t + d, g * (.7 + .2 * k), 'foley', rs.uniform(-.3, .3), .1); put(filt(nz(.12), 200, 2200) * np.exp(-x * 42), t + d, g * .7, 'foley', rs.uniform(-.3, .3), .1)
 def neigh(t, g=.4): d = 1.0; x = tt(d); fr = 900 * np.exp(-x * .8) * (1 + .13 * np.sin(2 * np.pi * 11 * x)); ph = 2 * np.pi * np.cumsum(fr) / SR; put((np.tanh(1.6 * np.sin(ph)) + .5 * np.sin(2 * ph) + .3 * np.sin(3.02 * ph)) * np.clip(x / .05, 0, 1) * np.clip((d - x) / .5, 0, 1) * (.8 + .2 * rs.rand(len(x))), t, g * .4, 'foley', .1, .4)
+def chains(t, n=9, g=.4, d=.4): [metal(t + rs.rand() * d, (rs.uniform(900, 1700), rs.uniform(2100, 3600)), .12, g * rs.uniform(.4, 1), 28) for _ in range(n)]
 def steam_ending(): # air rising, through the cloud, out over the town
     whoosh(T(20), .6, .35, (200, 2600)); bed(T(20), T(20, 2), siz(2 * BT), .25, .05, .8); bed(T(20), T(20, 2), crackle(2 * BT, 18), .5, .02, .6); L = T(21, 2) - T(20, 1); u = np.linspace(0, 1, int(L * SR)); bed(T(20, 1), T(21, 2), sweep(nz(L), 260, 1900, .7) * np.sin(np.pi * u ** 1.5) ** 2, .75, .2, .4); put(boom(60, 40, 2.4, 4, 0), T(21), .42, 'tone', rv=.5)
     w = tt(3 * BAR); bed(T(21), T(24), np.stack([filt(nz(3 * BAR), 180, 1100), filt(nz(3 * BAR), 180, 1100)], 1) * (.45 + .55 * np.sin(w * 1.25) ** 2)[:, None], .17, .8, 1.6)

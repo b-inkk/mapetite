@@ -83,6 +83,9 @@ def body(kind, C, step=.0082):
         for s in 'LR': c.add(cap(p, J['th' + s], J['sh' + s], .084, .064), B, .03); c.add(cap(p, J['sh' + s], J['ft' + s] + V(0, .05, 0), .064, .044), B, .02); f = J['ft' + s]; c.add(cap(p, f + V(0, -.04, -.035), f + V(0, -.05, .15), .045, .038), C['strap'], .012); c.add(cap(p, f + V(0, .08, 0), f, .05, .05), C['strap'], .012)
         skirt(1.03, .62, .15, .215, 8, .01, T); belt(1.0); c.add(ell(p, V(.15, .93, .06), (.046, .058, .032)), C['strap'] * 1.6, .006)
         q = np.hypot(x, z * 1.16); c.paint((q > .15) & (np.abs(y - .655) < .009), dark)
+        if C.get('apr'): # shirt, braces and a long apron
+            c.paint((z > .02) & (np.abs(x) < .1) & (y > .6) & (y < 1.3) & (c.best > -.05), C['apr'])
+        if C.get('brace'): c.paint((np.abs(np.abs(x) - .075) < .013) & (y > 1.02) & (y < 1.47) & (c.best > -.04), C['brace_c'])
         if 'ruff' in C: an2 = np.arctan2(x, z); c.add(np.maximum(np.abs(y - 1.475 - .016 * np.sin(an2 * 22)) - .015, np.hypot(x, z * 1.08) - .142) * .8, C['ruff'], .003); c.paint((np.abs(x) < .008) & (z > .05) & (y > 1.05) & (y < 1.42), C['strap'] * 2)
         else: c.add(np.maximum(ell(p, V(0, 1.41, -.005), (.205, .1, .135)), 1.375 - y + .1 * np.abs(x)), C['hood'], .012); c.paint((np.abs(y - 1.39 - .1 * np.abs(x)) < .008) & (c.best > -.03), C['hood'] * .5)
     if kind == 'robe': # long gown, side-fastened, black boots
@@ -168,6 +171,10 @@ def head(kind, C, step=.0046):
             hair(C['hair'], .05); H = C['hood']; rr = np.hypot(x / 1., (z + .02) / 1.1); c.add(np.maximum(rr - (.116 + .06 * (y - .2)), np.maximum(.19 - y, y - .4)) * .9, H, .004); c.add(np.maximum(np.abs(y - .2 + .3 * np.clip(z - .1, 0, .1)) - .008, np.maximum(np.hypot(x / .12, (z - .06) / .135) * .12 - .12, .02 - z)), H * .8, .004); c.add(ell(p, V(0, .29, .125), (.032, .036, .012)), C['brass'], .002); c.add(cap(p, V(0, .4, .09), V(0, .5, .09), .016, .02), C['plume'], .003)
         if st == 13: # knotted headcloth
             hair(C['hair'], .05); H = C['hood']; w = np.maximum(ell(p, V(0, .185, -.03), (.123, .135, .14)) - .0035 * np.sin(y * 75 + x * 22), .2 - y + .28 * np.clip(-z, -.1, .2)); c.add(w, H, .004); c.add(sph(p, V(.02, .2, -.175), .026), H, .01); c.add(cap(p, V(.03, .19, -.18), V(.07, .1, -.2), .018, .008), H, .006)
+        if st == 15: # peaked uniform cap with a badge
+            hair(C['hair'], .05); H = C['hood']; c.add(np.maximum(ell(p, V(0, .255, -.02), (.155, .05, .165)), .235 - y), H, .004); qq = np.hypot(x / .122, (z + .02) / .138); c.add(np.maximum((qq - 1) * .12, np.maximum(.2 - y, y - .25)), H * .8, .006); c.add(np.maximum(np.abs(y - .2 + .55 * np.clip(z - .09, 0, .1)) - .006, np.maximum(np.hypot(x / .1, (z - .075) / .1) * .1 - .1, .07 - z)), C['black'], .003); c.add(ell(p, V(0, .232, .12), (.022, .022, .01)), C['brass'], .002)
+        if st == 16: # flat cap
+            hair(C['hair'], .05); H = C['hood']; c.add(np.maximum(ell(p, V(0, .215, -.005), (.15, .062, .168)), .19 - y + .12 * np.clip(-z, 0, .2)), H, .004); c.add(ell(p, V(0, .2, .125), (.085, .012, .05)), H * .85, .01)
         if C.get('mus'): c.add(ell(q, V(.022, .068, .118), (.026, .0085, .011)) - .0012 * np.sin(x * 240), C['hair'], .002)
         if st in (3, 4): c.add(cap(p, V(0, .2, -.13), V(0, .0, -.165), .024, .02) - .003 * np.sin(y * 150), C['hair'], .012)
         if st == 4: w = np.maximum(ell(p, V(0, .165, -.03), (.117, .13, .135)) + hz, np.maximum(z + .045 - .1 * (y - .2), .03 - y)); c.add(w, C['hair'], .004)
@@ -221,6 +228,22 @@ PEOPLE = {
  'boy': ('town', dict(skin=hexc('84543a'), lip=hexc('8e5042'), top=hexc('5c7c5c'), bot=hexc('5c5344'), strap=hexc('3a2617'), hood=hexc('7c9c74'), hair=hexc('16110e'), brow=hexc('1a120e'), style=5, nose=.98, lips=.84)),
  'nap': ('uni', dict(skin=hexc('dcae8c'), lip=hexc('b0756a'), top=hexc('2c3a62'), bot=hexc('cfc8b6'), strap=hexc('2e2118'), black=hexc('1c1816'), xb=hexc('ded8c8'), brass=hexc('c8a04a'), trim=hexc('a0281e'), hood=hexc('1c1c22'), plume=hexc('b02a20'), hair=hexc('5a3c22'), brow=hexc('4a3220'), mus=1, style=12, nose=1.08, lips=.7)),
  'own': ('uni', dict(skin=hexc('e0b898'), lip=hexc('b87868'), top=hexc('b8a88c'), bot=hexc('d4ccb8'), strap=hexc('2e2118'), black=hexc('4a3424'), brass=hexc('c8a04a'), trim=hexc('e0dac8'), hair=hexc('d8d0c0'), brow=hexc('8c7c68'), style=0, nose=1.1, lips=.7)),
+# the Banda Islands, 1616-1667
+ 'voc': ('spa', dict(skin=hexc('d8ac8a'), lip=hexc('b0756a'), top=hexc('b0661c'), bot=hexc('2c3a4c'), hose=hexc('8c8470'), sash=hexc('c8701c'), white=hexc('c9c2b0'), strap=hexc('2e2118'), steel=hexc('6c7478'), hair=hexc('8a6434'), brow=hexc('6a4c28'), beard=1, style=6, nose=1.1, lips=.72)),
+ 'cour': ('town', dict(skin=hexc('d2a07e'), lip=hexc('ad6a5c'), top=hexc('5c3024'), bot=hexc('3c3830'), strap=hexc('2e2118'), ruff=hexc('d9d2c0'), hair=hexc('5a3a1e'), brow=hexc('4a3018'), beard=1, style=5, nose=1.05, lips=.72)),
+ 'ban': ('town', dict(skin=hexc('95623f'), lip=hexc('935547'), top=hexc('b89a5c'), bot=hexc('6c2c24'), strap=hexc('3a2617'), hood=hexc('8c2c24'), hair=hexc('16110e'), brow=hexc('1a120e'), style=13, bare='L', nose=1.06, lips=.84)),
+ 'elder': ('robe', dict(skin=hexc('8f5c3c'), lip=hexc('8a5042'), top=hexc('34506c'), bot=hexc('7c2c28'), strap=hexc('3a2617'), trim=hexc('b08a3c'), hood=hexc('d8ccb0'), hair=hexc('a8a098'), brow=hexc('8c847c'), beard=1, style=13, nose=1.08, lips=.8)),
+ 'banw': ('cook', dict(skin=hexc('9a6644'), lip=hexc('96584a'), top=hexc('2c6c68'), bot=hexc('8c3a28'), strap=hexc('b08a3c'), apron=hexc('2c6c68'), hood=hexc('1a1412'), hair=hexc('16110e'), brow=hexc('1a120e'), style=10, nose=1., lips=.84)),
+ 'bboy': ('town', dict(skin=hexc('9c6846'), lip=hexc('985c4c'), top=hexc('3c6c5c'), bot=hexc('6c2c24'), strap=hexc('3a2617'), hood=hexc('c0a468'), hair=hexc('16110e'), brow=hexc('1a120e'), style=5, nose=.96, lips=.84)),
+# New Orleans, 1929
+ 'con': ('uni', dict(skin=hexc('d8a888'), lip=hexc('b0756a'), top=hexc('2c3448'), bot=hexc('2c3448'), strap=hexc('2e2118'), black=hexc('1c1816'), xb=hexc('2c3448'), brass=hexc('c8a04a'), trim=hexc('3c465c'), hood=hexc('2c3448'), hair=hexc('4a3018'), brow=hexc('3c2614'), mus=1, style=15, nose=1.1, lips=.72)),
+ 'gua': ('uni', dict(skin=hexc('dcae8c'), lip=hexc('b0756a'), top=hexc('5c5a44'), bot=hexc('5c5a44'), strap=hexc('2e2118'), black=hexc('1c1816'), brass=hexc('d8b048'), trim=hexc('4a4838'), hood=hexc('4c4a38'), hair=hexc('3a2818'), brow=hexc('2e2014'), style=15, nose=1.12, lips=.7)),
+ 'wrk': ('town', dict(skin=hexc('cf9c7a'), lip=hexc('a86a5c'), top=hexc('8c8878'), bot=hexc('4a4038'), strap=hexc('2e2118'), hood=hexc('6a5440'), hair=hexc('3a2818'), brow=hexc('2e2014'), style=16, bare='L', nose=1.08, lips=.74)),
+ 'mart': ('town', dict(skin=hexc('d8a684'), lip=hexc('b0756a'), top=hexc('a8b4bc'), bot=hexc('3c4048'), strap=hexc('2e2118'), ruff0=hexc('d8d2c4'), hood=hexc('a8b4bc'), hair=hexc('2e1e12'), brow=hexc('2a1c10'), mus=1, style=5, bare='L', nose=1.12, lips=.74)),
+ 'lady': ('cook', dict(skin=hexc('dcae8c'), lip=hexc('b8584c'), top=hexc('4c6c78'), bot=hexc('4c6c78'), strap=hexc('8c3a2c'), apron=hexc('c8c0ac'), hood=hexc('7c3a30'), hair=hexc('4a2c18'), brow=hexc('3a2414'), style=10, nose=.95, lips=.78)),
+ 'lady2': ('cook', dict(skin=hexc('7c4c32'), lip=hexc('8e4c40'), top=hexc('a8823c'), bot=hexc('6c4a2c'), strap=hexc('3a2617'), apron=hexc('d0c8b4'), hood=hexc('5c3c6c'), hair=hexc('16110e'), brow=hexc('1a120e'), style=10, nose=1.04, lips=.84)),
+ 'wrk2': ('town', dict(skin=hexc('74462c'), lip=hexc('80493a'), top=hexc('5c7484'), bot=hexc('3c3830'), strap=hexc('2e2118'), hood=hexc('4a4038'), hair=hexc('16110e'), brow=hexc('1a120e'), style=16, nose=1.1, lips=.84)),
+ 'nkid': ('town', dict(skin=hexc('dfb090'), lip=hexc('b87066'), top=hexc('7c5c44'), bot=hexc('53483a'), strap=hexc('3a2617'), hood=hexc('5c4434'), hair=hexc('6a4523'), brow=hexc('5a3a1e'), style=16, nose=.92, lips=.76)),
  'an': ('robe', dict(skin=hexc('e0b692'), lip=hexc('b87066'), top=hexc('8a5a18'), bot=hexc('8a5a18'), strap=hexc('1c1a1c'), trim=hexc('d8b45c'), badge=hexc('2c4c6c'), silk=hexc('b02a1c'), hood=hexc('1a1a1e'), hair=hexc('1c1714'), brow=hexc('1c1714'), style=3, nose=.92, lips=.8)),
  'anp': ('robe', dict(skin=hexc('e0b692'), lip=hexc('b87066'), top=hexc('5f7482'), bot=hexc('55656f'), strap=hexc('8c7448'), rope=hexc('b09060'), trim=hexc('3c4a54'), hair=hexc('1c1714'), brow=hexc('1c1714'), style=4, nose=.92, lips=.8)),
  'emp': ('robe', dict(skin=hexc('e4bc9a'), lip=hexc('a83a34'), top=hexc('6c2430'), bot=hexc('6c2430'), strap=hexc('1c1a1c'), trim=hexc('d8b45c'), badge=hexc('24506c'), silk=hexc('c8404c'), hair=hexc('15110f'), brow=hexc('1c1714'), style=7, nose=.85, lips=.78)),

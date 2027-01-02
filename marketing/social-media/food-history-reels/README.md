@@ -8,6 +8,8 @@
 | `kungpao/` | A governor beheads the Empress's favorite, 1869 | kung pao chicken |
 | `hanoi/` | A widow keeps her rebel restaurant open | chả cá (Dish No. 76) |
 | `haiti/` | A general loses his horse to a cannon and keeps charging, 1803 | soup joumou |
+| `banda/` | A massacre over nutmeg, and the island traded for Manhattan, 1616-1667 | pumpkin pie spice |
+| `neworleans/` | Two brothers feed a street war, 1929 | po-boy (Dish No. 47) |
 
 `kit/` holds the cast sculptor, rigs, scenery, props, camera and sound tools. Each story has `score.js` (the single timeline for picture, captions and sound), `shots.js`, `spots.py` (sound effects), `cover.js` and `POST.md`.
 
@@ -20,7 +22,7 @@ To build a story (`leiden` here; the song is not in the repo):
     STORY=leiden GL=1 node render.mjs video leiden/out/video.mp4
     ffmpeg -i leiden/out/video.mp4 -i leiden/out/mix.wav -c:v libx264 -crf 18 -maxrate 20M -bufsize 40M -pix_fmt yuv420p -af volume=-1.5dB -c:a aac -b:a 320k -movflags +faststart -shortest leiden/out/reel.mp4
 
-Casts for the others: `kungpao sol ding an anp emp exe vil vil2` `hanoi fre her him reb vn vil2 kid` and `haiti nap cap capb rebm reb2 mam boy own`. The soldier always comes first.
+Casts for the others: `kungpao sol ding an anp emp exe vil vil2` `hanoi fre her him reb vn vil2 kid`, `haiti nap cap capb rebm reb2 mam boy own`, `banda voc cour ban elder banw bboy sea` and `neworleans gua con wrk wrk2 mart lady lady2 nkid`. The soldier always comes first.
 
 Violence is carried by timing, light and sound. Nothing graphic is shown.
 
@@ -47,3 +49,14 @@ Violence is carried by timing, light and sound. Nothing graphic is shown.
 - Capois losing his horse, shouting "Forward!" and being saluted by the French is a famous account told in Haitian history. We did not find a first-hand record, so the post text calls it tradition.
 - That enslaved people were kept from eating the soup is the widely told history behind the dish. UNESCO listed it in 2021.
 - The blue and red flag is the one from 1803.
+
+**Banda.** [Dutch conquest of the Banda Islands](https://en.wikipedia.org/wiki/Dutch_conquest_of_the_Banda_Islands), [Run](https://en.wikipedia.org/wiki/Run_Island), [Nutmeg](https://en.wikipedia.org/wiki/Nutmeg)
+- Leaders were executed on 8 May 1621 by the company's hired Japanese swordsmen. Sources give between 8 and 48 victims, so the reel gives no number.
+- Nathaniel Courthope landed on Run with 39 men on 25 December 1616. With the islanders they held out for about four years, until he was killed in October 1620.
+- About 15,000 people lived on the islands before the conquest and about 1,000 survived there. The rest were killed, starved, enslaved, deported or fled.
+- Treaty of Breda, 1667: England gave up Run and kept Manhattan, which it had already taken in 1664.
+
+**New Orleans.** [1929 strike](https://en.wikipedia.org/wiki/1929_New_Orleans_streetcar_strike), [64 Parishes](https://64parishes.org/entry/po-boy-sandwich), [New Orleans Magazine](https://www.myneworleans.com/1929-2/)
+- About 1,100 men struck on 1 July 1929. A streetcar was burned on Canal Street on 5 July in front of about 10,000 people. At least two people were killed, and there were attempts to dynamite the barns.
+- The letter is real. In full: "We are with you till h--l freezes, and when it does, we will furnish blankets to keep you warm."
+- The sandwich getting its name from the strikers is the accepted story, told by Benny Martin. Some historians doubt it.
